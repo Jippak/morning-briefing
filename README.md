@@ -1,0 +1,41 @@
+# 아침 브리핑 에이전트 (MVP)
+
+매일 오전 9시에 두 가지 브리핑을 카카오톡 "나에게 보내기"로 보낸다.
+
+1. **AI 모델 브리핑**: 새로 나온 대화형 AI 모델의 가격(달러 + 원화)과 성능 점수를 표로 정리한다. Claude, GPT, Gemini를 맨 앞에 둔다.
+2. **지원 정책 브리핑**: 전국, 경상북도, 구미시 정책 가운데 내 조건에 맞는 것을 모은다. 마감이 지난 공고는 빼고, 마감 3일 전에는 다시 알린다.
+
+카톡에는 세 줄 요약과 링크만 간다. 전체 표는 GitHub Pages(`docs` 폴더)에서 본다. 지난 브리핑은 날짜별 목록에 모두 남는다.
+
+## 바로 시험하기 (키 없이)
+
+```
+npm run demo
+```
+
+이렇게 돌리면 다음처럼 동작한다.
+- 카톡을 보내는 대신 `outbox` 폴더에 메시지를 글로 남긴다.
+- 정책은 [예시] 가짜 자료를 쓴다.
+- 결과 페이지는 `docs\날짜\ai.html`, `docs\날짜\policy.html`에 생긴다.
+
+## 노트북에서 실제로 켜기
+
+1. `.env.example`을 복사해 `.env`로 바꾸고 아래 값을 넣는다.
+   - 대가대 키
+   - 카카오 REST API 키
+   - 공공데이터포털 키
+   - GitHub Pages 주소
+2. `profile.example.json`을 복사해 `profile.json`으로 바꾸고 내 조건을 적는다.
+3. `npm run kakao-login`을 실행하고, 뜨는 주소로 카카오에 로그인한다. 처음 한 번만 하면 된다.
+4. GitHub 저장소를 연결하고 Pages를 `docs` 폴더로 켠 뒤, `.env`의 `PUBLISH`를 `1`로 바꾼다.
+5. PowerShell에서 `scripts\install-schedule-laptop.ps1`을 실행한다. 매일 9시와 노트북에 로그인할 때 실행되도록 등록된다.
+
+`.env`, `profile.json`, `data` 폴더는 GitHub와 zip에 들어가지 않는다.
+
+## 출처
+
+- 모델 목록·가격: OpenRouter 공개 모델 목록 (키 필요 없음)
+- 공식 소식: OpenAI, Google, Google DeepMind RSS. Anthropic은 RSS가 없어서 모델 목록으로 대신 잡는다.
+- 환율: open.er-api.com (키 필요 없음)
+- 성능 점수: Artificial Analysis (무료 키, 아직 연결 전)
+- 정책: 공공데이터포털 보조금24 (키 필요), 구미시청·경상북도청 게시판 (다음 단계)

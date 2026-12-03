@@ -1,0 +1,73 @@
+// 공통 도구: 설정 읽기, 인터넷에서 가져오기, 날짜(한국 시각), HTML 글자 처리
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+// .env 파일을 읽어 process.env 에 넣는다 (따로 설치할 것 없이)
+export function loadEnv() {
+  const file = path.join(ROOT, '.env');
+  if (!fs.existsSync(file)) return;
+  for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
+    if (m && process.env[m[1]] === undefined) process.env[m[1]] = m[2];
+  }
+}
+
+export function loadProfile() {
+  const real = path.join(ROOT, 'profile.json');
+  const example = path.join(ROOT, 'profile.example.json');
+  const file = fs.existsSync(real) ? real : example;
+  return { ...JSON.parse(fs.readFileSync(file, 'utf8')), _isExample: file === example };
+}
+
+export async function fetchText(url, opts = {}) {
+  const res = await fetch(url, {
+    ...opts,
+    headers: { 'User-Agent': 'morning-briefing-agent/0.1', ...(opts.headers || {}) },
+    signal: AbortSignal.timeout(opts.timeout || 20000),
+  });
+  if (!res.ok) {
+    const err = new Error(`${url} → HTTP ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
+  return res.text();
+}
+
+export async function fetchJson(url, opts) {
+  return JSON.parse(await fetchText(url, opts));
+}
+
+// 한국 시각 기준 날짜·시각
+export function kstNow(date = new Date()) {
+  const k = new Date(date.getTime() + 9 * 3600 * 1000);
+  return {
+    date: k.toISOString().slice(0, 10),
+    hour: k.getUTCHours(),
+    label: `${k.getUTCFullYear()}년 ${k.getUTCMonth() + 1}월 ${k.getUTCDate()}일`,
+  };
+}
+
+export function daysBetween(fromDate, toDate) {
+  return Math.round((Date.parse(toDate) - Date.parse(fromDate)) / 86400000);
+}
+
+export function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+export function clip(text, max) {
+  return text.length <= max ? text : text.slice(0, max - 1) + '…';
+}
+
+// 출처 하나가 막혀도 나머지는 계속 돌게 감싼다
+export async function safe(name, fn, fallback, problems) {
+  try {
+    return await fn();
+  } catch (e) {
+    problems.push(`${name}: ${e.message}`);
+    return fallback;
+  }
+}
