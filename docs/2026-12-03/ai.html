@@ -36,6 +36,33 @@ a:focus-visible,button:focus-visible{outline:2px solid #2997FF;outline-offset:3p
 .hero .copy{position:relative;opacity:calc(1 - var(--p,0) * 1.8);transform:translateY(calc(var(--p,0) * -60px))}
 .scroll-hint{position:absolute;bottom:28px;left:0;right:0;font-size:.8rem;color:var(--gray);opacity:calc(1 - var(--p,0) * 4)}
 
+/* 0장: 한눈 요약판 (질문 57). 열자마자 한 화면 안에서 오늘 내용이 끝난다 */
+.glance{position:relative;min-height:calc(100vh - 48px);display:flex;align-items:center;overflow:hidden;background:radial-gradient(60% 50% at 15% 0%,rgba(217,119,87,.16),transparent 70%),radial-gradient(50% 50% at 90% 10%,rgba(16,163,127,.13),transparent 70%),radial-gradient(60% 60% at 60% 110%,rgba(155,114,203,.16),transparent 70%),#000}
+.glance .wrap{width:min(1080px,100%);margin:0 auto;padding:clamp(28px,5vh,56px) 22px}
+.g-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.g-head h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:0}
+.g-sum{list-style:none;margin:18px 0 0;padding:0;font-size:clamp(1rem,1.6vw,1.15rem);color:#D2D2D7}
+.g-sum li{padding:3px 0}.g-sum li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#F5F5F7;margin:0 12px 3px 2px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(20px,4vh,36px)}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:20px 22px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);min-width:0}
+.card .k{font-size:.85rem;color:var(--gray);font-weight:600}
+.card .v{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.card .s{font-size:.9rem;color:#D2D2D7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .v.hot{color:#FF6961}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.trio a{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:18px;text-decoration:none;color:#fff;min-width:0}
+.trio .g2{font-size:1.9rem;line-height:1;flex:none}
+.trio b{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trio small{display:block;font-size:.8rem;opacity:.85}
+#more,#tiles{scroll-margin-top:48px}
+.more{display:inline-flex;align-items:center;gap:8px;color:#2997FF;text-decoration:none;font-weight:600;font-size:.95rem;margin-top:clamp(18px,3vh,28px)}
+.more:hover{text-decoration:underline}
+.mini{list-style:none;margin:14px 0 0;padding:0}
+.mini li{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;padding:12px 18px;border-radius:16px;background:rgba(255,255,255,.06);margin-bottom:8px}
+.mini .dd{font-weight:800;font-size:1.25rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.mini .dd.hot{color:#FF6961}
+.mini b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini small{color:var(--gray);font-size:.82rem}
+.mini .btn{margin:0;padding:7px 16px;font-size:.85rem}
+
 /* 2장: 결론 숫자. 고정된 무대에서 세 장면이 차례로 바뀐다 */
 .facts{height:320vh;background:#000}
 .fact{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 22px;opacity:0;transform:translateY(40px) scale(.97);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -141,6 +168,10 @@ footer .in{max-width:1000px;margin:0 auto}
   .news li{grid-template-columns:1fr;gap:4px}
   .plist li{grid-template-columns:92px 1fr;gap:16px}.plist li .act{grid-column:2}
   .nav span{gap:14px}
+  .cards{gap:8px}.card{padding:14px 12px;border-radius:16px}.card .k{font-size:.72rem}.card .v{font-size:1.6rem}.card .s{font-size:.74rem;white-space:normal}
+  .trio{grid-template-columns:1fr;gap:8px}.trio a{padding:10px 14px}
+  .g-sum{font-size:.95rem}
+  .mini li{grid-template-columns:60px 1fr;padding:10px 14px}.mini .btn{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .hero,.facts,.bars{height:auto}.pin{position:relative;height:auto;padding:90px 22px}
@@ -151,14 +182,27 @@ footer .in{max-width:1000px;margin:0 auto}
 </style></head><body>
 <nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="../index.html" style="text-decoration:none">아침 브리핑</a></b><span><a href="ai.html" class="on">AI 모델</a><a href="policy.html">지원 정책</a><a href="../index.html">지난 브리핑</a><button class="size" type="button" onclick="var h=document.documentElement;h.classList.toggle('big');this.textContent=h.classList.contains('big')?'글자 작게':'글자 크게'">글자 크게</button></span></div></nav>
 
-<section class="stage hero" data-stage><div class="pin"><div class="orbs" aria-hidden="true"><span class="orb mk-anthropic" style="left:26%;top:34%;--dx:-18;--dy:-22;--glow:rgba(217,119,87,.55);">✻</span><span class="orb mk-openai" style="left:74%;top:30%;--dx:20;--dy:-18;--glow:rgba(16,163,127,.5);color:#10A37F">❂</span><span class="orb mk-google" style="left:50%;top:80%;--dx:0;--dy:26;--glow:rgba(155,114,203,.6);">✦</span></div>
+<section class="glance"><div class="wrap">
+  <div class="g-head"><div><p class="eyebrow" style="margin-bottom:6px">2026년 12월 3일 아침, AI 모델</p><h1><span class="grad">새 모델 9개.</span></h1></div>
+  <p style="margin:0;color:var(--gray);font-size:.9rem">첫 실행: 최근 30일치</p></div>
+  <ul class="g-sum"><li>새 모델 9개: Claude Fable 5.2, GPT-6.2 Astra Pro, GPT-6.2 Astra 외</li><li>가장 싼 새 모델: Pixtral Large 2502 (출력 $6.00)</li><li>공식 소식 4건</li></ul>
+  <div class="cards">
+    <div class="card"><div class="k">새 모델</div><div class="v">9개</div><div class="s">Claude Fable 5.2, GPT-6.2 Astra Pro</div></div>
+    <div class="card"><div class="k">가장 싼 새 모델</div><div class="v">$6.00</div><div class="s"><span class="mk mk-mistral" aria-hidden="true">■</span>Pixtral Large 2502, 약 7,961원</div></div>
+    <div class="card"><div class="k">가장 비싼 새 모델</div><div class="v">$40.00</div><div class="s"><span class="mk mk-anthropic" aria-hidden="true">✻</span>Claude Fable 5.2, 약 53,071원</div></div>
+  </div>
+  <div class="trio"><a class="t-anthropic" href="#tiles"><span class="g2">✻</span><span style="min-width:0"><b>Claude Fable 5.2</b><small>11월 9일 등록, 출력 $40.00</small></span></a><a class="t-openai" href="#tiles"><span class="g2">❂</span><span style="min-width:0"><b>GPT-6.2 Astra Pro</b><small>11월 17일 등록, 출력 $40.00</small></span></a><a class="t-google" href="#tiles"><span class="g2">✦</span><span style="min-width:0"><b>Gemini 4 Neon</b><small>11월 18일 등록, 출력 $15.00</small></span></a></div>
+  <a class="more" href="#more">자세히 보기 ↓</a>
+</div></section>
+<div id="more"></div>
+<section class="stage hero" data-stage style="height:150vh"><div class="pin"><div class="orbs" aria-hidden="true"><span class="orb mk-anthropic" style="left:26%;top:34%;--dx:-18;--dy:-22;--glow:rgba(217,119,87,.55);">✻</span><span class="orb mk-openai" style="left:74%;top:30%;--dx:20;--dy:-18;--glow:rgba(16,163,127,.5);color:#10A37F">❂</span><span class="orb mk-google" style="left:50%;top:80%;--dx:0;--dy:26;--glow:rgba(155,114,203,.6);">✦</span></div>
   <div class="copy"><p class="eyebrow">AI 모델 브리핑, 2026년 12월 3일</p><h1 class="mega"><span class="grad">새 모델 9개.</span></h1>
   <p class="lead">첫 실행이라 최근 30일 동안 등록된 대화형 AI 모델을 모았어요.</p></div>
   <div class="scroll-hint">아래로 내려 보세요</div></div></section>
 
 <section class="stage facts" data-stage><div class="pin"><div class="fact"><p class="eyebrow">가장 싼 새 모델</p><div class="who"><span class="mk mk-mistral" aria-hidden="true">■</span>Pixtral Large 2502</div><div class="price" data-to="6" data-pre="$" data-dec="2">$6.00</div><div class="won">출력 100만 토큰, 약 7,961원</div></div><div class="fact"><p class="eyebrow">가장 비싼 새 모델</p><div class="who"><span class="mk mk-anthropic" aria-hidden="true">✻</span>Claude Fable 5.2</div><div class="price" data-to="40" data-pre="$" data-dec="2">$40.00</div><div class="won">출력 100만 토큰, 약 53,071원</div></div><div class="fact"><p class="eyebrow">가장 최근에 등록된 모델</p><div class="who"><span class="mk mk-mistral" aria-hidden="true">■</span>Pixtral Large 2502</div><div class="price">11월 20일</div><div class="won">Mistral, 출력 $6.00</div></div><div class="dots"><i></i><i></i><i></i></div></div></section>
 
-<section class="light"><div class="sec center">
+<section class="light" id="tiles"><div class="sec center">
   <p class="eyebrow rv">Claude, GPT, Gemini</p><h2 class="big rv d1">3사의 가장 새로운 모델.</h2>
   <div class="tiles"><div class="tile t-anthropic rv"><div><div class="g">✻</div><h3>Claude Fable 5.2</h3><p>Anthropic, 11월 9일 등록</p></div><div class="p">$40.00<small>출력</small><p style="font-size:.9rem;font-weight:500;letter-spacing:0">약 53,071원</p></div></div><div class="tile t-openai rv d1"><div><div class="g">❂</div><h3>GPT-6.2 Astra Pro</h3><p>OpenAI, 11월 17일 등록</p></div><div class="p">$40.00<small>출력</small><p style="font-size:.9rem;font-weight:500;letter-spacing:0">약 53,071원</p></div></div><div class="tile t-google rv d2"><div><div class="g">✦</div><h3>Gemini 4 Neon</h3><p>Google, 11월 18일 등록</p></div><div class="p">$15.00<small>출력</small><p style="font-size:.9rem;font-weight:500;letter-spacing:0">약 19,902원</p></div></div></div>
 </div></section>

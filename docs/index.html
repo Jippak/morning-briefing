@@ -36,6 +36,33 @@ a:focus-visible,button:focus-visible{outline:2px solid #2997FF;outline-offset:3p
 .hero .copy{position:relative;opacity:calc(1 - var(--p,0) * 1.8);transform:translateY(calc(var(--p,0) * -60px))}
 .scroll-hint{position:absolute;bottom:28px;left:0;right:0;font-size:.8rem;color:var(--gray);opacity:calc(1 - var(--p,0) * 4)}
 
+/* 0장: 한눈 요약판 (질문 57). 열자마자 한 화면 안에서 오늘 내용이 끝난다 */
+.glance{position:relative;min-height:calc(100vh - 48px);display:flex;align-items:center;overflow:hidden;background:radial-gradient(60% 50% at 15% 0%,rgba(217,119,87,.16),transparent 70%),radial-gradient(50% 50% at 90% 10%,rgba(16,163,127,.13),transparent 70%),radial-gradient(60% 60% at 60% 110%,rgba(155,114,203,.16),transparent 70%),#000}
+.glance .wrap{width:min(1080px,100%);margin:0 auto;padding:clamp(28px,5vh,56px) 22px}
+.g-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.g-head h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:0}
+.g-sum{list-style:none;margin:18px 0 0;padding:0;font-size:clamp(1rem,1.6vw,1.15rem);color:#D2D2D7}
+.g-sum li{padding:3px 0}.g-sum li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#F5F5F7;margin:0 12px 3px 2px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(20px,4vh,36px)}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:20px 22px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);min-width:0}
+.card .k{font-size:.85rem;color:var(--gray);font-weight:600}
+.card .v{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.card .s{font-size:.9rem;color:#D2D2D7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .v.hot{color:#FF6961}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.trio a{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:18px;text-decoration:none;color:#fff;min-width:0}
+.trio .g2{font-size:1.9rem;line-height:1;flex:none}
+.trio b{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trio small{display:block;font-size:.8rem;opacity:.85}
+#more,#tiles{scroll-margin-top:48px}
+.more{display:inline-flex;align-items:center;gap:8px;color:#2997FF;text-decoration:none;font-weight:600;font-size:.95rem;margin-top:clamp(18px,3vh,28px)}
+.more:hover{text-decoration:underline}
+.mini{list-style:none;margin:14px 0 0;padding:0}
+.mini li{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;padding:12px 18px;border-radius:16px;background:rgba(255,255,255,.06);margin-bottom:8px}
+.mini .dd{font-weight:800;font-size:1.25rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.mini .dd.hot{color:#FF6961}
+.mini b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini small{color:var(--gray);font-size:.82rem}
+.mini .btn{margin:0;padding:7px 16px;font-size:.85rem}
+
 /* 2장: 결론 숫자. 고정된 무대에서 세 장면이 차례로 바뀐다 */
 .facts{height:320vh;background:#000}
 .fact{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 22px;opacity:0;transform:translateY(40px) scale(.97);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -141,6 +168,10 @@ footer .in{max-width:1000px;margin:0 auto}
   .news li{grid-template-columns:1fr;gap:4px}
   .plist li{grid-template-columns:92px 1fr;gap:16px}.plist li .act{grid-column:2}
   .nav span{gap:14px}
+  .cards{gap:8px}.card{padding:14px 12px;border-radius:16px}.card .k{font-size:.72rem}.card .v{font-size:1.6rem}.card .s{font-size:.74rem;white-space:normal}
+  .trio{grid-template-columns:1fr;gap:8px}.trio a{padding:10px 14px}
+  .g-sum{font-size:.95rem}
+  .mini li{grid-template-columns:60px 1fr;padding:10px 14px}.mini .btn{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .hero,.facts,.bars{height:auto}.pin{position:relative;height:auto;padding:90px 22px}
