@@ -25,21 +25,31 @@ function matchesProfile(p, profile) {
 
 async function fromGov24() {
   const key = process.env.DATA_GO_KR_KEY;
-  // 공공데이터포털 "행정안전부_대한민국 공공서비스(혜택) 정보" (만들 때 주소·칸 이름 확인 필요)
-  const url = `https://api.odcloud.kr/api/gov24/v3/serviceList?page=1&perPage=500&returnType=JSON&serviceKey=${encodeURIComponent(key)}`;
-  const d = await fetchJson(url, { timeout: 30000 });
-  return (d.data || []).map((r) => ({
-    id: 'gov24-' + r['서비스ID'],
-    title: r['서비스명'],
-    agency: r['소관기관명'] || '',
-    region: r['소관기관명'] || '',
-    target: r['지원대상'] || '',
-    summary: r['서비스목적요약'] || '',
-    deadlineText: r['신청기한'] || '',
-    link: r['상세조회URL'] || 'https://www.gov.kr',
-    source: '보조금24',
-    needCheck: false,
-  }));
+  // 공공데이터포털 "행정안전부_대한민국 공공서비스(혜택) 정보" /gov24/v3/serviceList (2026-12-03 문서 확인)
+  // 전체가 1만 건 가까이라 1,000건씩 끝까지 받는다(하루 약 10번 호출, 개발 계정 한도 1만 번).
+  const rows = [];
+  for (let page = 1; page <= 30; page++) {
+    const url = `https://api.odcloud.kr/api/gov24/v3/serviceList?page=${page}&perPage=1000&returnType=JSON&serviceKey=${encodeURIComponent(key)}`;
+    const d = await fetchJson(url, { timeout: 60000 });
+    const got = d.data || [];
+    rows.push(...got);
+    if (!got.length || rows.length >= (d.totalCount || d.matchCount || 0)) break;
+  }
+  return rows
+    .filter((r) => !r['사용자구분'] || /개인|가구/.test(r['사용자구분'])) // 법인·소상공인 전용은 뺀다
+    .map((r) => ({
+      id: 'gov24-' + r['서비스ID'],
+      title: r['서비스명'],
+      agency: r['소관기관명'] || '',
+      region: r['소관기관명'] || '',
+      target: r['지원대상'] || '',
+      summary: r['서비스목적요약'] || r['지원내용'] || '',
+      field: r['서비스분야'] || '',
+      deadlineText: r['신청기한'] || '',
+      link: r['상세조회URL'] || 'https://www.gov.kr',
+      source: '보조금24',
+      needCheck: false,
+    }));
 }
 
 function demoPolicies(today) {
