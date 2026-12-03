@@ -128,6 +128,8 @@ th:first-child,td:first-child{position:sticky;left:0;background:var(--card);z-in
 td:first-child{font-weight:700}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .won2{display:block;color:var(--sub);font-size:.76rem}
+.pub{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:6px;font-size:.68rem;font-weight:700;text-decoration:none;background:rgba(255,159,10,.16);color:#C77700;vertical-align:1px}
+html[data-theme=dark] .pub{color:#FFB340}
 tr.group td{font-size:.8rem;font-weight:700;color:var(--alt-sub);padding-top:20px}
 .empty{color:var(--alt-sub);margin-top:30px;font-size:1.1rem}
 
@@ -158,7 +160,7 @@ footer .in{max-width:1000px;margin:0 auto}
 <section class="glance"><div class="wrap">
   <div class="g-head"><div><p class="eyebrow" style="margin-bottom:6px">2026년 12월 3일 아침, AI 모델</p><h1><span class="grad">새 모델 9개.</span></h1></div>
   <p style="margin:0;color:var(--sub);font-size:.9rem">첫 실행: 최근 30일치</p></div>
-  <ul class="g-sum"><li>새 모델 9개: Claude Fable 5.2, GPT-6.2 Astra Pro, GPT-6.2 Astra 외</li><li>가장 싼 새 모델: Pixtral Large 2502 (출력 $6.00)</li><li>공식 소식 4건</li></ul>
+  <ul class="g-sum"><li>Anthropic, OpenAI, Google이 Claude Fable 5.2, GPT-6.2, Gemini 4 등 신규 모델을 출시했다.</li><li>OpenAI는 Salesforce와 파트너십을 확대해 ChatGPT에 워크플로우를 통합하고 dots 기능을 확장한다.</li><li>Momentic은 제품 변화에 적응하는 소프트웨어 테스트를 구축하며, 가격 변동은 확인되지 않았다.</li></ul>
   <div class="cards">
     <div class="card"><div class="k">새 모델</div><div class="v">9개</div><div class="s">Claude Fable 5.2, GPT-6.2 Astra Pro</div></div>
     <div class="card"><div class="k">가장 싼 새 모델</div><div class="v">$6.00</div><div class="s"><svg class="mk" aria-hidden="true"><use href="#lg-mistral"/></svg>Pixtral Large 2502, 약 7,961원</div></div>
@@ -187,62 +189,62 @@ footer .in{max-width:1000px;margin:0 auto}
 
 <section class="light"><div class="sec center">
   <p class="eyebrow rv">개발사 공식 발표</p><h2 class="big rv d1">오늘의 소식.</h2>
-  <ul class="news"><li class="rv"><span class="d">12월 2일<br><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>OpenAI</span><a href="https://openai.com/index/the-demand-for-frontier-intelligence">The demand for frontier intelligence</a></li><li class="rv"><span class="d">12월 2일<br><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>OpenAI</span><a href="https://openai.com/index/expanding-our-salesforce-partnership">OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots</a></li><li class="rv"><span class="d">12월 2일<br><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>OpenAI</span><a href="https://openai.com/business/customer-stories/momentic">Momentic builds software tests that adapt as products change</a></li><li class="rv"><span class="d">12월 2일<br><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>OpenAI</span><a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt">Bringing dots to more people in ChatGPT</a></li></ul>
+  <ul class="news"><li class="rv"><span class="d">12월 2일<br><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>OpenAI</span><a href="https://openai.com/index/the-demand-for-frontier-intelligence">OpenAI 경제 연구는 프론티 추론 모델의 비즈니스 사용 증가와 역할 및 기능별 사용 차이를 조사한다.</a></li><li class="rv"><span class="d">12월 2일<br><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>OpenAI</span><a href="https://openai.com/index/expanding-our-salesforce-partnership">OpenAI와 Salesforce는 파트너십을 확대하여 영업, 마케팅, 수익 운영 워크플로우를 ChatGPT와 dots에 도입한다.</a></li><li class="rv"><span class="d">12월 2일<br><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>OpenAI</span><a href="https://openai.com/business/customer-stories/momentic">Momentic은 GPT-6.2 Sol 및 GPT-6 Luna를 사용하여 제품 변화에 적응하는 소프트웨어 테스트를 구축한다.</a></li><li class="rv"><span class="d">12월 2일<br><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>OpenAI</span><a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt">dots가 전 세계의 ChatGPT Plus 사용자에게 제공되어 일상 작업을 처리하고 앱 간 작업을 지원한다.</a></li></ul>
   <p class="lead rv" style="font-size:.95rem">회사가 직접 발표한 성능 수치는 회사가 잰 값이에요.</p>
 </div>
 <div class="sec center" style="padding-top:0">
   <p class="eyebrow rv">전체 표</p><h2 class="big rv d1">새 모델 자세히.</h2>
-  <div class="sheet"><div class="scroll"><table><thead><tr><th>모델</th><th>회사</th><th class="num">등록일</th><th class="num">입력 (100만 토큰)</th><th class="num">출력 (100만 토큰)</th><th class="num">종합</th><th class="num">추론</th><th class="num">코딩</th><th class="num">지식</th></tr></thead><tbody><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Claude Fable 5.2</td><td>Anthropic</td><td class="num">11.09</td>
+  <div class="sheet"><div class="scroll"><table><thead><tr><th>모델</th><th>회사</th><th class="num">등록일</th><th class="num">입력 (100만 토큰)</th><th class="num">출력 (100만 토큰)</th><th class="num">종합<span class="won2">AA 지수</span></th><th class="num">추론<span class="won2">GPQA Diamond</span></th><th class="num">코딩<span class="won2">SWE-bench</span></th><th class="num">지식<span class="won2">SimpleQA</span></th></tr></thead><tbody><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Claude Fable 5.2</td><td>Anthropic</td><td class="num">11.09</td>
 <td class="num">$8.00<span class="won2">약 10,614원</span></td><td class="num">$40.00<span class="won2">약 53,071원</span></td>
-<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>GPT-6.2 Astra Pro</td><td>OpenAI</td><td class="num">11.17</td>
+<td class="num">–</td><td class="num">93.9</td><td class="num">–</td><td class="num">94.0</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>GPT-6.2 Astra Pro</td><td>OpenAI</td><td class="num">11.17</td>
 <td class="num">$8.00<span class="won2">약 10,614원</span></td><td class="num">$40.00<span class="won2">약 53,071원</span></td>
 <td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>GPT-6.2 Astra</td><td>OpenAI</td><td class="num">11.17</td>
 <td class="num">$8.00<span class="won2">약 10,614원</span></td><td class="num">$40.00<span class="won2">약 53,071원</span></td>
-<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>GPT-6.2 Sol Pro</td><td>OpenAI</td><td class="num">11.17</td>
+<td class="num">–</td><td class="num">96.8</td><td class="num">–</td><td class="num">78.5</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>GPT-6.2 Sol Pro</td><td>OpenAI</td><td class="num">11.17</td>
 <td class="num">$2.00<span class="won2">약 2,654원</span></td><td class="num">$10.00<span class="won2">약 13,268원</span></td>
 <td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>GPT-6.2 Sol</td><td>OpenAI</td><td class="num">11.17</td>
 <td class="num">$2.00<span class="won2">약 2,654원</span></td><td class="num">$10.00<span class="won2">약 13,268원</span></td>
-<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-google"/></svg>Gemini 4 Neon</td><td>Google</td><td class="num">11.18</td>
+<td class="num">–</td><td class="num">96.2</td><td class="num">–</td><td class="num">70.8</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-google"/></svg>Gemini 4 Neon</td><td>Google</td><td class="num">11.18</td>
 <td class="num">$3.00<span class="won2">약 3,980원</span></td><td class="num">$15.00<span class="won2">약 19,902원</span></td>
-<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-google"/></svg>Gemini 4 Hydrogen</td><td>Google</td><td class="num">11.12</td>
+<td class="num">–</td><td class="num">96.3</td><td class="num">–</td><td class="num">75.2</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-google"/></svg>Gemini 4 Hydrogen</td><td>Google</td><td class="num">11.12</td>
 <td class="num">$1.50<span class="won2">약 1,990원</span></td><td class="num">$7.50<span class="won2">약 9,951원</span></td>
-<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-google"/></svg>Gemini 4 Carbon</td><td>Google</td><td class="num">11.10</td>
+<td class="num">–</td><td class="num">96.8</td><td class="num">–</td><td class="num">70.9</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-google"/></svg>Gemini 4 Carbon</td><td>Google</td><td class="num">11.10</td>
 <td class="num">$4.00<span class="won2">약 5,307원</span></td><td class="num">$20.00<span class="won2">약 26,535원</span></td>
-<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-mistral"/></svg>Pixtral Large 2502</td><td>Mistral</td><td class="num">11.20</td>
+<td class="num">–</td><td class="num">96.5</td><td class="num">–</td><td class="num">77.7</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-mistral"/></svg>Pixtral Large 2502</td><td>Mistral</td><td class="num">11.20</td>
 <td class="num">$2.00<span class="won2">약 2,654원</span></td><td class="num">$6.00<span class="won2">약 7,961원</span></td>
 <td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr></tbody></table></div></div>
   <h2 class="big rv" style="margin-top:110px">주요 모델.</h2><p class="lead rv">Claude, GPT, Gemini는 최신 3개씩, 다른 회사는 최신 1개씩이에요.</p>
-  <div class="sheet"><div class="scroll"><table><thead><tr><th>모델</th><th>회사</th><th class="num">등록일</th><th class="num">입력 (100만 토큰)</th><th class="num">출력 (100만 토큰)</th><th class="num">종합</th><th class="num">추론</th><th class="num">코딩</th><th class="num">지식</th></tr></thead><tbody><tr class="group"><td colspan="9"><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Anthropic</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Claude Fable 5.2</td><td>Anthropic</td><td class="num">11.09</td>
+  <div class="sheet"><div class="scroll"><table><thead><tr><th>모델</th><th>회사</th><th class="num">등록일</th><th class="num">입력 (100만 토큰)</th><th class="num">출력 (100만 토큰)</th><th class="num">종합<span class="won2">AA 지수</span></th><th class="num">추론<span class="won2">GPQA Diamond</span></th><th class="num">코딩<span class="won2">SWE-bench</span></th><th class="num">지식<span class="won2">SimpleQA</span></th></tr></thead><tbody><tr class="group"><td colspan="9"><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Anthropic</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Claude Fable 5.2</td><td>Anthropic</td><td class="num">11.09</td>
 <td class="num">$8.00<span class="won2">약 10,614원</span></td><td class="num">$40.00<span class="won2">약 53,071원</span></td>
-<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Claude Haiku 5.5</td><td>Anthropic</td><td class="num">10.07</td>
+<td class="num">–</td><td class="num">93.9</td><td class="num">–</td><td class="num">94.0</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Claude Haiku 5.5</td><td>Anthropic</td><td class="num">10.07</td>
 <td class="num">$0.100<span class="won2">약 133원</span></td><td class="num">$0.500<span class="won2">약 663원</span></td>
-<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Claude Sonnet 5.5</td><td>Anthropic</td><td class="num">09.28</td>
+<td class="num">–</td><td class="num">89.6</td><td class="num">–</td><td class="num">23.8</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Claude Sonnet 5.5</td><td>Anthropic</td><td class="num">09.28</td>
 <td class="num">$2.00<span class="won2">약 2,654원</span></td><td class="num">$10.00<span class="won2">약 13,268원</span></td>
-<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr class="group"><td colspan="9"><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>OpenAI</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>GPT-6.2 Astra Pro</td><td>OpenAI</td><td class="num">11.17</td>
+<td class="num">–</td><td class="num">95.6</td><td class="num">–</td><td class="num">46.5</td></tr><tr class="group"><td colspan="9"><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>OpenAI</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>GPT-6.2 Astra Pro</td><td>OpenAI</td><td class="num">11.17</td>
 <td class="num">$8.00<span class="won2">약 10,614원</span></td><td class="num">$40.00<span class="won2">약 53,071원</span></td>
 <td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>GPT-6.2 Astra</td><td>OpenAI</td><td class="num">11.17</td>
 <td class="num">$8.00<span class="won2">약 10,614원</span></td><td class="num">$40.00<span class="won2">약 53,071원</span></td>
-<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>GPT-6.2 Sol Pro</td><td>OpenAI</td><td class="num">11.17</td>
+<td class="num">–</td><td class="num">96.8</td><td class="num">–</td><td class="num">78.5</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-openai"/></svg>GPT-6.2 Sol Pro</td><td>OpenAI</td><td class="num">11.17</td>
 <td class="num">$2.00<span class="won2">약 2,654원</span></td><td class="num">$10.00<span class="won2">약 13,268원</span></td>
 <td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr class="group"><td colspan="9"><svg class="mk" aria-hidden="true"><use href="#lg-google"/></svg>Google</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-google"/></svg>Gemini 4 Neon</td><td>Google</td><td class="num">11.18</td>
 <td class="num">$3.00<span class="won2">약 3,980원</span></td><td class="num">$15.00<span class="won2">약 19,902원</span></td>
-<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-google"/></svg>Gemini 4 Hydrogen</td><td>Google</td><td class="num">11.12</td>
+<td class="num">–</td><td class="num">96.3</td><td class="num">–</td><td class="num">75.2</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-google"/></svg>Gemini 4 Hydrogen</td><td>Google</td><td class="num">11.12</td>
 <td class="num">$1.50<span class="won2">약 1,990원</span></td><td class="num">$7.50<span class="won2">약 9,951원</span></td>
-<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-google"/></svg>Gemini 4 Carbon</td><td>Google</td><td class="num">11.10</td>
+<td class="num">–</td><td class="num">96.8</td><td class="num">–</td><td class="num">70.9</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-google"/></svg>Gemini 4 Carbon</td><td>Google</td><td class="num">11.10</td>
 <td class="num">$4.00<span class="won2">약 5,307원</span></td><td class="num">$20.00<span class="won2">약 26,535원</span></td>
-<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr class="group"><td colspan="9"><svg class="mk" aria-hidden="true"><use href="#lg-meta"/></svg>Meta</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-meta"/></svg>Llama Guard 4 12B</td><td>Meta</td><td class="num">04.30</td>
+<td class="num">–</td><td class="num">96.5</td><td class="num">–</td><td class="num">77.7</td></tr><tr class="group"><td colspan="9"><svg class="mk" aria-hidden="true"><use href="#lg-meta"/></svg>Meta</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-meta"/></svg>Llama Guard 4 12B</td><td>Meta</td><td class="num">04.30</td>
 <td class="num">$0.180<span class="won2">약 239원</span></td><td class="num">$0.180<span class="won2">약 239원</span></td>
 <td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr class="group"><td colspan="9"><svg class="mk" aria-hidden="true"><use href="#lg-xai"/></svg>xAI</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-xai"/></svg>Grok 4.7</td><td>xAI</td><td class="num">09.21</td>
 <td class="num">$2.00<span class="won2">약 2,654원</span></td><td class="num">$6.00<span class="won2">약 7,961원</span></td>
-<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr class="group"><td colspan="9"><svg class="mk" aria-hidden="true"><use href="#lg-mistral"/></svg>Mistral</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-mistral"/></svg>Pixtral Large 2502</td><td>Mistral</td><td class="num">11.20</td>
+<td class="num">–</td><td class="num">92.7</td><td class="num">–</td><td class="num">56.0</td></tr><tr class="group"><td colspan="9"><svg class="mk" aria-hidden="true"><use href="#lg-mistral"/></svg>Mistral</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-mistral"/></svg>Pixtral Large 2502</td><td>Mistral</td><td class="num">11.20</td>
 <td class="num">$2.00<span class="won2">약 2,654원</span></td><td class="num">$6.00<span class="won2">약 7,961원</span></td>
 <td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr><tr class="group"><td colspan="9"><svg class="mk" aria-hidden="true"><use href="#lg-deepseek"/></svg>DeepSeek</td></tr><tr><td><svg class="mk" aria-hidden="true"><use href="#lg-deepseek"/></svg>DeepSeek V4.1 Flash 1017</td><td>DeepSeek</td><td class="num">10.17</td>
 <td class="num">$0.020<span class="won2">약 27원</span></td><td class="num">$0.200<span class="won2">약 265원</span></td>
-<td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr></tbody></table></div></div>
+<td class="num">–</td><td class="num">93.2</td><td class="num">–</td><td class="num">42.5</td></tr></tbody></table></div></div>
   
   <div class="next"><a href="policy.html">지원 정책 브리핑 보기</a><a href="../index.html">지난 브리핑</a></div>
 </div></section>
-<footer><div class="in">출처: OpenRouter 모델 목록(가격, 등록일), OpenAI와 Google 공식 블로그 RSS, 환율 open.er-api.com. 성능 점수는 연결 전이라 비워 두었어요. 회사 아이콘: Lobe Icons(MIT), 각 상표는 해당 회사의 것이에요.</div></footer><script>(function(){var b=document.querySelector('.theme');if(!b)return;var l=document.documentElement.dataset.theme==='light';b.querySelector('.tx').textContent=l?'다크 모드':'라이트 모드';b.querySelector('.ic').textContent=l?'☾':'☀';})();
+<footer><div class="in">출처: OpenRouter 모델 목록(가격, 등록일), OpenAI와 Google 공식 블로그 RSS, 환율 open.er-api.com. 성능 점수: 종합은 Artificial Analysis, 추론(GPQA Diamond)·코딩(SWE-bench Verified)·지식(SimpleQA Verified)은 Epoch AI 측정값(CC BY 4.0)이에요. "발표" 표시는 Epoch 측정이 아직 없어 회사 발표문에서 가져온 값이라 공정한 비교가 아닐 수 있어요. 점수는 0~100이고 높을수록 좋아요. 회사 아이콘: Lobe Icons(MIT), 각 상표는 해당 회사의 것이에요.</div></footer><script>(function(){var b=document.querySelector('.theme');if(!b)return;var l=document.documentElement.dataset.theme==='light';b.querySelector('.tx').textContent=l?'다크 모드':'라이트 모드';b.querySelector('.ic').textContent=l?'☾':'☀';})();
 (function(){
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var stages=[].slice.call(document.querySelectorAll('[data-stage]'));
