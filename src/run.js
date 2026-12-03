@@ -15,7 +15,7 @@ import { getPolicies } from './sources/policy.js';
 import { judgePolicies } from './judge.js';
 import { aiKakaoLines, koreanNews, KeyBlockedError } from './summarize.js';
 import { sendToMe } from './kakao.js';
-import { renderAi, renderPolicy, renderIndex, DOCS, logoPng } from './pages.js';
+import { renderAi, renderPolicy, renderIndex, DOCS, logoPng, logosPng } from './pages.js';
 import { CARD_MAX } from './policy-page.js';
 
 loadEnv();
@@ -71,7 +71,7 @@ async function aiBriefing() {
   const prices = state.prices || {};
   for (const m of models) {
     const before = prices[m.id];
-    if (before && (before[0] !== m.inputUsd || before[1] !== m.outputUsd)) priceChanges.push({ name: m.name, before, after: [m.inputUsd, m.outputUsd] });
+    if (before && (before[0] !== m.inputUsd || before[1] !== m.outputUsd)) priceChanges.push({ name: m.name, company: m.company, before, after: [m.inputUsd, m.outputUsd] });
     prices[m.id] = [m.inputUsd, m.outputUsd];
   }
 
@@ -85,7 +85,7 @@ async function aiBriefing() {
     state.lastModelCheck = Math.floor(Date.now() / 1000);
   }
   const aiUrl = pageUrl(`${day.date}/ai.html`);
-  return { title: `[AI 모델 브리핑] ${day.label}`, body: lines, url: aiUrl, problems, list: aiList({ newModels, newest, priceChanges, news, mainModels, firstRun, aiUrl }) };
+  return { title: `[AI 모델 브리핑] ${day.label}`, body: lines, url: aiUrl, problems, list: aiList({ newModels, priceChanges, news, mainModels, firstRun, aiUrl }) };
 }
 
 async function policyBriefing() {
@@ -133,25 +133,35 @@ const daysAgo = (sec) => Math.max(0, Math.floor((Date.now() / 1000 - sec) / 8640
 const img = (c) => (logoPng(c) ? pageUrl(logoPng(c)) : undefined);
 const fill = (items, extra) => { for (const x of extra) if (items.length < 3) items.push(x); return items; };
 
-function aiList({ newModels, newest, priceChanges, news, mainModels, firstRun, aiUrl }) {
-  const items = newModels.slice(0, 3).map((m) => ({
-    title: `${firstRun ? '최근' : '새'} 모델: ${m.name}`,
-    desc: `${m.company}, 출력 ${usd(m.outputUsd)} (100만 토큰)`,
-    image: img(m.company),
-    url: aiUrl,
-  }));
-  if (!newModels.length) {
+// 첫 줄 = 모델 소식(새 모델이 없으면 3사 로고 묶음, 있으면 그 회사 로고만), 둘째 줄 = 가격 변동, 셋째 줄 = 공식 소식.
+// 비는 줄은 다른 소식이나 3사 최신 모델로 채운다.
+function aiList({ newModels, priceChanges, news, mainModels, firstRun, aiUrl }) {
+  const main3 = ['Anthropic', 'OpenAI', 'Google'].map((c) => mainModels.find((m) => m.company === c)).filter(Boolean);
+  const many = (n) => (n > 1 ? ` 외 ${n - 1}건` : '');
+  const items = [];
+  if (newModels.length) {
+    const names = newModels.slice(0, 2).map((m) => m.name).join(', ');
+    const companies = [...new Set(newModels.map((m) => m.company))];
     items.push({
-      title: '오늘은 새 모델이 없어요',
-      desc: newest ? `가장 최근: ${newest.name}, ${daysAgo(newest.created)}일 전` : '어제 이후 등록된 모델 없음',
-      image: newest ? img(newest.company) : undefined,
+      title: `${firstRun ? '최근 30일 ' : ''}새 모델 ${newModels.length}개: ${names}${newModels.length > 2 ? ' 외' : ''}`,
+      desc: newModels.length === 1 ? `${newModels[0].company}, 출력 ${usd(newModels[0].outputUsd)} (100만 토큰)` : companies.join(', '),
+      image: logosPng(companies) ? pageUrl(logosPng(companies)) : undefined,
       url: aiUrl,
     });
+  } else {
+    items.push({
+      title: '오늘은 새 모델이 없어요',
+      desc: `최신: ${main3.map((m) => m.name).join(' · ')}`,
+      image: pageUrl(logosPng(['Anthropic', 'OpenAI', 'Google'])),
+      url: `${aiUrl}#tiles`,
+    });
   }
-  fill(items, priceChanges.map((c) => ({ title: `가격 변동: ${c.name}`, desc: `출력 ${usd(c.before[1])} → ${usd(c.after[1])}`, url: aiUrl })));
-  fill(items, news.map((n) => { const c = n.source.startsWith('Google') ? 'Google' : n.source; return { title: n.ko || n.title, desc: `${n.source} 공식 소식`, image: img(c), url: aiUrl }; }));
-  fill(items, ['Anthropic', 'OpenAI', 'Google'].map((c) => mainModels.find((m) => m.company === c)).filter(Boolean)
-    .map((m) => ({ title: `${m.company} 최신: ${m.name}`, desc: `출력 ${usd(m.outputUsd)} (100만 토큰)`, image: img(m.company), url: `${aiUrl}#tiles` })));
+  const price = priceChanges.map((c) => ({ title: `가격 변동: ${c.name}`, desc: `출력 ${usd(c.before[1])} → ${usd(c.after[1])}${many(priceChanges.length)}`, image: img(c.company), url: aiUrl }));
+  const newsItems = news.map((n) => ({ title: n.ko || n.title, desc: `${n.source} 공식 소식${many(news.length)}`, image: img(n.source.startsWith('Google') ? 'Google' : n.source), url: aiUrl }));
+  if (price[0]) items.push(price[0]);
+  if (newsItems[0]) items.push(newsItems[0]);
+  fill(items, [...newsItems.slice(1), ...price.slice(1)]);
+  fill(items, main3.map((m) => ({ title: `${m.company} 최신: ${m.name}`, desc: `출력 ${usd(m.outputUsd)} (100만 토큰)`, image: img(m.company), url: `${aiUrl}#tiles` })));
   const count = newModels.length ? `새 모델 ${newModels.length}개${firstRun ? '(최근 30일)' : ''}` : '새 모델 없음';
   return { header: `AI 모델 브리핑, ${day.label} · ${count}`, items, buttons: [{ title: 'AI 모델 전체', url: aiUrl }, { title: '지원 정책', url: aiUrl.replace('ai.html', 'policy.html') }] };
 }

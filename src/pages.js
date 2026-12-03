@@ -40,6 +40,13 @@ const logo = (c, cls = 'mk') => (BRAND[c] ? `<svg class="${cls}" aria-hidden="tr
 export const mark = (c) => logo(c);
 // 카톡 목록에 쓸 회사 로고 그림(docs/img, GitHub Pages 에 함께 올라감)
 export const logoPng = (c) => (BRAND[c] ? `img/${BRAND[c][1]}.png` : null);
+export const BRAND_LIST = Object.values(BRAND).map(([s, file]) => [s, file]);
+// 회사 여러 곳이면 묶음 그림(scripts/make-logo-combos.mjs 로 만든 것), 한 곳이면 그 회사 로고. 최대 3곳
+export const logosPng = (companies) => {
+  const known = Object.keys(BRAND).filter((c) => companies.includes(c)).slice(0, 3);
+  if (!known.length) return null;
+  return known.length === 1 ? logoPng(known[0]) : `img/combo-${known.map(slug).join('-')}.png`;
+};
 
 const CSS = `
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
