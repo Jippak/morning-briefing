@@ -3,7 +3,7 @@
 
 export class KeyBlockedError extends Error {}
 
-async function askLlm(prompt) {
+export async function askLlm(prompt) {
   const { DCU_LLM_API_KEY: key, DCU_LLM_BASE_URL: base, DCU_LLM_MODEL: model } = process.env;
   if (!key || !base || !model) return null;
   // OpenAI 방식 주소라고 가정함 (대가대 안내를 받으면 확인)

@@ -9,6 +9,8 @@ import { ROOT, loadEnv, loadProfile, kstNow, safe } from './util.js';
 import { getModels, COMPANIES } from './sources/openrouter.js';
 import { getNews, FEEDS } from './sources/news.js';
 import { getUsdKrw, getScores } from './sources/extra.js';
+import { getEpochScores } from './sources/epoch.js';
+import { getSelfReported } from './sources/selfreported.js';
 import { getPolicies } from './sources/policy.js';
 import { aiKakaoLines, koreanNews, KeyBlockedError } from './summarize.js';
 import { sendToMe } from './kakao.js';
@@ -36,11 +38,25 @@ async function aiBriefing() {
   const problems = [];
   const models = await safe('모델 목록', getModels, [], problems);
   const rate = await safe('환율', getUsdKrw, null, problems);
-  const scores = await safe('성능 점수', getScores, null, problems);
+  const aa = await safe('종합 점수(Artificial Analysis)', getScores, null, problems);
+  const epoch = await safe('측정 점수(Epoch AI)', getEpochScores, null, problems);
   const newsLists = await Promise.all(FEEDS.map((f) => safe(f.source + ' 소식', () => getNews(f), [], problems)));
   const news = await koreanNews(newsLists.flat());
 
   const firstRun = !state.lastModelCheck;
+  const self = await safe('회사 발표 점수', () => getSelfReported({ firstRun, save: !args.has('--demo') }), null, problems);
+  // 점수 합치기: 종합은 Artificial Analysis, 추론·코딩·지식은 Epoch AI 가 먼저, 없으면 회사 발표(표시 붙임)
+  const scores = {};
+  for (const k of new Set([...Object.keys(aa || {}), ...Object.keys(epoch || {}), ...Object.keys(self || {})])) {
+    const e = epoch?.[k] || {}, s = self?.[k] || {};
+    const row = { overall: aa?.[k] ?? null, self: {} };
+    for (const f of ['reasoning', 'coding', 'knowledge']) {
+      if (e[f] != null) row[f] = e[f];
+      else if (s[f] != null) { row[f] = s[f]; row.self[f] = s.link; }
+      else row[f] = null;
+    }
+    scores[k] = row;
+  }
   const since = state.lastModelCheck || Date.now() / 1000 - 30 * 86400;
   // Claude·GPT·Gemini 를 맨 앞에, 그 안에서는 최신순
   const rank = (m) => COMPANIES.findIndex((c) => c.name === m.company);

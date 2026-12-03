@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, esc } from './util.js';
 import { THEME_HEAD, THEME_BTN, THEME_FIX } from './theme.js';
+import { modelKey } from './sources/epoch.js';
 export { renderPolicy } from './policy-page.js';
 
 export const DOCS = path.join(ROOT, 'docs');
@@ -167,6 +168,8 @@ th:first-child,td:first-child{position:sticky;left:0;background:var(--card);z-in
 td:first-child{font-weight:700}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .won2{display:block;color:var(--sub);font-size:.76rem}
+.pub{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:6px;font-size:.68rem;font-weight:700;text-decoration:none;background:rgba(255,159,10,.16);color:#C77700;vertical-align:1px}
+html[data-theme=dark] .pub{color:#FFB340}
 tr.group td{font-size:.8rem;font-weight:700;color:var(--alt-sub);padding-top:20px}
 .empty{color:var(--alt-sub);margin-top:30px;font-size:1.1rem}
 
@@ -234,21 +237,28 @@ ${body}<script>${THEME_FIX}${SCRIPT}</script></body></html>`;
 const usd = (v) => (v === 0 ? '무료' : `$${v < 1 ? v.toFixed(3) : v.toFixed(2)}`);
 const wonText = (v, rate) => (rate && v ? `약 ${Math.round(v * rate).toLocaleString('ko-KR')}원` : '');
 const score = (s) => (s == null ? '–' : Number(s).toFixed(1));
+// 점수 칸: 회사 발표값이면 작은 "발표" 표시와 원문 링크
+const cell = (row, f) => {
+  const v = row?.[f];
+  if (v == null) return '–';
+  const link = row.self?.[f];
+  return link ? `${score(v)}<a class="pub" href="${esc(link)}" title="회사가 직접 발표한 값(제3자 측정 아님)">발표</a>` : score(v);
+};
 const md = (iso) => `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}일`;
 
 function modelTable(models, rate, scores, { grouped = false } = {}) {
   let last = '';
   const rows = models
     .map((m) => {
-      const s = scores?.[m.name.toLowerCase()] || {};
+      const s = scores?.[modelKey(m.name)] || {};
       const group = grouped && m.company !== last ? `<tr class="group"><td colspan="9">${mark(m.company)}${esc(m.company)}</td></tr>` : '';
       last = m.company;
       return `${group}<tr><td>${mark(m.company)}${esc(m.name)}</td><td>${esc(m.company)}</td><td class="num">${m.released.slice(5).replace('-', '.')}</td>
 <td class="num">${usd(m.inputUsd)}<span class="won2">${wonText(m.inputUsd, rate)}</span></td><td class="num">${usd(m.outputUsd)}<span class="won2">${wonText(m.outputUsd, rate)}</span></td>
-<td class="num">${score(s.overall)}</td><td class="num">${score(s.reasoning)}</td><td class="num">${score(s.coding)}</td><td class="num">${score(s.knowledge)}</td></tr>`;
+<td class="num">${score(s.overall)}</td><td class="num">${cell(s, 'reasoning')}</td><td class="num">${cell(s, 'coding')}</td><td class="num">${cell(s, 'knowledge')}</td></tr>`;
     })
     .join('');
-  return `<div class="sheet"><div class="scroll"><table><thead><tr><th>모델</th><th>회사</th><th class="num">등록일</th><th class="num">입력 (100만 토큰)</th><th class="num">출력 (100만 토큰)</th><th class="num">종합</th><th class="num">추론</th><th class="num">코딩</th><th class="num">지식</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  return `<div class="sheet"><div class="scroll"><table><thead><tr><th>모델</th><th>회사</th><th class="num">등록일</th><th class="num">입력 (100만 토큰)</th><th class="num">출력 (100만 토큰)</th><th class="num">종합<span class="won2">AA 지수</span></th><th class="num">추론<span class="won2">GPQA Diamond</span></th><th class="num">코딩<span class="won2">SWE-bench</span></th><th class="num">지식<span class="won2">SimpleQA</span></th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 
 const ORBS = [
@@ -329,7 +339,7 @@ ${facts.length ? `<section class="stage facts" data-stage><div class="pin">${fac
   ${d.priceChanges.length ? `<h2 class="big rv" style="margin-top:110px">가격이 바뀐 모델.</h2><ul class="news">${d.priceChanges.map((c) => `<li><span class="d">변동</span><span style="font-weight:700">${esc(c.name)}: 입력 ${usd(c.before[0])} → ${usd(c.after[0])}, 출력 ${usd(c.before[1])} → ${usd(c.after[1])}</span></li>`).join('')}</ul>` : ''}
   <div class="next"><a href="policy.html">지원 정책 브리핑 보기</a><a href="../index.html">지난 브리핑</a></div>
 </div></section>
-<footer><div class="in">출처: OpenRouter 모델 목록(가격, 등록일), OpenAI와 Google 공식 블로그 RSS, 환율 open.er-api.com. ${d.scores ? '성능 점수: Artificial Analysis.' : '성능 점수는 연결 전이라 비워 두었어요.'} 회사 아이콘: Lobe Icons(MIT), 각 상표는 해당 회사의 것이에요.${d.problems.length ? `<br>오늘 불러오지 못한 출처: ${esc(d.problems.join(', '))}` : ''}</div></footer>`;
+<footer><div class="in">출처: OpenRouter 모델 목록(가격, 등록일), OpenAI와 Google 공식 블로그 RSS, 환율 open.er-api.com. 성능 점수: 종합은 Artificial Analysis, 추론(GPQA Diamond)·코딩(SWE-bench Verified)·지식(SimpleQA Verified)은 Epoch AI 측정값(CC BY 4.0)이에요. "발표" 표시는 Epoch 측정이 아직 없어 회사 발표문에서 가져온 값이라 공정한 비교가 아닐 수 있어요. 점수는 0~100이고 높을수록 좋아요. 회사 아이콘: Lobe Icons(MIT), 각 상표는 해당 회사의 것이에요.${d.problems.length ? `<br>오늘 불러오지 못한 출처: ${esc(d.problems.join(', '))}` : ''}</div></footer>`;
   return write(`${day.date}/ai.html`, layout({ title: `AI 모델 브리핑 ${day.date}`, page: 'ai', body }));
 }
 
