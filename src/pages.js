@@ -55,6 +55,33 @@ a:focus-visible,button:focus-visible{outline:2px solid #2997FF;outline-offset:3p
 .hero .copy{position:relative;opacity:calc(1 - var(--p,0) * 1.8);transform:translateY(calc(var(--p,0) * -60px))}
 .scroll-hint{position:absolute;bottom:28px;left:0;right:0;font-size:.8rem;color:var(--gray);opacity:calc(1 - var(--p,0) * 4)}
 
+/* 0장: 한눈 요약판 (질문 57). 열자마자 한 화면 안에서 오늘 내용이 끝난다 */
+.glance{position:relative;min-height:calc(100vh - 48px);display:flex;align-items:center;overflow:hidden;background:radial-gradient(60% 50% at 15% 0%,rgba(217,119,87,.16),transparent 70%),radial-gradient(50% 50% at 90% 10%,rgba(16,163,127,.13),transparent 70%),radial-gradient(60% 60% at 60% 110%,rgba(155,114,203,.16),transparent 70%),#000}
+.glance .wrap{width:min(1080px,100%);margin:0 auto;padding:clamp(28px,5vh,56px) 22px}
+.g-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.g-head h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:0}
+.g-sum{list-style:none;margin:18px 0 0;padding:0;font-size:clamp(1rem,1.6vw,1.15rem);color:#D2D2D7}
+.g-sum li{padding:3px 0}.g-sum li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#F5F5F7;margin:0 12px 3px 2px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(20px,4vh,36px)}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:20px 22px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);min-width:0}
+.card .k{font-size:.85rem;color:var(--gray);font-weight:600}
+.card .v{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.card .s{font-size:.9rem;color:#D2D2D7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .v.hot{color:#FF6961}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.trio a{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:18px;text-decoration:none;color:#fff;min-width:0}
+.trio .g2{font-size:1.9rem;line-height:1;flex:none}
+.trio b{display:block;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trio small{display:block;font-size:.8rem;opacity:.85}
+#more,#tiles{scroll-margin-top:48px}
+.more{display:inline-flex;align-items:center;gap:8px;color:#2997FF;text-decoration:none;font-weight:600;font-size:.95rem;margin-top:clamp(18px,3vh,28px)}
+.more:hover{text-decoration:underline}
+.mini{list-style:none;margin:14px 0 0;padding:0}
+.mini li{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;padding:12px 18px;border-radius:16px;background:rgba(255,255,255,.06);margin-bottom:8px}
+.mini .dd{font-weight:800;font-size:1.25rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.mini .dd.hot{color:#FF6961}
+.mini b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini small{color:var(--gray);font-size:.82rem}
+.mini .btn{margin:0;padding:7px 16px;font-size:.85rem}
+
 /* 2장: 결론 숫자. 고정된 무대에서 세 장면이 차례로 바뀐다 */
 .facts{height:320vh;background:#000}
 .fact{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 22px;opacity:0;transform:translateY(40px) scale(.97);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -160,6 +187,10 @@ footer .in{max-width:1000px;margin:0 auto}
   .news li{grid-template-columns:1fr;gap:4px}
   .plist li{grid-template-columns:92px 1fr;gap:16px}.plist li .act{grid-column:2}
   .nav span{gap:14px}
+  .cards{gap:8px}.card{padding:14px 12px;border-radius:16px}.card .k{font-size:.72rem}.card .v{font-size:1.6rem}.card .s{font-size:.74rem;white-space:normal}
+  .trio{grid-template-columns:1fr;gap:8px}.trio a{padding:10px 14px}
+  .g-sum{font-size:.95rem}
+  .mini li{grid-template-columns:60px 1fr;padding:10px 14px}.mini .btn{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .hero,.facts,.bars{height:auto}.pin{position:relative;height:auto;padding:90px 22px}
@@ -258,15 +289,30 @@ export function renderAi(day, d) {
     .join('');
 
   const headline = d.newModels.length ? `새 모델 ${d.newModels.length}개.` : '새 모델 없음.';
+  const sum = String(d.lines || '').split('\n').map((l) => l.replace(/^•\s*/, '').trim()).filter(Boolean);
+  const card = (k, v, s, cls = '') => `<div class="card"><div class="k">${k}</div><div class="v${cls}">${v}</div><div class="s">${s}</div></div>`;
   const body = `
-<section class="stage hero" data-stage><div class="pin">${orbs()}
+<section class="glance"><div class="wrap">
+  <div class="g-head"><div><p class="eyebrow" style="margin-bottom:6px">${esc(day.label)} 아침, AI 모델</p><h1><span class="grad">${esc(headline)}</span></h1></div>
+  <p style="margin:0;color:var(--gray);font-size:.9rem">${d.firstRun ? '첫 실행: 최근 30일치' : '어제 브리핑 이후'}</p></div>
+  <ul class="g-sum">${sum.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
+  <div class="cards">
+    ${card(d.newModels.length ? '새 모델' : '새 모델', `${d.newModels.length}개`, d.newModels.length ? esc(d.newModels.slice(0, 2).map((m) => m.name).join(', ')) : '어제 이후 없음')}
+    ${cheap ? card(`가장 싼 ${word}`, usd(cheap.outputUsd), `${mark(cheap.company)}${esc(cheap.name)}, ${wonText(cheap.outputUsd, d.rate)}`) : card('가장 싼 모델', '–', '')}
+    ${dear ? card(`가장 비싼 ${word}`, usd(dear.outputUsd), `${mark(dear.company)}${esc(dear.name)}, ${wonText(dear.outputUsd, d.rate)}`) : card('가장 비싼 모델', '–', '')}
+  </div>
+  <div class="trio">${['Anthropic', 'OpenAI', 'Google'].map((c) => { const m = latest(c); return m ? `<a class="t-${slug(c)}" href="#tiles"><span class="g2">${glyph(c)}</span><span style="min-width:0"><b>${esc(m.name)}</b><small>${md(m.released)} 등록, 출력 ${usd(m.outputUsd)}</small></span></a>` : ''; }).join('')}</div>
+  <a class="more" href="#more">자세히 보기 ↓</a>
+</div></section>
+<div id="more"></div>
+<section class="stage hero" data-stage style="height:150vh"><div class="pin">${orbs()}
   <div class="copy"><p class="eyebrow">AI 모델 브리핑, ${esc(day.label)}</p><h1 class="mega"><span class="grad">${esc(headline)}</span></h1>
   <p class="lead">${d.firstRun ? '첫 실행이라 최근 30일 동안 등록된 대화형 AI 모델을 모았어요.' : '어제 브리핑 이후 새로 등록된 대화형 AI 모델이에요.'}</p></div>
   <div class="scroll-hint">아래로 내려 보세요</div></div></section>
 
 ${facts.length ? `<section class="stage facts" data-stage><div class="pin">${facts.join('')}<div class="dots">${facts.map(() => '<i></i>').join('')}</div></div></section>` : ''}
 
-<section class="light"><div class="sec center">
+<section class="light" id="tiles"><div class="sec center">
   <p class="eyebrow rv">Claude, GPT, Gemini</p><h2 class="big rv d1">3사의 가장 새로운 모델.</h2>
   <div class="tiles">${['Anthropic', 'OpenAI', 'Google'].map((c, i) => { const m = latest(c); return m ? `<div class="tile t-${slug(c)} rv${i ? ' d' + i : ''}"><div><div class="g">${glyph(c)}</div><h3>${esc(m.name)}</h3><p>${c}, ${md(m.released)} 등록</p></div><div class="p">${usd(m.outputUsd)}<small>출력</small><p style="font-size:.9rem;font-weight:500;letter-spacing:0">${wonText(m.outputUsd, d.rate)}</p></div></div>` : ''; }).join('')}</div>
 </div></section>
@@ -304,7 +350,23 @@ export function renderPolicy(day, d) {
   const item = (p) => `<li class="rv"><div class="dd${p.dLeft !== null && p.dLeft <= 3 ? ' hot' : ''}">${p.dLeft === null ? '상시' : 'D-' + p.dLeft}<small>${deadlineText(p)}</small></div>
 <div><h3>${esc(p.title)}${p.needCheck ? '<span class="flag">원문 확인 필요</span>' : ''}</h3><p>${esc(p.agency)}, 대상: ${esc(p.target)}</p><p>${esc(p.summary)}</p></div><div class="act"><a class="btn" href="${esc(p.link)}">신청 안내</a></div></li>`;
   const headline = d.soon.length ? `곧 마감 ${d.soon.length}건.` : d.fresh.length ? `새 정책 ${d.fresh.length}건.` : '새 정책 없음.';
+  const top = [...d.all].sort((a, b) => (a.dLeft ?? 999) - (b.dLeft ?? 999)).slice(0, 3);
+  const near = top[0] && top[0].dLeft !== null ? top[0] : null;
+  const card = (k, v, s, cls = '') => `<div class="card"><div class="k">${k}</div><div class="v${cls}">${v}</div><div class="s">${s}</div></div>`;
   const body = `
+<section class="glance"><div class="wrap">
+  <div class="g-head"><div><p class="eyebrow" style="margin-bottom:6px">${esc(day.label)} 아침, 지원 정책</p><h1><span class="grad">${esc(headline)}</span></h1></div>
+  <p style="margin:0;color:var(--gray);font-size:.9rem">전국, 경상북도, 구미시 / 마감 지난 공고 제외</p></div>
+  ${d.isDemo ? '<p class="demo" style="margin:16px 0 0;max-width:none;text-align:left">[예시] 가짜 자료로 도는 시험판이에요. 공공데이터포털 키를 넣으면 실제 정책으로 바뀌어요.</p>' : ''}
+  <div class="cards">
+    ${near ? card('가장 가까운 마감', `D-${near.dLeft}`, esc(near.title), near.dLeft <= 3 ? ' hot' : '') : card('가장 가까운 마감', '–', '마감일 있는 정책 없음')}
+    ${card('새로 올라온 정책', `${d.fresh.length}건`, d.fresh.length ? esc(d.fresh[0].title) + (d.fresh.length > 1 ? ` 외 ${d.fresh.length - 1}건` : '') : '어제 이후 없음')}
+    ${card('지금 신청 가능', `${d.all.length}건`, '내 조건에 맞는 정책')}
+  </div>
+  ${top.length ? `<ul class="mini">${top.map((p) => `<li><span class="dd${p.dLeft !== null && p.dLeft <= 3 ? ' hot' : ''}">${p.dLeft === null ? '상시' : 'D-' + p.dLeft}</span><span style="min-width:0"><b>${esc(p.title)}</b><small>${esc(p.agency)}, ${deadlineText(p)}</small></span><a class="btn" href="${esc(p.link)}">신청 안내</a></li>`).join('')}</ul>` : ''}
+  <a class="more" href="#more">자세히 보기 ↓</a>
+</div></section>
+<div id="more"></div>
 <section class="stage hero" data-stage style="height:150vh"><div class="pin">
   <div class="copy"><p class="eyebrow">지원 정책 브리핑, ${esc(day.label)}</p><h1 class="mega"><span class="grad">${esc(headline)}</span></h1>
   <p class="lead">전국, 경상북도, 구미시 정책 가운데 내 조건에 맞는 것만 모았어요. 마감이 지난 공고는 뺐어요.</p>
