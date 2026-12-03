@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, esc } from './util.js';
+import { THEME_HEAD, THEME_BTN, THEME_FIX } from './theme.js';
 
 const DOCS = path.join(ROOT, 'docs');
 const md = (iso) => `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}일`;
@@ -16,7 +17,10 @@ const md = (iso) => `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}�
 const CSS = `
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
 :root{--bg:#F2F4F6;--card:#fff;--ink:#191F28;--sub:#4E5968;--mute:#8B95A1;--line:#E5E8EB;--blue:#3182F6;--blue-d:#1B64DA;--blue-l:#E8F3FF;--red:#F04452;--red-l:#FFEEEE;
-  --gumi:#00A6A6;--gumi-l:#E0F7F6;--gb:#7B61FF;--gb-l:#EFEBFF;--nat:#3182F6;--nat-l:#E8F3FF}
+  --gumi:#00A6A6;--gumi-l:#E0F7F6;--gb:#7B61FF;--gb-l:#EFEBFF;--nat:#3182F6;--nat-l:#E8F3FF;--hero-go:#191F28;--demo-bg:#FFF8E1;--demo-fg:#8A6100;--always:#EEF0F3;--btn2:#E5E8EB;--nav-bg:rgba(255,255,255,.86);--shadow:0 1px 3px rgba(0,0,0,.04);color-scheme:light}
+html[data-theme=dark]{--bg:#101013;--card:#1E1E24;--ink:#ECECEF;--sub:#B0B0B8;--mute:#80808A;--line:#2E2E36;--blue:#4593FC;--blue-d:#3182F6;--blue-l:rgba(69,147,252,.2);--red:#FF5B67;--red-l:rgba(255,91,103,.18);
+  --gumi:#3DD6CF;--gumi-l:rgba(61,214,207,.15);--gb:#A592FF;--gb-l:rgba(165,146,255,.17);--nat:#6AAEFF;--nat-l:rgba(106,174,255,.16);
+  --demo-bg:rgba(255,214,102,.12);--demo-fg:#FFD666;--always:#2A2A32;--btn2:#2A2A32;--nav-bg:rgba(16,16,19,.86);--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -24,11 +28,12 @@ html.big body{font-size:20px}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
 
-.nav{position:sticky;top:0;z-index:20;height:56px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:20;height:56px;background:var(--nav-bg);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
 .nav .in{max-width:760px;margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:.9rem}
 .nav b{font-size:1.05rem;font-weight:700}
 .nav span{display:flex;gap:18px;align-items:center}
 .nav a{text-decoration:none;color:var(--sub)}.nav a.on{color:var(--ink);font-weight:700}
+.theme{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:none;color:var(--sub);font:inherit;font-size:.82rem;cursor:pointer;padding:5px 11px;border-radius:99px}
 .size{border:0;background:var(--bg);color:var(--sub);font:inherit;font-size:.82rem;cursor:pointer;padding:6px 12px;border-radius:99px}
 
 .col{max-width:760px;margin:0 auto;padding:0 20px}
@@ -36,7 +41,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .date{color:var(--mute);font-size:.95rem;font-weight:600;margin:0}
 h1{font-size:clamp(1.75rem,4.6vw,2.35rem);line-height:1.3;letter-spacing:-.03em;margin:8px 0 0;font-weight:700}
 h1 em{font-style:normal;color:var(--blue)}
-.demo{margin:18px 0 0;padding:12px 16px;border-radius:14px;background:#FFF8E1;color:#8A6100;font-size:.88rem}
+.demo{margin:18px 0 0;padding:12px 16px;border-radius:14px;background:var(--demo-bg);color:var(--demo-fg);font-size:.88rem}
 
 /* 핵심 한 장: 애플카드처럼 색 카드에 크게 */
 .hero{margin-top:22px;border-radius:28px;padding:26px 26px 22px;color:#fff;position:relative;overflow:hidden;
@@ -47,11 +52,11 @@ h1 em{font-style:normal;color:var(--blue)}
 .hero .dd{font-size:clamp(3.6rem,13vw,5.6rem);font-weight:800;letter-spacing:-.05em;line-height:1;margin:6px 0 10px;font-variant-numeric:tabular-nums}
 .hero .t{font-size:1.25rem;font-weight:700;line-height:1.35}
 .hero .m{opacity:.9;font-size:.92rem;margin-top:2px}
-.hero .go{display:flex;align-items:center;justify-content:center;margin-top:18px;height:52px;border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;position:relative;z-index:1}
+.hero .go{display:flex;align-items:center;justify-content:center;margin-top:18px;height:52px;border-radius:14px;background:#fff;color:var(--hero-go);text-decoration:none;font-weight:700;position:relative;z-index:1}
 .hero .go:hover{background:#F9FAFB}
 
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.stat{background:var(--card);border-radius:20px;padding:16px 18px}
+.stat{background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow)}
 .stat .k{font-size:.82rem;color:var(--mute);font-weight:600}
 .stat .v{font-size:1.7rem;font-weight:800;letter-spacing:-.03em;margin-top:2px;font-variant-numeric:tabular-nums}
 .stat .v small{font-size:1rem;font-weight:700;margin-left:2px}
@@ -64,7 +69,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .lane .bar{position:relative;height:48px;border-radius:14px;background:var(--bg);overflow:hidden}
 .lane .fillb{position:absolute;inset:0 auto 0 0;width:0;border-radius:14px;background:var(--blue-l);transition:width 1s cubic-bezier(.2,.8,.2,1)}
 .lane.hot .fillb{background:var(--red-l)}
-.lane.always .fillb{background:#EEF0F3}
+.lane.always .fillb{background:var(--always)}
 .in .lane .fillb,.lane.shown .fillb{width:var(--w)}
 .lane .row{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px}
 .lane .nm{font-weight:600;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -76,11 +81,11 @@ h1 em{font-style:normal;color:var(--blue)}
 .sect{margin-top:44px}
 .sect>h2{font-size:1.4rem;letter-spacing:-.03em;margin:0 4px 12px}
 .sect>h2 small{color:var(--blue);margin-left:6px}
-.pc{background:var(--card);border-radius:24px;padding:22px 22px 20px;margin-bottom:12px}
+.pc{background:var(--card);box-shadow:var(--shadow);border-radius:24px;padding:22px 22px 20px;margin-bottom:12px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:8px}
 .c-gumi{background:var(--gumi-l);color:var(--gumi)}.c-gb{background:var(--gb-l);color:var(--gb)}.c-nat{background:var(--nat-l);color:var(--nat)}
-.c-new{background:var(--ink);color:#fff}.c-chk{background:var(--red-l);color:var(--red)}
+.c-new{background:var(--ink);color:var(--card)}.c-chk{background:var(--red-l);color:var(--red)}
 .pc h3{font-size:1.25rem;letter-spacing:-.02em;line-height:1.4;margin:12px 0 6px}
 .pc .what{color:var(--sub);margin:0}
 .pc dl{display:grid;grid-template-columns:64px 1fr;gap:6px 12px;margin:14px 0 0;font-size:.92rem}
@@ -102,12 +107,13 @@ h1 em{font-style:normal;color:var(--blue)}
 
 footer{max-width:760px;margin:40px auto 0;padding:20px 20px 64px;color:var(--mute);font-size:.8rem;line-height:1.7}
 .next{display:flex;gap:10px;margin-top:28px}
-.next a{flex:1;display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;background:#E5E8EB;color:var(--sub);text-decoration:none;font-weight:700}
+.next a{flex:1;display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;background:var(--btn2);color:var(--sub);text-decoration:none;font-weight:700}
 
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 
 @media (max-width:560px){
+  .theme .tx{display:none}.theme{padding:5px 8px}
   .stats{gap:8px}.stat{padding:12px 12px;border-radius:16px}.stat .k{font-size:.72rem}.stat .v{font-size:1.35rem}
   .nav .in{padding:0 14px}.nav b{font-size:.95rem}.nav span{gap:10px;font-size:.8rem}.size{padding:5px 9px;font-size:.75rem}.hero{padding:22px 20px 18px}
 }
@@ -174,10 +180,10 @@ ${d.fresh.length ? d.fresh.map(card).join('') : '<div class="empty">어제 이�
 </main>
 <footer>전국, 경상북도, 구미시 정책 가운데 내 조건에 맞는 것만 모았고, 마감이 지난 공고는 뺐어요. "원문 확인 필요"는 기관 게시판 글에서 마감일을 읽어 온 정책이라 신청 전에 원문으로 한 번 더 확인해 주세요.${d.problems.length ? `<br>오늘 불러오지 못한 출처: ${esc(d.problems.join(', '))}` : ''}</footer>`;
 
-  const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>지원 정책 브리핑 ${esc(day.date)}</title><style>${CSS}</style></head><body>
-<nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="../index.html" style="text-decoration:none">아침 브리핑</a></b><span><a href="ai.html">AI 모델</a><a href="policy.html" class="on">지원 정책</a><a href="../index.html">지난 브리핑</a>${SIZE_BTN}</span></div></nav>
-${body}<script>${SCRIPT}</script></body></html>`;
+  const html = `<!DOCTYPE html><html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지원 정책 브리핑 ${esc(day.date)}</title>${THEME_HEAD}<style>${CSS}</style></head><body>
+<nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="../index.html" style="text-decoration:none">아침 브리핑</a></b><span><a href="ai.html">AI 모델</a><a href="policy.html" class="on">지원 정책</a><a href="../index.html">지난 브리핑</a>${SIZE_BTN}${THEME_BTN}</span></div></nav>
+${body}<script>${THEME_FIX}${SCRIPT}</script></body></html>`;
   const file = path.join(DOCS, day.date, 'policy.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);

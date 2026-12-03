@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, esc } from './util.js';
+import { THEME_HEAD, THEME_BTN, THEME_FIX } from './theme.js';
 export { renderPolicy } from './policy-page.js';
 
 export const DOCS = path.join(ROOT, 'docs');
@@ -40,10 +41,10 @@ export const mark = (c) => logo(c);
 const CSS = `
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
 :root{--bg:#000;--fg:#F5F5F7;--sub:#86868B;--alt:#161617;--alt-fg:#F5F5F7;--alt-sub:#A1A1A6;--card:#1C1C1E;--card-line:#2C2C2E;--line:#38383A;--track:#1C1C1E;
-  --nav:rgba(22,22,23,.72);--navfg:rgba(245,245,247,.8);--navline:rgba(255,255,255,.08);--glass:rgba(255,255,255,.07);--glass-line:rgba(255,255,255,.1);--sum:#D2D2D7;--dot:#424245;--link:#2997FF;
+  --nav:rgba(22,22,23,.72);--navfg:rgba(245,245,247,.8);--navline:rgba(255,255,255,.08);--glass:rgba(255,255,255,.07);--glass-line:rgba(255,255,255,.1);--sum:#D2D2D7;--dot:#424245;--link:#2997FF;--shadow:none;
   --gem:linear-gradient(90deg,#4796E3,#9B72CB,#D96570);color-scheme:dark}
-html[data-theme=light]{--bg:#FFFFFF;--fg:#1D1D1F;--sub:#6E6E73;--alt:#F5F5F7;--alt-fg:#1D1D1F;--alt-sub:#6E6E73;--card:#FFFFFF;--card-line:#E8E8ED;--line:#D2D2D7;--track:#E8E8ED;
-  --nav:rgba(255,255,255,.75);--navfg:rgba(29,29,31,.8);--navline:rgba(0,0,0,.08);--glass:#F5F5F7;--glass-line:rgba(0,0,0,.05);--sum:#424245;--dot:#D2D2D7;--link:#0066CC;color-scheme:light}
+html[data-theme=light]{--bg:#FFFFFF;--fg:#1D1D1F;--sub:#6E6E73;--alt:#F5F5F7;--alt-fg:#1D1D1F;--alt-sub:#6E6E73;--card:#FFFFFF;--card-line:#D2D2D7;--line:#C7C7CC;--track:#E8E8ED;
+  --nav:rgba(255,255,255,.75);--navfg:rgba(29,29,31,.8);--navline:rgba(0,0,0,.08);--glass:#FFFFFF;--glass-line:#D2D2D7;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.14);--sum:#424245;--dot:#D2D2D7;--link:#0066CC;color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -84,7 +85,7 @@ html[data-theme=light] .grad{background:linear-gradient(90deg,#C8643F,#D97757 30
 .g-sum{list-style:none;margin:18px 0 0;padding:0;font-size:clamp(1rem,1.6vw,1.15rem);color:var(--sum)}
 .g-sum li{padding:3px 0}.g-sum li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--fg);margin:0 12px 3px 2px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(20px,4vh,36px)}
-.card{background:var(--glass);border:1px solid var(--glass-line);border-radius:22px;padding:20px 22px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);min-width:0}
+.card{background:var(--glass);border:1px solid var(--glass-line);box-shadow:var(--shadow);border-radius:22px;padding:20px 22px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);min-width:0}
 .card .k{font-size:.85rem;color:var(--sub);font-weight:600}
 .card .v{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
 .card .s{font-size:.9rem;color:var(--sum);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -156,7 +157,7 @@ html[data-theme=light] .grad{background:linear-gradient(90deg,#C8643F,#D97757 30
 .news .d{color:var(--alt-sub);font-size:.9rem;font-variant-numeric:tabular-nums}
 .news a{font-size:clamp(1.1rem,2.2vw,1.45rem);font-weight:700;letter-spacing:-.02em;text-decoration:none;line-height:1.35}
 .news a:hover{text-decoration:underline}
-.sheet{margin-top:44px;background:var(--card);border:1px solid var(--card-line);border-radius:24px;overflow:hidden;text-align:left}
+.sheet{margin-top:44px;background:var(--card);border:1px solid var(--card-line);box-shadow:var(--shadow);border-radius:24px;overflow:hidden;text-align:left}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{border-collapse:separate;border-spacing:0;width:100%;min-width:880px;font-size:.92rem}
 th,td{padding:13px 16px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--card-line)}
@@ -192,10 +193,6 @@ footer .in{max-width:1000px;margin:0 auto}
 }
 `;
 
-// 화면을 그리기 전에 테마를 정한다(저장한 선택 → 없으면 기기 설정). 깜빡임 방지.
-const THEME_HEAD = `<script>(function(){var t;try{t=localStorage.getItem('brief-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;})()</script>`;
-const THEME_BTN = `<button class="theme" type="button" aria-label="화면 밝기 바꾸기" onclick="var h=document.documentElement,t=h.dataset.theme==='light'?'dark':'light';h.dataset.theme=t;try{localStorage.setItem('brief-theme',t)}catch(e){}this.querySelector('.tx').textContent=t==='light'?'다크 모드':'라이트 모드';this.querySelector('.ic').textContent=t==='light'?'☾':'☀'"><span class="ic">☀</span><span class="tx">라이트 모드</span></button>`;
-const THEME_FIX = `(function(){var b=document.querySelector('.theme');if(!b)return;var l=document.documentElement.dataset.theme==='light';b.querySelector('.tx').textContent=l?'다크 모드':'라이트 모드';b.querySelector('.ic').textContent=l?'☾':'☀';})();`;
 
 // 스크롤에 따라 장면을 바꾸는 작은 스크립트
 const SCRIPT = String.raw`
