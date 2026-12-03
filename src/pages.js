@@ -38,6 +38,8 @@ function buildSprite() {
 }
 const logo = (c, cls = 'mk') => (BRAND[c] ? `<svg class="${cls}" aria-hidden="true"><use href="#lg-${slug(c)}"/></svg>` : `<span class="${cls} dot" aria-hidden="true">•</span>`);
 export const mark = (c) => logo(c);
+// 카톡 목록에 쓸 회사 로고 그림(docs/img, GitHub Pages 에 함께 올라감)
+export const logoPng = (c) => (BRAND[c] ? `img/${BRAND[c][1]}.png` : null);
 
 const CSS = `
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
@@ -292,7 +294,9 @@ export function renderAi(day, d) {
     .map((m, i) => `<div class="row"><span class="n">${mark(m.company)}${esc(m.name)}</span><div class="track"><div class="fill f-${slug(m.company)}" style="--w:${Math.max(2, (m.outputUsd / max) * 100).toFixed(1)}%;--i:${i}"></div></div><span class="v">${usd(m.outputUsd)}</span></div>`)
     .join('');
 
-  const headline = d.newModels.length ? `새 모델 ${d.newModels.length}개.` : '새 모델 없음.';
+  // 새 모델 수는 '어제 브리핑 이후' 기준. 첫 실행만 최근 30일이라 그렇게 적는다. 없는 날은 없다고 분명히 쓴다
+  const headline = d.newModels.length ? `${d.firstRun ? '최근 30일 ' : ''}새 모델 ${d.newModels.length}개.` : '오늘은 새 모델이 없어요.';
+  const recent = d.recent || [];
   const sum = String(d.lines || '').split('\n').map((l) => l.replace(/^•\s*/, '').trim()).filter(Boolean);
   const card = (k, v, s) => `<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
   const body = `
@@ -301,7 +305,7 @@ export function renderAi(day, d) {
   <p style="margin:0;color:var(--sub);font-size:.9rem">${d.firstRun ? '첫 실행: 최근 30일치' : '어제 브리핑 이후'}</p></div>
   <ul class="g-sum">${sum.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
   <div class="cards">
-    ${card('새 모델', `${d.newModels.length}개`, d.newModels.length ? esc(d.newModels.slice(0, 2).map((m) => m.name).join(', ')) : '어제 이후 없음')}
+    ${card('새 모델', `${d.newModels.length}개`, d.newModels.length ? esc(d.newModels.slice(0, 2).map((m) => m.name).join(', ')) : d.newest ? `가장 최근: ${esc(d.newest.name)}, ${md(d.newest.released)}` : '어제 이후 없음')}
     ${cheap ? card(`가장 싼 ${word}`, usd(cheap.outputUsd), `${mark(cheap.company)}${esc(cheap.name)}, ${wonText(cheap.outputUsd, d.rate)}`) : card('가장 싼 모델', '–', '')}
     ${dear ? card(`가장 비싼 ${word}`, usd(dear.outputUsd), `${mark(dear.company)}${esc(dear.name)}, ${wonText(dear.outputUsd, d.rate)}`) : card('가장 비싼 모델', '–', '')}
   </div>
@@ -311,7 +315,7 @@ export function renderAi(day, d) {
 <div id="more"></div>
 <section class="stage hero" data-stage style="height:150vh"><div class="pin">${orbs()}
   <div class="copy"><p class="eyebrow">AI 모델 브리핑, ${esc(day.label)}</p><h1 class="mega"><span class="grad">${esc(headline)}</span></h1>
-  <p class="lead">${d.firstRun ? '첫 실행이라 최근 30일 동안 등록된 대화형 AI 모델을 모았어요.' : '어제 브리핑 이후 새로 등록된 대화형 AI 모델이에요.'}</p></div>
+  <p class="lead">${d.firstRun ? '첫 실행이라 최근 30일 동안 등록된 대화형 AI 모델을 모았어요.' : d.newModels.length ? '어제 브리핑 이후 새로 등록된 대화형 AI 모델이에요.' : '어제 브리핑 이후 새로 등록된 모델은 없어요. 아래에서 최근 7일 동안 나온 모델과 주요 모델의 오늘 가격을 볼 수 있어요.'}</p></div>
   <div class="scroll-hint">아래로 내려 보세요</div></div></section>
 
 ${facts.length ? `<section class="stage facts" data-stage><div class="pin">${facts.join('')}<div class="dots">${facts.map(() => '<i></i>').join('')}</div></div></section>` : ''}
@@ -332,8 +336,8 @@ ${facts.length ? `<section class="stage facts" data-stage><div class="pin">${fac
   <p class="lead rv" style="font-size:.95rem">회사가 직접 발표한 성능 수치는 회사가 잰 값이에요.</p>
 </div>
 <div class="sec center" style="padding-top:0">
-  <p class="eyebrow rv">전체 표</p><h2 class="big rv d1">${esc(word)} 자세히.</h2>
-  ${d.newModels.length ? modelTable(d.newModels, d.rate, d.scores) : '<p class="empty">어제 이후 새로 등록된 모델이 없어요.</p>'}
+  <p class="eyebrow rv">전체 표</p><h2 class="big rv d1">${d.newModels.length ? '새 모델 자세히.' : recent.length ? '최근 7일에 나온 모델.' : '새 모델.'}</h2>
+  ${d.newModels.length ? modelTable(d.newModels, d.rate, d.scores) : recent.length ? `<p class="lead rv">어제 이후 새 모델은 없어요. 대신 최근 7일 동안 등록된 모델이에요.</p>${modelTable(recent, d.rate, d.scores)}` : '<p class="empty">어제 이후 새로 등록된 모델이 없고, 최근 7일 동안 나온 모델도 없어요.</p>'}
   <h2 class="big rv" style="margin-top:110px">주요 모델.</h2><p class="lead rv">Claude, GPT, Gemini는 최신 3개씩, 다른 회사는 최신 1개씩이에요.</p>
   ${modelTable(d.mainModels, d.rate, d.scores, { grouped: true })}
   ${d.priceChanges.length ? `<h2 class="big rv" style="margin-top:110px">가격이 바뀐 모델.</h2><ul class="news">${d.priceChanges.map((c) => `<li><span class="d">변동</span><span style="font-weight:700">${esc(c.name)}: 입력 ${usd(c.before[0])} → ${usd(c.after[0])}, 출력 ${usd(c.before[1])} → ${usd(c.after[1])}</span></li>`).join('')}</ul>` : ''}

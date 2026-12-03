@@ -30,7 +30,8 @@ async function refresh(token) {
   return merged;
 }
 
-export async function sendToMe({ title, body, url }) {
+// list 가 있으면 목록형(제목 + 항목 2~3개 + 버튼 2개), 없으면 글자형으로 보낸다
+export async function sendToMe({ title, body, url, list }) {
   const text = clip(`${title}\n\n${body}`, 195); // 카톡 기본 메시지는 약 200자
   const token = readToken();
   if (!token || !process.env.KAKAO_REST_API_KEY) {
@@ -42,12 +43,21 @@ export async function sendToMe({ title, body, url }) {
     return { sent: false, file };
   }
   const fresh = await refresh(token);
-  const template = {
-    object_type: 'text',
-    text,
-    link: { web_url: url, mobile_web_url: url },
-    button_title: '전체 보기',
-  };
+  const link = (u) => ({ web_url: u, mobile_web_url: u });
+  const template = list
+    ? {
+        object_type: 'list',
+        header_title: clip(list.header, 60),
+        header_link: link(url),
+        contents: list.items.slice(0, 3).map((it) => ({
+          title: clip(it.title, 60),
+          description: clip(it.desc || '', 60),
+          ...(it.image ? { image_url: it.image, image_width: 640, image_height: 640 } : {}),
+          link: link(it.url || url),
+        })),
+        buttons: list.buttons.slice(0, 2).map((b) => ({ title: b.title, link: link(b.url) })),
+      }
+    : { object_type: 'text', text, link: link(url), button_title: '전체 보기' };
   const res = await fetch('https://kapi.kakao.com/v2/api/talk/memo/default/send', {
     method: 'POST',
     headers: { Authorization: `Bearer ${fresh.access_token}` },

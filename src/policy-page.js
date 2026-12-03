@@ -144,7 +144,7 @@ const dText = (p) => (p.dLeft === null ? '상시' : p.dLeft === 0 ? '오늘 마�
 const deadlineText = (p) => (p.dLeft === null ? '상시 신청' : `${md(p.deadline)}까지`);
 const hot = (p) => p.dLeft !== null && p.dLeft <= 3;
 
-const CARD_MAX = 10; // 새 정책 카드는 10장까지 (첫날엔 수백 건이라)
+export const CARD_MAX = 10; // 새 정책 카드는 10장까지 (첫날엔 수백 건이라)
 const GROUP_MAX = 12; // 지역별 목록은 12줄까지 보이고 나머지는 "더 보기"
 const vchip = (p) => (p.verdict === '해당' ? '<span class="chip c-ok">AI 판단: 해당</span>' : p.verdict ? '<span class="chip c-may">AI 판단: 확인 필요</span>' : '');
 
@@ -162,13 +162,13 @@ export function renderPolicy(day, d) {
   };
   const card = (p) => {
     const [rc, rn] = region(p);
-    return `<article class="pc rv"><div class="chips"><span class="chip c-${rc}">${rn}</span>${freshIds.has(p.id) ? '<span class="chip c-new">NEW</span>' : ''}${vchip(p)}${p.needCheck ? '<span class="chip c-chk">원문 확인 필요</span>' : ''}</div>
+    return `<article class="pc rv" id="p-${esc(p.id)}"><div class="chips"><span class="chip c-${rc}">${rn}</span>${freshIds.has(p.id) ? '<span class="chip c-new">NEW</span>' : ''}${vchip(p)}${p.needCheck ? '<span class="chip c-chk">원문 확인 필요</span>' : ''}</div>
 <h3>${esc(p.title)}</h3><p class="what">${esc(p.summary)}</p>
 ${p.reason ? `<p class="why"><b>AI 판단</b> ${esc(p.reason)}</p>` : ''}
 <dl><dt>대상</dt><dd>${esc(clip(String(p.target || '').replace(/\s+/g, ' '), 140))}</dd><dt>기관</dt><dd>${esc(p.agency)}</dd><dt>마감</dt><dd>${hot(p) ? `<b class="hot">${dText(p)}</b>, ` : p.dLeft !== null ? `${dText(p)}, ` : ''}${deadlineText(p)}</dd></dl>
 <a class="go" href="${esc(p.link)}">신청 안내 보기</a></article>`;
   };
-  const row = (p) => `<a href="${esc(p.link)}"><span class="dd${hot(p) ? ' hot' : ''}">${dText(p)}</span><span class="tx"><b>${esc(p.title)}${p.verdict === '해당' ? '<span class="vk c-ok">해당</span>' : ''}</b><small>${esc(p.target)}</small></span><span class="ar">›</span></a>`;
+  const row = (p) => `<a id="r-${esc(p.id)}" href="${esc(p.link)}"><span class="dd${hot(p) ? ' hot' : ''}">${dText(p)}</span><span class="tx"><b>${esc(p.title)}${p.verdict === '해당' ? '<span class="vk c-ok">해당</span>' : ''}</b><small>${esc(p.target)}</small></span><span class="ar">›</span></a>`;
   const groups = [['gumi', '구미시'], ['gb', '경상북도'], ['nat', '전국']]
     .map(([rc, rn]) => {
       const items = byDate.filter((p) => region(p)[0] === rc);

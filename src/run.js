@@ -15,7 +15,8 @@ import { getPolicies } from './sources/policy.js';
 import { judgePolicies } from './judge.js';
 import { aiKakaoLines, koreanNews, KeyBlockedError } from './summarize.js';
 import { sendToMe } from './kakao.js';
-import { renderAi, renderPolicy, renderIndex, DOCS } from './pages.js';
+import { renderAi, renderPolicy, renderIndex, DOCS, logoPng } from './pages.js';
+import { CARD_MAX } from './policy-page.js';
 
 loadEnv();
 const args = new Set(process.argv.slice(2));
@@ -74,13 +75,17 @@ async function aiBriefing() {
     prices[m.id] = [m.inputUsd, m.outputUsd];
   }
 
+  // 새 모델이 없는 날 보여 줄 것: 최근 7일 안에 나온 모델, 전체에서 가장 최근 모델
+  const recent = models.filter((m) => m.created > Date.now() / 1000 - 7 * 86400).sort((a, b) => b.created - a.created);
+  const newest = [...models].sort((a, b) => b.created - a.created)[0] || null;
   const lines = await aiKakaoLines(newModels, priceChanges, news);
-  renderAi(day, { lines, newModels, mainModels, priceChanges, news, rate, scores, problems, firstRun });
+  renderAi(day, { lines, newModels, mainModels, recent, newest, priceChanges, news, rate, scores, problems, firstRun });
   if (models.length) {
     state.prices = prices;
     state.lastModelCheck = Math.floor(Date.now() / 1000);
   }
-  return { title: `[AI 모델 브리핑] ${day.label}`, body: lines, url: pageUrl(`${day.date}/ai.html`), problems };
+  const aiUrl = pageUrl(`${day.date}/ai.html`);
+  return { title: `[AI 모델 브리핑] ${day.label}`, body: lines, url: aiUrl, problems, list: aiList({ newModels, newest, priceChanges, news, mainModels, firstRun, aiUrl }) };
 }
 
 async function policyBriefing() {
@@ -118,7 +123,50 @@ async function policyBriefing() {
     ...soon.slice(0, 2).map((p) => `• D-${p.dLeft} ${p.title}`),
     fresh.length ? `• 새 정책 ${fresh.length}건: ${fresh.slice(0, 2).map((p) => p.title).join(', ')}` : '• 오늘은 새 정책 없음',
   ];
-  return { title: `[지원 정책 브리핑] ${day.label}`, body: lines.join('\n'), url: pageUrl(`${day.date}/policy.html`), problems };
+  const polUrl = pageUrl(`${day.date}/policy.html`);
+  return { title: `[지원 정책 브리핑] ${day.label}`, body: lines.join('\n'), url: polUrl, problems, list: policyList({ soon, fresh, items, polUrl }) };
+}
+
+// ── 카톡 목록형 메시지 (2026-12-03): 제목 + 항목 3개 + 버튼 2개 ──
+const usd = (v) => (v === 0 ? '무료' : `$${v < 1 ? v.toFixed(3) : v.toFixed(2)}`);
+const daysAgo = (sec) => Math.max(0, Math.floor((Date.now() / 1000 - sec) / 86400));
+const img = (c) => (logoPng(c) ? pageUrl(logoPng(c)) : undefined);
+const fill = (items, extra) => { for (const x of extra) if (items.length < 3) items.push(x); return items; };
+
+function aiList({ newModels, newest, priceChanges, news, mainModels, firstRun, aiUrl }) {
+  const items = newModels.slice(0, 3).map((m) => ({
+    title: `${firstRun ? '최근' : '새'} 모델: ${m.name}`,
+    desc: `${m.company}, 출력 ${usd(m.outputUsd)} (100만 토큰)`,
+    image: img(m.company),
+    url: aiUrl,
+  }));
+  if (!newModels.length) {
+    items.push({
+      title: '오늘은 새 모델이 없어요',
+      desc: newest ? `가장 최근: ${newest.name}, ${daysAgo(newest.created)}일 전` : '어제 이후 등록된 모델 없음',
+      image: newest ? img(newest.company) : undefined,
+      url: aiUrl,
+    });
+  }
+  fill(items, priceChanges.map((c) => ({ title: `가격 변동: ${c.name}`, desc: `출력 ${usd(c.before[1])} → ${usd(c.after[1])}`, url: aiUrl })));
+  fill(items, news.map((n) => { const c = n.source.startsWith('Google') ? 'Google' : n.source; return { title: n.ko || n.title, desc: `${n.source} 공식 소식`, image: img(c), url: aiUrl }; }));
+  fill(items, ['Anthropic', 'OpenAI', 'Google'].map((c) => mainModels.find((m) => m.company === c)).filter(Boolean)
+    .map((m) => ({ title: `${m.company} 최신: ${m.name}`, desc: `출력 ${usd(m.outputUsd)} (100만 토큰)`, image: img(m.company), url: `${aiUrl}#tiles` })));
+  const count = newModels.length ? `새 모델 ${newModels.length}개${firstRun ? '(최근 30일)' : ''}` : '새 모델 없음';
+  return { header: `AI 모델 브리핑, ${day.label} · ${count}`, items, buttons: [{ title: 'AI 모델 전체', url: aiUrl }, { title: '지원 정책', url: aiUrl.replace('ai.html', 'policy.html') }] };
+}
+
+function policyList({ soon, fresh, items: all, polUrl }) {
+  const freshTop = new Set(fresh.slice(0, CARD_MAX).map((p) => p.id));
+  const anchor = (p) => `${polUrl}#${freshTop.has(p.id) ? 'p' : 'r'}-${p.id}`;
+  const dd = (p) => (p.dLeft === null ? '상시' : p.dLeft === 0 ? '오늘 마감' : `D-${p.dLeft}`);
+  const one = (p, tag) => ({ title: `${tag}${p.title}`, desc: [dd(p), p.agency, p.verdict && `AI: ${p.verdict}`].filter(Boolean).join(' · '), url: anchor(p) });
+  const items = soon.slice(0, 2).map((p) => one(p, '곧 마감: '));
+  fill(items, fresh.filter((p) => !soon.includes(p)).map((p) => one(p, '새 정책: ')));
+  if (!fresh.length) items.push({ title: '오늘은 새 정책이 없어요', desc: `신청할 수 있는 정책 ${all.length}건`, url: polUrl });
+  fill(items, [...all].filter((p) => p.dLeft !== null && !items.some((i) => i.url === anchor(p))).sort((a, b) => a.dLeft - b.dLeft).map((p) => one(p, '마감 가까움: ')));
+  const head = soon.length ? `곧 마감 ${soon.length}건` : fresh.length ? `새 정책 ${fresh.length}건` : '새 정책 없음';
+  return { header: `지원 정책 브리핑, ${day.label} · ${head}`, items, buttons: [{ title: '정책 전체', url: polUrl }, { title: 'AI 모델', url: polUrl.replace('policy.html', 'ai.html') }] };
 }
 
 function publish() {
