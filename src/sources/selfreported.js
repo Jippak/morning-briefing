@@ -51,7 +51,7 @@ export async function getSelfReported({ firstRun = false, save = true } = {}) {
     try {
       const text = htmlToText(await fetchText(p.link, { headers: { 'User-Agent': 'Mozilla/5.0' }, timeout: 30000 }));
       if (!/GPQA|SWE-bench|SimpleQA/i.test(text)) { cache[p.link] = []; continue; }
-      const raw = await askLlm(PROMPT(text));
+      const raw = await askLlm(PROMPT(text), { think: false, timeout: 120000 });
       if (raw == null) continue; // AI가 답하지 못하면 다음 날 다시 읽는다
       const arr = JSON.parse(String(raw || '[]').replace(/^```(json)?|```$/g, '').trim());
       cache[p.link] = Array.isArray(arr) ? arr : [];

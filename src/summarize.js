@@ -20,11 +20,22 @@ export async function askLlm(prompt, { think = true, timeout = 60000 } = {}) {
   return d.choices?.[0]?.message?.content?.trim() || null;
 }
 
+// 요약은 실패해도 브리핑을 멈추지 않는다: 시간 초과 등은 null(기본 문장으로 대신), 키가 막힌 것만 위로 알린다
+async function tryLlm(prompt) {
+  try {
+    return await askLlm(prompt, { think: false, timeout: 90000 });
+  } catch (e) {
+    if (e instanceof KeyBlockedError) throw e;
+    console.log('AI 요약 건너뜀:', e.message);
+    return null;
+  }
+}
+
 const RULE = `규칙: 주어진 자료에 있는 사실만 쓴다. 숫자를 지어내지 않는다. 확인되지 않은 것은 "예상"이라고 표시한다.`;
 
 // 카톡에 들어갈 세 줄 요약 (약 150자)
 export async function aiKakaoLines(newModels, priceChanges, news) {
-  const llm = await askLlm(
+  const llm = await tryLlm(
     `${RULE}\n다음 AI 모델 소식을 한국어 세 줄(전체 150자 이내)로 요약해. 줄마다 "• "로 시작.\n새 모델: ${JSON.stringify(newModels.slice(0, 8).map((m) => [m.company, m.name, m.inputUsd, m.outputUsd]))}\n가격 변동: ${JSON.stringify(priceChanges)}\n소식 제목: ${JSON.stringify(news.map((n) => n.title).slice(0, 5))}`
   );
   if (llm) return llm;
@@ -44,7 +55,7 @@ export async function aiKakaoLines(newModels, priceChanges, news) {
 // 영어 소식 제목을 한국어 한 줄로
 export async function koreanNews(news) {
   if (!news.length) return news;
-  const llm = await askLlm(
+  const llm = await tryLlm(
     `${RULE}\n다음 영어 기사 제목들을 각각 한국어 한 줄 요약으로 바꿔. JSON 문자열 배열로만 답해.\n${JSON.stringify(news.map((n) => n.title + ' — ' + n.summary.slice(0, 150)))}`
   );
   if (!llm) return news;
