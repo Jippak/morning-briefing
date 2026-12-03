@@ -3,15 +3,16 @@
 
 export class KeyBlockedError extends Error {}
 
-export async function askLlm(prompt) {
+// think:false 면 AI가 속으로 길게 따져 보는 단계를 건너뛴다(빠르지만 덜 꼼꼼). timeout 은 밀리초
+export async function askLlm(prompt, { think = true, timeout = 60000 } = {}) {
   const { DCU_LLM_API_KEY: key, DCU_LLM_BASE_URL: base, DCU_LLM_MODEL: model } = process.env;
   if (!key || !base || !model) return null;
   // OpenAI 방식 주소라고 가정함 (대가대 안내를 받으면 확인)
   const res = await fetch(base.replace(/\/$/, '') + '/chat/completions', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }], temperature: 0.2 }),
-    signal: AbortSignal.timeout(60000),
+    body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }], temperature: 0.2, ...(think ? {} : { chat_template_kwargs: { enable_thinking: false } }) }),
+    signal: AbortSignal.timeout(timeout),
   });
   if (res.status === 401 || res.status === 403) throw new KeyBlockedError(`대가대 키 거절 (HTTP ${res.status})`);
   if (!res.ok) throw new Error(`요약 AI 오류 HTTP ${res.status}`);

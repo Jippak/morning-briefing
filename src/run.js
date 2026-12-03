@@ -12,6 +12,7 @@ import { getUsdKrw, getScores } from './sources/extra.js';
 import { getEpochScores } from './sources/epoch.js';
 import { getSelfReported } from './sources/selfreported.js';
 import { getPolicies } from './sources/policy.js';
+import { judgePolicies } from './judge.js';
 import { aiKakaoLines, koreanNews, KeyBlockedError } from './summarize.js';
 import { sendToMe } from './kakao.js';
 import { renderAi, renderPolicy, renderIndex, DOCS } from './pages.js';
@@ -85,7 +86,23 @@ async function aiBriefing() {
 async function policyBriefing() {
   const problems = [];
   const profile = loadProfile();
-  const { isDemo, items } = await safe('정책 자료', () => getPolicies(profile, { demo: args.has('--demo') }), { isDemo: true, items: [] }, problems);
+  const got = await safe('정책 자료', () => getPolicies(profile, { demo: args.has('--demo') }), { isDemo: true, items: [] }, problems);
+  const { isDemo } = got;
+  let items = got.items;
+  // 질문 58: 대가대 AI가 내 조건과 비교해 "해당 안 됨"을 뺀다. 키가 막히면 위로 알려 카톡으로 "키가 막혔어요"를 보낸다.
+  if (!isDemo) {
+    let judged = null;
+    try {
+      judged = await judgePolicies(items, profile, { save: !args.has('--demo'), log: (m) => console.log(m) });
+    } catch (e) {
+      if (e instanceof KeyBlockedError) throw e;
+      problems.push('정책 AI 판정: ' + e.message);
+    }
+    if (judged) {
+      const rank = { 해당: 0, '확인 필요': 1 };
+      items = judged.filter((p) => p.verdict !== '해당 안 됨').sort((a, b) => rank[a.verdict] - rank[b.verdict] || (a.dLeft ?? 999) - (b.dLeft ?? 999));
+    }
+  }
   const seen = new Set(state.seenPolicies || []);
   const reminded = new Set(state.remindedPolicies || []);
   const fresh = items.filter((p) => !seen.has(p.id));

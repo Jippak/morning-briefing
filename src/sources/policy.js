@@ -15,8 +15,12 @@ export function parseDeadline(text, today) {
 function matchesProfile(p, profile) {
   // 시·도·군·구가 낸 정책이 아니면 전국 정책으로 본다 (고용노동부, 국토교통부 등)
   const isLocal = /(특별시|광역시|특별자치|도$|시$|군$|구$)/.test(p.agency.trim());
+  // 도 단위(경상북도)는 도청이 낸 정책만, 시 단위(구미시)는 그 시가 낸 정책만. 같은 도의 다른 시·군(김천시 등)은 뺀다
+  const a = p.agency.trim();
   const regionOk = profile.regions.some((r) =>
-    r === '전국' ? !isLocal : (p.agency + p.region).includes(r.replace(/(도|시)$/, ''))
+    r === '전국' ? !isLocal
+    : /도$/.test(r) ? a.startsWith(r) && !/\S+(시|군)$/.test(a.slice(r.length).trim())
+    : a.includes(r.replace(/(시|군)$/, ''))
   );
   const words = [...profile.status, ...profile.interests];
   const targetOk = words.some((w) => (p.target + p.title + p.summary).includes(w));
@@ -43,6 +47,7 @@ async function fromGov24() {
       agency: r['소관기관명'] || '',
       region: r['소관기관명'] || '',
       target: r['지원대상'] || '',
+      criteria: r['선정기준'] || '',
       summary: r['서비스목적요약'] || r['지원내용'] || '',
       field: r['서비스분야'] || '',
       deadlineText: r['신청기한'] || '',

@@ -8,7 +8,7 @@
 // 한 손에 쥔 휴대폰 화면처럼 가운데 좁은 한 줄 흐름. 첫 화면에서 오늘 챙길 것이 다 보인다(질문 57).
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, esc } from './util.js';
+import { ROOT, esc, clip } from './util.js';
 import { THEME_HEAD, THEME_BTN, THEME_FIX } from './theme.js';
 
 const DOCS = path.join(ROOT, 'docs');
@@ -85,6 +85,14 @@ h1 em{font-style:normal;color:var(--blue)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:8px}
 .c-gumi{background:var(--gumi-l);color:var(--gumi)}.c-gb{background:var(--gb-l);color:var(--gb)}.c-nat{background:var(--nat-l);color:var(--nat)}
+.c-ok{background:#E2F5E9;color:#137A43}.c-may{background:var(--bg);color:var(--sub)}
+html[data-theme=dark] .c-ok{background:#173524;color:#5FD48F}
+.pc .why{font-size:.88rem;color:var(--sub);margin:12px 0 0;padding:10px 12px;background:var(--bg);border-radius:12px}
+.pc .why b{color:var(--ink)}
+.more-note{color:var(--sub);font-size:.92rem;margin:4px 4px 0}
+.grp details summary{cursor:pointer;list-style:none;padding:14px;color:var(--blue);font-weight:700;border-radius:16px}
+.grp details summary::-webkit-details-marker{display:none}
+.grp .vk{font-size:.72rem;font-weight:700;padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:1px}
 .c-new{background:var(--ink);color:var(--card)}.c-chk{background:var(--red-l);color:var(--red)}
 .pc h3{font-size:1.25rem;letter-spacing:-.02em;line-height:1.4;margin:12px 0 6px}
 .pc .what{color:var(--sub);margin:0}
@@ -136,6 +144,10 @@ const dText = (p) => (p.dLeft === null ? '상시' : p.dLeft === 0 ? '오늘 마�
 const deadlineText = (p) => (p.dLeft === null ? '상시 신청' : `${md(p.deadline)}까지`);
 const hot = (p) => p.dLeft !== null && p.dLeft <= 3;
 
+const CARD_MAX = 10; // 새 정책 카드는 10장까지 (첫날엔 수백 건이라)
+const GROUP_MAX = 12; // 지역별 목록은 12줄까지 보이고 나머지는 "더 보기"
+const vchip = (p) => (p.verdict === '해당' ? '<span class="chip c-ok">AI 판단: 해당</span>' : p.verdict ? '<span class="chip c-may">AI 판단: 확인 필요</span>' : '');
+
 export function renderPolicy(day, d) {
   const byDate = [...d.all].sort((a, b) => (a.dLeft ?? 999) - (b.dLeft ?? 999));
   const lead = d.soon[0] || byDate.find((p) => p.dLeft !== null) || null;
@@ -150,16 +162,18 @@ export function renderPolicy(day, d) {
   };
   const card = (p) => {
     const [rc, rn] = region(p);
-    return `<article class="pc rv"><div class="chips"><span class="chip c-${rc}">${rn}</span>${freshIds.has(p.id) ? '<span class="chip c-new">NEW</span>' : ''}${p.needCheck ? '<span class="chip c-chk">원문 확인 필요</span>' : ''}</div>
+    return `<article class="pc rv"><div class="chips"><span class="chip c-${rc}">${rn}</span>${freshIds.has(p.id) ? '<span class="chip c-new">NEW</span>' : ''}${vchip(p)}${p.needCheck ? '<span class="chip c-chk">원문 확인 필요</span>' : ''}</div>
 <h3>${esc(p.title)}</h3><p class="what">${esc(p.summary)}</p>
-<dl><dt>대상</dt><dd>${esc(p.target)}</dd><dt>기관</dt><dd>${esc(p.agency)}</dd><dt>마감</dt><dd>${hot(p) ? `<b class="hot">${dText(p)}</b>, ` : p.dLeft !== null ? `${dText(p)}, ` : ''}${deadlineText(p)}</dd></dl>
+${p.reason ? `<p class="why"><b>AI 판단</b> ${esc(p.reason)}</p>` : ''}
+<dl><dt>대상</dt><dd>${esc(clip(String(p.target || '').replace(/\s+/g, ' '), 140))}</dd><dt>기관</dt><dd>${esc(p.agency)}</dd><dt>마감</dt><dd>${hot(p) ? `<b class="hot">${dText(p)}</b>, ` : p.dLeft !== null ? `${dText(p)}, ` : ''}${deadlineText(p)}</dd></dl>
 <a class="go" href="${esc(p.link)}">신청 안내 보기</a></article>`;
   };
+  const row = (p) => `<a href="${esc(p.link)}"><span class="dd${hot(p) ? ' hot' : ''}">${dText(p)}</span><span class="tx"><b>${esc(p.title)}${p.verdict === '해당' ? '<span class="vk c-ok">해당</span>' : ''}</b><small>${esc(p.target)}</small></span><span class="ar">›</span></a>`;
   const groups = [['gumi', '구미시'], ['gb', '경상북도'], ['nat', '전국']]
     .map(([rc, rn]) => {
       const items = byDate.filter((p) => region(p)[0] === rc);
       return items.length
-        ? `<div class="grp rv"><h3><span class="chip c-${rc}">${rn}</span>${items.length}건</h3>${items.map((p) => `<a href="${esc(p.link)}"><span class="dd${hot(p) ? ' hot' : ''}">${dText(p)}</span><span class="tx"><b>${esc(p.title)}</b><small>${esc(p.target)}</small></span><span class="ar">›</span></a>`).join('')}</div>`
+        ? `<div class="grp rv"><h3><span class="chip c-${rc}">${rn}</span>${items.length}건</h3>${items.slice(0, GROUP_MAX).map(row).join('')}${items.length > GROUP_MAX ? `<details><summary>${items.length - GROUP_MAX}건 더 보기</summary>${items.slice(GROUP_MAX).map(row).join('')}</details>` : ''}</div>`
         : '';
     })
     .join('');
@@ -173,12 +187,13 @@ ${lead ? `<section class="hero${hot(lead) ? '' : ' calm'}"><div class="lab">${ho
 ${byDate.length ? `<section class="box"><h2>마감까지 남은 날</h2><p class="hint">막대가 짧을수록 마감이 가까워요. 누르면 신청 안내로 가요.</p>${byDate.slice(0, 6).map(lane).join('')}</section>` : ''}
 
 <section class="sect"><h2>새로 올라온 정책<small>${d.fresh.length}</small></h2>
-${d.fresh.length ? d.fresh.map(card).join('') : '<div class="empty">어제 이후 새로 올라온 정책이 없어요.</div>'}</section>
+${d.fresh.length ? d.fresh.slice(0, CARD_MAX).map(card).join('') : '<div class="empty">어제 이후 새로 올라온 정책이 없어요.</div>'}
+${d.fresh.length > CARD_MAX ? `<p class="more-note">나머지 ${d.fresh.length - CARD_MAX}건은 아래 "지역별로 보기"에 있어요.</p>` : ''}</section>
 
 <section class="sect"><h2>지역별로 보기</h2>${groups || '<div class="empty">조건에 맞는 정책이 없어요.</div>'}</section>
 <div class="next"><a href="ai.html">AI 모델 브리핑</a><a href="../index.html">지난 브리핑</a></div>
 </main>
-<footer>전국, 경상북도, 구미시 정책 가운데 내 조건에 맞는 것만 모았고, 마감이 지난 공고는 뺐어요. "원문 확인 필요"는 기관 게시판 글에서 마감일을 읽어 온 정책이라 신청 전에 원문으로 한 번 더 확인해 주세요.${d.problems.length ? `<br>오늘 불러오지 못한 출처: ${esc(d.problems.join(', '))}` : ''}</footer>`;
+<footer>전국, 경상북도, 구미시 정책 가운데 내 조건에 맞는 것만 모았고, 마감이 지난 공고는 뺐어요. "원문 확인 필요"는 기관 게시판 글에서 마감일을 읽어 온 정책이라 신청 전에 원문으로 한 번 더 확인해 주세요.${d.all.some((p) => p.verdict) ? '<br>"AI 판단"은 대구가톨릭대 AI가 정책의 대상 조건을 내 조건과 비교해 본 결과예요. 소득·재산처럼 제가 모르는 조건이 있으면 "확인 필요"로 남겨요. AI도 틀릴 수 있으니 신청 전에 원문을 꼭 확인해 주세요. 분명히 해당하지 않는 정책은 목록에서 뺐어요.' : ''}${d.problems.length ? `<br>오늘 불러오지 못한 출처: ${esc(d.problems.join(', '))}` : ''}</footer>`;
 
   const html = `<!DOCTYPE html><html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>지원 정책 브리핑 ${esc(day.date)}</title>${THEME_HEAD}<style>${CSS}</style></head><body>
