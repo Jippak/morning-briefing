@@ -196,10 +196,13 @@ try {
   const policy = await policyBriefing();
   renderIndex();
   publish();
-  await sendToMe(ai);
-  await sendToMe(policy);
-  state.lastSent = day.date;
-  saveState();
+  // --no-send: 화면만 만들어 보고 카톡은 보내지 않는다(시험용). 보낸 날짜도 적지 않는다.
+  if (!args.has('--no-send')) {
+    await sendToMe(ai);
+    await sendToMe(policy);
+    state.lastSent = day.date;
+    saveState();
+  }
   const problems = [...ai.problems, ...policy.problems];
   console.log(`\n완료: ${day.date}${problems.length ? `\n막힌 출처: ${problems.join(' / ')}` : ''}`);
 } catch (e) {

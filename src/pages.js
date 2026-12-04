@@ -350,7 +350,7 @@ ${facts.length ? `<section class="stage facts" data-stage><div class="pin">${fac
   ${d.priceChanges.length ? `<h2 class="big rv" style="margin-top:110px">가격이 바뀐 모델.</h2><ul class="news">${d.priceChanges.map((c) => `<li><span class="d">변동</span><span style="font-weight:700">${esc(c.name)}: 입력 ${usd(c.before[0])} → ${usd(c.after[0])}, 출력 ${usd(c.before[1])} → ${usd(c.after[1])}</span></li>`).join('')}</ul>` : ''}
   <div class="next"><a href="policy.html">지원 정책 브리핑 보기</a><a href="../index.html">지난 브리핑</a></div>
 </div></section>
-<footer><div class="in">출처: OpenRouter 모델 목록(가격, 등록일), OpenAI와 Google 공식 블로그 RSS, 환율 open.er-api.com. 성능 점수: 종합은 Artificial Analysis, 추론(GPQA Diamond)·코딩(SWE-bench Verified)·지식(SimpleQA Verified)은 Epoch AI 측정값(CC BY 4.0)이에요. "발표" 표시는 Epoch 측정이 아직 없어 회사 발표문에서 가져온 값이라 공정한 비교가 아닐 수 있어요. 점수는 0~100이고 높을수록 좋아요. 회사 아이콘: Lobe Icons(MIT), 각 상표는 해당 회사의 것이에요.${d.problems.length ? `<br>오늘 불러오지 못한 출처: ${esc(d.problems.join(', '))}` : ''}</div></footer>`;
+<footer><div class="in">출처: OpenRouter 모델 목록(가격, 등록일), OpenAI와 Google 공식 블로그 RSS, 환율 open.er-api.com. 성능 점수: 종합은 Artificial Analysis(추론 강도 설정 가운데 가장 높은 점수), 추론(GPQA Diamond)·코딩(SWE-bench Verified)·지식(SimpleQA Verified)은 Epoch AI 측정값(CC BY 4.0)이에요. "발표" 표시는 Epoch 측정이 아직 없어 회사 발표문에서 가져온 값이라 공정한 비교가 아닐 수 있어요. 점수는 0~100이고 높을수록 좋아요. 회사 아이콘: Lobe Icons(MIT), 각 상표는 해당 회사의 것이에요.${d.problems.length ? `<br>오늘 불러오지 못한 출처: ${esc(d.problems.join(', '))}` : ''}</div></footer>`;
   return write(`${day.date}/ai.html`, layout({ title: `AI 모델 브리핑 ${day.date}`, page: 'ai', body }));
 }
 
