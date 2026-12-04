@@ -376,6 +376,8 @@ export function renderIndex() {
   <ul class="news">${days.map((x) => `<li class="rv"><span class="d">${x.slice(0, 4)}년</span><span><a href="${x}/ai.html">${md(x)} AI 모델 브리핑</a><br><a href="${x}/policy.html" style="font-size:1rem;color:var(--link)">지원 정책 브리핑</a></span></li>`).join('')}</ul>
 </div></section>
 <footer><div class="in">카카오톡으로는 매일 아침 요약 세 줄과 이 페이지 링크가 와요.</div></footer>`;
+  // now.html: 늘 가장 새 AI 모델 페이지로 넘겨 준다(주소 끝의 # 뒤 글자도 그대로 넘긴다). 시연 링크가 날마다 바뀌지 않게
+  if (latest) write('now.html', `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>아침 브리핑</title><meta name="robots" content="noindex"></head><body><p><a href="${latest}/ai.html">오늘의 AI 모델 브리핑으로 가기</a></p><script>location.replace('${latest}/ai.html'+location.hash)</script></body></html>`);
   return write('index.html', layout({ title: '아침 브리핑', page: 'index', body, depth: 0 }));
 }
 

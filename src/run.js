@@ -14,7 +14,7 @@ import { getSelfReported } from './sources/selfreported.js';
 import { getPolicies } from './sources/policy.js';
 import { judgePolicies } from './judge.js';
 import { aiKakaoLines, koreanNews, aiProblem, aiUsage } from './summarize.js';
-import { getRecommendations } from './recommend.js';
+import { getRecommendations, saveTable } from './recommend.js';
 import { sendToMe } from './kakao.js';
 import { renderAi, renderPolicy, renderIndex, DOCS, logoPng, logosPng } from './pages.js';
 import { CARD_MAX } from './policy-page.js';
@@ -80,6 +80,7 @@ async function aiBriefing() {
   const recent = models.filter((m) => m.created > Date.now() / 1000 - 7 * 86400).sort((a, b) => b.created - a.created);
   const newest = [...models].sort((a, b) => b.created - a.created)[0] || null;
   const lines = await aiKakaoLines(newModels, priceChanges, news);
+  saveTable(mainModels, scores, day.date); // 시연 버튼이 같은 표로 묻도록 적어 둔다
   // 용도별 추천: Claude 세 모델이 오늘 표를 보고 고른다. 못 만들어도 브리핑은 그대로 낸다
   const recommend = await safe('용도별 추천', () => getRecommendations(mainModels, scores, { save: !args.has('--demo'), log: (m) => console.log(m) }), null, problems);
   if (aiProblem()) problems.push('AI 요약: ' + aiProblem());
