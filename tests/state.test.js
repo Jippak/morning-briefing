@@ -12,3 +12,11 @@ test('lock·unlock: 잠갔다 풀면 그대로이고, 암호가 틀리면 못 �
   assert.throws(() => unlock(box, 'wrong'), /암호/);
   assert.throws(() => unlock(Buffer.from('xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'), 'pw'), /모양/);
 });
+
+test('cleanToken: 줄바꿈이 섞여도 토큰을 알아보고, 다른 글자는 거른다', async () => {
+  const { cleanToken } = await import('../scripts/set-claude-token.js');
+  const t = 'sk-ant-oat01-' + 'Ab3_-'.repeat(20);
+  assert.equal(cleanToken(t.slice(0, 40) + '\r\n  ' + t.slice(40) + '\n'), t);
+  assert.equal(cleanToken('AB12-CD34'), null);
+  assert.equal(cleanToken(''), null);
+});
