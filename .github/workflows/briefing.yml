@@ -43,6 +43,14 @@ jobs:
           node-version: 22
       - name: Claude Code 설치
         run: npm install -g @anthropic-ai/claude-code
+      - name: Claude 확인 (토큰 모양과 짧은 질문 하나)
+        run: |
+          T="$CLAUDE_CODE_OAUTH_TOKEN"
+          echo "토큰 길이: ${#T}"
+          case "$T" in sk-ant-oat*) echo "앞머리: 맞음";; *) echo "앞머리: 다름";; esac
+          case "$T" in *[[:space:]]*) echo "빈칸·줄바꿈: 있음";; *) echo "빈칸·줄바꿈: 없음";; esac
+          echo "한 단어로 답해: 안녕" | claude -p --model haiku --output-format json 2>&1 | head -c 700 || true
+          echo
       - name: 보관함 풀기 (보낸 기록, 카카오 토큰, 내 조건)
         id: pull
         run: |
