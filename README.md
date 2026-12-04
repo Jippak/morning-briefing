@@ -38,4 +38,4 @@ npm run demo
 - 공식 소식: OpenAI, Google, Google DeepMind RSS. Anthropic은 RSS가 없어서 모델 목록으로 대신 잡는다.
 - 환율: open.er-api.com (키 필요 없음)
 - 성능 점수: Artificial Analysis (무료 키, 아직 연결 전)
-- 정책: 공공데이터포털 보조금24 (키 필요), 구미시청·경상북도청 게시판 (다음 단계)
+- 정책: 공공데이터포털 보조금24 (키 필요), 구미시청·경상북도청 고시공고 게시판 (최근 14일, 사람이 신청하는 공고만 골라 "원문 확인 필요"로 표시)

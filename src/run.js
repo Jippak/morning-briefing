@@ -93,6 +93,7 @@ async function policyBriefing() {
   const profile = loadProfile();
   const got = await safe('정책 자료', () => getPolicies(profile, { demo: args.has('--demo') }), { isDemo: true, items: [] }, problems);
   const { isDemo } = got;
+  problems.push(...(got.problems || []));
   let items = got.items;
   // 질문 58: 대가대 AI가 내 조건과 비교해 "해당 안 됨"을 뺀다. 키가 막히면 위로 알려 카톡으로 "키가 막혔어요"를 보낸다.
   if (!isDemo) {

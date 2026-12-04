@@ -140,8 +140,8 @@ const region = (p) => {
   if (/경상북도|경북/.test(r)) return ['gb', '경상북도'];
   return ['nat', '전국'];
 };
-const dText = (p) => (p.dLeft === null ? '상시' : p.dLeft === 0 ? '오늘 마감' : `D-${p.dLeft}`);
-const deadlineText = (p) => (p.dLeft === null ? '상시 신청' : `${md(p.deadline)}까지`);
+const dText = (p) => (p.dLeft === null ? (p.fromBoard ? '원문 확인' : '상시') : p.dLeft === 0 ? '오늘 마감' : `D-${p.dLeft}`);
+const deadlineText = (p) => (p.dLeft === null ? (p.fromBoard ? '마감일은 원문에서 확인' : '상시 신청') : `${md(p.deadline)}까지`);
 const hot = (p) => p.dLeft !== null && p.dLeft <= 3;
 
 export const CARD_MAX = 10; // 새 정책 카드는 10장까지 (첫날엔 수백 건이라)
@@ -165,7 +165,7 @@ export function renderPolicy(day, d) {
     return `<article class="pc rv" id="p-${esc(p.id)}"><div class="chips"><span class="chip c-${rc}">${rn}</span>${freshIds.has(p.id) ? '<span class="chip c-new">NEW</span>' : ''}${vchip(p)}${p.needCheck ? '<span class="chip c-chk">원문 확인 필요</span>' : ''}</div>
 <h3>${esc(p.title)}</h3><p class="what">${esc(p.summary)}</p>
 ${p.reason ? `<p class="why"><b>AI 판단</b> ${esc(p.reason)}</p>` : ''}
-<dl><dt>대상</dt><dd>${esc(clip(String(p.target || '').replace(/\s+/g, ' '), 140))}</dd><dt>기관</dt><dd>${esc(p.agency)}</dd><dt>마감</dt><dd>${hot(p) ? `<b class="hot">${dText(p)}</b>, ` : p.dLeft !== null ? `${dText(p)}, ` : ''}${deadlineText(p)}</dd></dl>
+<dl><dt>대상</dt><dd>${esc(clip(String(p.targetText ?? p.target ?? '').replace(/\s+/g, ' '), 140))}</dd><dt>기관</dt><dd>${esc(p.agency)}</dd><dt>마감</dt><dd>${hot(p) ? `<b class="hot">${dText(p)}</b>, ` : p.dLeft !== null ? `${dText(p)}, ` : ''}${deadlineText(p)}</dd></dl>
 <a class="go" href="${esc(p.link)}">신청 안내 보기</a></article>`;
   };
   const row = (p) => `<a id="r-${esc(p.id)}" href="${esc(p.link)}"><span class="dd${hot(p) ? ' hot' : ''}">${dText(p)}</span><span class="tx"><b>${esc(p.title)}${p.verdict === '해당' ? '<span class="vk c-ok">해당</span>' : ''}</b><small>${esc(p.target)}</small></span><span class="ar">›</span></a>`;

@@ -1,6 +1,7 @@
 // 지원 정책: 정부 데이터 창구(보조금24 공공서비스 정보) + 지역 게시판.
 // 키(DATA_GO_KR_KEY)가 없으면 [예시] 가짜 자료로 돈다. 가짜 자료는 제목에 [예시]가 붙는다.
 import { fetchJson, kstNow, daysBetween } from '../util.js';
+import { getBoardPosts } from './boards.js';
 
 // "2026.12.31", "2026-12-31", "~ 12. 31." 같은 글에서 마감일을 찾는다. 못 찾으면 null(상시 등).
 export function parseDeadline(text, today) {
@@ -73,15 +74,27 @@ export async function getPolicies(profile, { demo = false } = {}) {
   const today = kstNow().date;
   const useDemo = demo || !process.env.DATA_GO_KR_KEY;
   const raw = useDemo ? demoPolicies(today) : await fromGov24();
-  // TODO(다음 단계): 구미시청·경상북도청 고시·공고 게시판 읽기 → needCheck: true 로 붙인다
+  // 구미시청·경상북도청 고시공고 게시판 (2026-12-04). 게시판이 막혀도 보조금24 자료는 그대로 쓴다.
+  let boardProblems = [];
+  if (!useDemo) {
+    try {
+      const b = await getBoardPosts(profile, today);
+      raw.push(...b.items);
+      boardProblems = b.problems;
+    } catch (e) {
+      boardProblems = ['지역 게시판: ' + e.message];
+    }
+  }
   return {
     isDemo: useDemo,
+    problems: boardProblems,
     items: raw
       .map((p) => {
         const deadline = parseDeadline(p.deadlineText, today);
         return { ...p, deadline, dLeft: deadline ? daysBetween(today, deadline) : null };
       })
       .filter((p) => p.dLeft === null || p.dLeft >= 0) // 마감 지난 공고는 뺀다
-      .filter((p) => matchesProfile(p, profile)),
+      // 게시판 글은 제목으로 이미 골랐고 본문이 짧아, 낱말 검색 없이 AI 판정으로 넘긴다
+      .filter((p) => p.fromBoard || matchesProfile(p, profile)),
   };
 }
