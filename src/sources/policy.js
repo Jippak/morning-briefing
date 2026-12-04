@@ -13,19 +13,38 @@ export function parseDeadline(text, today) {
   return isNaN(Date.parse(date)) ? null : date;
 }
 
-function matchesProfile(p, profile) {
-  // 시·도·군·구가 낸 정책이 아니면 전국 정책으로 본다 (고용노동부, 국토교통부 등)
-  const isLocal = /(특별시|광역시|특별자치|도$|시$|군$|구$)/.test(p.agency.trim());
-  // 도 단위(경상북도)는 도청이 낸 정책만, 시 단위(구미시)는 그 시가 낸 정책만. 같은 도의 다른 시·군(김천시 등)은 뺀다
+// 도 이름의 줄임말과, 그 도 안의 다른 시·군 (도 산하 기관 이름에 붙어 있으면 그 시·군 것이라 뺀다)
+const SHORT = { 경상북도: '경북', 경상남도: '경남', 충청북도: '충북', 충청남도: '충남', 전라남도: '전남', 전북특별자치도: '전북', 경기도: '경기', 강원특별자치도: '강원', 제주특별자치도: '제주' };
+const SUB = { 경상북도: /포항|경주|김천|안동|구미|영주|영천|상주|문경|경산|의성|청송|영양|영덕|청도|고령|성주|칠곡|예천|봉화|울진|울릉/ };
+
+// 이 정책을 낸 기관이 내 지역(전국, 도, 시)에 드는지. agencyType 은 보조금24의 "소관기관유형"
+export function regionOk(p, profile) {
   const a = p.agency.trim();
-  const regionOk = profile.regions.some((r) =>
+  const t = p.agencyType || '';
+  const base = (r) => r.replace(/(시|군)$/, '');
+  // 지방 공기업·출연기관·교육청(○○시설관리공단, ○○문화재단 등)은 이름에 내 지역이 들어 있을 때만
+  if (/지방|교육청/.test(t)) {
+    return profile.regions.some((r) =>
+      r === '전국' ? false
+      : /도$/.test(r) ? (a.includes(r) || a.includes(SHORT[r] || r)) && !(SUB[r] && SUB[r].test(a.split(r).join('').split(SHORT[r] || r).join('')))
+      : a.includes(base(r))
+    );
+  }
+  // 유형을 모르면 이름 끝으로 짐작한다: 시·도·군·구가 낸 정책이 아니면 전국 정책 (고용노동부, 국토교통부 등)
+  const isLocal = t ? /시군구|광역시도/.test(t) : /(특별시|광역시|특별자치|도$|시$|군$|구$)/.test(a);
+  // 도 단위(경상북도)는 도청이 낸 정책만, 시 단위(구미시)는 그 시가 낸 정책만. 같은 도의 다른 시·군(김천시 등)은 뺀다
+  return profile.regions.some((r) =>
     r === '전국' ? !isLocal
-    : /도$/.test(r) ? a.startsWith(r) && !/\S+(시|군)$/.test(a.slice(r.length).trim())
-    : a.includes(r.replace(/(시|군)$/, ''))
+    : !isLocal ? false
+    : /도$/.test(r) ? a.startsWith(r) && !/[^ ]+(시|군)$/.test(a.slice(r.length).trim())
+    : a.includes(base(r))
   );
+}
+
+function matchesProfile(p, profile) {
   const words = [...profile.status, ...profile.interests];
   const targetOk = words.some((w) => (p.target + p.title + p.summary).includes(w));
-  return regionOk && targetOk;
+  return regionOk(p, profile) && targetOk;
 }
 
 async function fromGov24() {
@@ -47,6 +66,7 @@ async function fromGov24() {
       title: r['서비스명'],
       agency: r['소관기관명'] || '',
       region: r['소관기관명'] || '',
+      agencyType: r['소관기관유형'] || '',
       target: r['지원대상'] || '',
       criteria: r['선정기준'] || '',
       summary: r['서비스목적요약'] || r['지원내용'] || '',
