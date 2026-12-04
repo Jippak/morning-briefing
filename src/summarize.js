@@ -23,9 +23,9 @@ export function blockReason(text) {
 }
 
 // Claude Code 를 한 번 불러 답 글자를 받는다. 실행 방법만 바꿔 시험할 수 있게 run 을 받는다.
-function runClaude(prompt, timeout) {
+function runClaude(prompt, timeout, model = aiModel()) {
   return new Promise((resolve, reject) => {
-    const args = ['-p', '--model', aiModel(), '--output-format', 'json', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--system-prompt', SYSTEM, '--tools', ''];
+    const args = ['-p', '--model', model, '--output-format', 'json', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--system-prompt', SYSTEM, '--tools', ''];
     const child = spawn('claude', args, { cwd: os.tmpdir(), windowsHide: true });
     let out = '', err = '';
     const timer = setTimeout(() => { child.kill(); reject(new Error('Claude 응답 시간 초과')); }, timeout);
@@ -48,11 +48,34 @@ export function readAnswer({ code, out, err }) {
   throw new Error(`Claude 오류 (코드 ${code})`);
 }
 
-// timeout 은 밀리초. AI가 꺼져 있거나 이미 막혔으면 null
-export async function askLlm(prompt, { timeout = 120000, run = runClaude } = {}) {
+// 답과 함께 쓴 양을 꺼낸다: 입력·출력 토큰, 걸린 시간, API 가격으로 환산한 금액(구독이라 실제로 낸 돈은 아님)
+export function readMeta(out) {
+  let d = {};
+  try { d = JSON.parse(out) || {}; } catch { /* 모양이 다르면 0 으로 둔다 */ }
+  const u = d.usage || {};
+  const n = (v) => (typeof v === 'number' && v > 0 ? v : 0);
+  return {
+    input: n(u.input_tokens) + n(u.cache_creation_input_tokens) + n(u.cache_read_input_tokens),
+    output: n(u.output_tokens),
+    costUsd: n(d.total_cost_usd),
+    ms: n(d.duration_ms) || n(d.duration_api_ms),
+    model: Object.keys(d.modelUsage || {})[0] || '',
+  };
+}
+
+// 오늘 브리핑을 만드는 동안 AI에게 물은 횟수와 쓴 양의 합계
+const used = { calls: 0, input: 0, output: 0, costUsd: 0 };
+export const aiUsage = () => ({ ...used });
+
+// 답 글자와 쓴 양을 함께 돌려준다. model 을 주면 그 모델에게 묻는다. AI가 꺼져 있거나 이미 막혔으면 null
+export async function askLlmFull(prompt, { timeout = 120000, run = runClaude, model } = {}) {
   if (!aiOn() || blocked) return null;
   try {
-    return readAnswer(await run(prompt, timeout));
+    const res = await run(prompt, timeout, model || aiModel());
+    const text = readAnswer(res);
+    const meta = readMeta(res.out);
+    used.calls++; used.input += meta.input; used.output += meta.output; used.costUsd += meta.costUsd;
+    return { text, ...meta };
   } catch (e) {
     if (e instanceof AiBlockedError) {
       blocked = e.message;
@@ -61,6 +84,12 @@ export async function askLlm(prompt, { timeout = 120000, run = runClaude } = {})
     }
     throw e;
   }
+}
+
+// 답 글자만 필요할 때. timeout 은 밀리초
+export async function askLlm(prompt, opts = {}) {
+  const got = await askLlmFull(prompt, opts);
+  return got ? got.text : null;
 }
 
 // 요약은 실패해도 브리핑을 멈추지 않는다: 시간 초과 등은 null(기본 문장으로 대신)

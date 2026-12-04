@@ -10,6 +10,7 @@ import path from 'node:path';
 import { ROOT, esc } from './util.js';
 import { THEME_HEAD, THEME_BTN, THEME_FIX } from './theme.js';
 import { modelKey } from './sources/epoch.js';
+import { askSection } from './ask-section.js';
 export { renderPolicy } from './policy-page.js';
 
 export const DOCS = path.join(ROOT, 'docs');
@@ -331,6 +332,8 @@ ${facts.length ? `<section class="stage facts" data-stage><div class="pin">${fac
   <p class="eyebrow rv">Claude, GPT, Gemini</p><h2 class="big rv d1">3사의 가장 새로운 모델.</h2>
   <div class="tiles">${['Anthropic', 'OpenAI', 'Google'].map((c, i) => { const m = latest(c); return m ? `<div class="tile t-${slug(c)} rv${i ? ' d' + i : ''}"><div><span class="badge">${logo(c, 'lg')}</span><h3>${esc(m.name)}</h3><p>${c}, ${md(m.released)} 등록</p></div><div class="p">${usd(m.outputUsd)}<small>출력</small><p style="font-size:.9rem;font-weight:500;letter-spacing:0">${wonText(m.outputUsd, d.rate)}</p></div></div>` : ''; }).join('')}</div>
 </div></section>
+
+${askSection(d.recommend, { rate: d.rate, usage: d.usage })}
 
 <section class="stage bars" data-stage><div class="pin">
   <p class="eyebrow">출력 가격 비교, 100만 토큰 기준</p><h2 class="big">한눈에 보는 값.</h2>
