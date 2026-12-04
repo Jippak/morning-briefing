@@ -9,7 +9,10 @@
     "brief": "node src/run.js",
     "kakao-login": "node scripts/kakao-login.js",
     "watch": "node scripts/watch.js",
-    "cleanup": "node scripts/cleanup-shared-pc.js"
+    "cleanup": "node scripts/cleanup-shared-pc.js",
+    "model": "node scripts/set-model.js",
+    "cloud-push": "node scripts/state.js push",
+    "cloud-pull": "node scripts/state.js pull"
   },
   "engines": {
     "node": ">=20"

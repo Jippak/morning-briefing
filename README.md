@@ -40,3 +40,16 @@ npm run demo
 - 환율: open.er-api.com (키 필요 없음)
 - 성능 점수: Artificial Analysis (무료 키, 아직 연결 전)
 - 정책: 공공데이터포털 보조금24 (키 필요), 구미시청·경상북도청 고시공고 게시판 (최근 14일, 사람이 신청하는 공고만 골라 "원문 확인 필요"로 표시)
+
+## 노트북 없이 돌리기 (GitHub Actions)
+
+노트북을 꺼 두어도 GitHub가 매일 아침 브리핑을 만들게 할 수 있다.
+
+1. `노트북 없이 돌리기 준비.bat`을 더블클릭한다. GitHub 로그인, 키 옮기기, Claude 토큰 넣기를 차례로 한다.
+   - 키는 저장소의 Secrets(비밀 칸)에 들어가고, 코드나 기록에는 남지 않는다.
+   - 보낸 기록, 카카오 토큰, 내 조건(`profile.json`)은 암호로 잠근 `state.enc` 한 파일로 `state` 가지에 올라간다. 암호(`STATE_KEY`)는 `.env`와 Secrets에만 있다.
+2. GitHub 저장소의 Actions 탭에서 `morning-briefing`을 골라 `test`로 한 번 돌려 본다. 카톡은 보내지 않는다.
+3. 잘 되면 `.github/workflows/briefing.yml`의 `schedule` 두 줄을 켜고, 노트북의 `아침 브리핑 켜기.bat` 창은 닫는다. 둘 다 켜 두면 카톡이 두 번 간다.
+
+AI는 Claude 구독으로 만든 토큰(`claude setup-token`)을 쓴다. 토큰은 1년쯤 뒤에 끝나므로 그때 `Claude 토큰 넣기.bat`을 다시 돌린다.
+내 조건을 바꾼 뒤에는 `npm run cloud-push`로 보관함을 다시 올린다.

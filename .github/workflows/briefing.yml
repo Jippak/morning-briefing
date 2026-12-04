@@ -1,0 +1,65 @@
+# 노트북 없이 매일 아침 브리핑을 만든다. 키는 저장소의 Secrets 에만 있고, 여기에는 이름만 적는다.
+# 지금은 손으로 누를 때만 돈다. 시험이 끝나면 아래 schedule 두 줄의 # 을 지워 매일 돌게 한다.
+name: morning-briefing
+
+on:
+  # schedule:
+  #   - cron: '5 0 * * *' # 한국 시각 오전 9시 5분 (GitHub 사정으로 조금 늦을 수 있음)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'test = 카톡을 보내지 않고 만들어만 본다 / send = 실제로 보낸다'
+        type: choice
+        options: [test, send]
+        default: test
+
+permissions:
+  contents: write
+
+concurrency:
+  group: morning-briefing
+  cancel-in-progress: false
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      AI: claude
+      CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL || 'opus' }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      STATE_KEY: ${{ secrets.STATE_KEY }}
+      KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+      KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+      KAKAO_REDIRECT_URI: ${{ secrets.KAKAO_REDIRECT_URI }}
+      DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+      AA_API_KEY: ${{ secrets.AA_API_KEY }}
+      PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
+      MODE: ${{ github.event_name == 'schedule' && 'send' || inputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Claude Code 설치
+        run: npm install -g @anthropic-ai/claude-code
+      - name: 보관함 풀기 (보낸 기록, 카카오 토큰, 내 조건)
+        id: pull
+        run: |
+          if [ "$MODE" = "send" ]; then
+            node scripts/state.js pull
+          else
+            node scripts/state.js pull || echo "보관함 없이 시험해요"
+          fi
+      - name: 브리핑 만들기
+        run: |
+          git config user.name "Jippak"
+          git config user.email "358983604+Jippak@users.noreply.github.com"
+          if [ "$MODE" = "send" ]; then
+            PUBLISH=1 node src/run.js
+          else
+            PUBLISH=0 node src/run.js --force --no-send
+          fi
+      - name: 보관함에 다시 넣기
+        if: ${{ !cancelled() && env.MODE == 'send' && steps.pull.outcome == 'success' }}
+        run: node scripts/state.js push
