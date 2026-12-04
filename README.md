@@ -21,7 +21,7 @@ npm run demo
 ## 노트북에서 실제로 켜기
 
 1. `.env.example`을 복사해 `.env`로 바꾸고 아래 값을 넣는다.
-   - 대가대 키
+   - `AI=claude` (이 PC에 Claude Code가 구독으로 로그인되어 있어야 한다. 따로 넣을 키는 없다)
    - 카카오 REST API 키
    - 공공데이터포털 키
    - GitHub Pages 주소

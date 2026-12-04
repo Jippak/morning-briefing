@@ -193,7 +193,7 @@ ${d.fresh.length > CARD_MAX ? `<p class="more-note">나머지 ${d.fresh.length -
 <section class="sect"><h2>지역별로 보기</h2>${groups || '<div class="empty">조건에 맞는 정책이 없어요.</div>'}</section>
 <div class="next"><a href="ai.html">AI 모델 브리핑</a><a href="../index.html">지난 브리핑</a></div>
 </main>
-<footer>전국, 경상북도, 구미시 정책 가운데 내 조건에 맞는 것만 모았고, 마감이 지난 공고는 뺐어요. "원문 확인 필요"는 기관 게시판 글에서 마감일을 읽어 온 정책이라 신청 전에 원문으로 한 번 더 확인해 주세요.${d.all.some((p) => p.verdict) ? '<br>"AI 판단"은 대구가톨릭대 AI가 정책의 대상 조건을 내 조건과 비교해 본 결과예요. 소득·재산처럼 제가 모르는 조건이 있으면 "확인 필요"로 남겨요. AI도 틀릴 수 있으니 신청 전에 원문을 꼭 확인해 주세요. 분명히 해당하지 않는 정책은 목록에서 뺐어요.' : ''}${d.problems.length ? `<br>오늘 불러오지 못한 출처: ${esc(d.problems.join(', '))}` : ''}</footer>`;
+<footer>전국, 경상북도, 구미시 정책 가운데 내 조건에 맞는 것만 모았고, 마감이 지난 공고는 뺐어요. "원문 확인 필요"는 기관 게시판 글에서 마감일을 읽어 온 정책이라 신청 전에 원문으로 한 번 더 확인해 주세요.${d.all.some((p) => p.verdict) ? '<br>"AI 판단"은 Claude가 정책의 대상 조건을 내 조건과 비교해 본 결과예요. 소득·재산처럼 제가 모르는 조건이 있으면 "확인 필요"로 남겨요. AI도 틀릴 수 있으니 신청 전에 원문을 꼭 확인해 주세요. 분명히 해당하지 않는 정책은 목록에서 뺐어요.' : ''}${d.problems.length ? `<br>오늘 불러오지 못한 출처: ${esc(d.problems.join(', '))}` : ''}</footer>`;
 
   const html = `<!DOCTYPE html><html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>지원 정책 브리핑 ${esc(day.date)}</title>${THEME_HEAD}<style>${CSS}</style></head><body>

@@ -1,10 +1,10 @@
 // 회사 발표 점수 (질문 59): Epoch 점수가 아직 없는 모델만, 개발사 발표문에서 숫자를 뽑아 채운다.
-// 대가대 AI 키가 있어야 돈다. 회사가 직접 잰 값이라 페이지에 "발표" 표시를 붙인다.
+// AI(Claude)가 켜져 있어야 돈다. 회사가 직접 잰 값이라 페이지에 "발표" 표시를 붙인다.
 // 같은 글은 한 번만 읽도록 data/self-reported.json 에 쌓아 둔다(글 주소 → 뽑은 점수).
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, fetchText } from '../util.js';
-import { askLlm, KeyBlockedError } from '../summarize.js';
+import { askLlm, aiOn } from '../summarize.js';
 import { getNews, FEEDS } from './news.js';
 import { modelKey } from './epoch.js';
 
@@ -41,8 +41,7 @@ ${text.slice(0, 14000)}`;
 
 // 돌려주는 값: { 모델키: { reasoning, coding, knowledge, link } }
 export async function getSelfReported({ firstRun = false, save = true } = {}) {
-  const { DCU_LLM_API_KEY, DCU_LLM_BASE_URL, DCU_LLM_MODEL } = process.env;
-  if (!DCU_LLM_API_KEY || !DCU_LLM_BASE_URL || !DCU_LLM_MODEL) return null; // 주소·모델 이름까지 있어야 돈다
+  if (!aiOn()) return null;
   const cache = fs.existsSync(CACHE) ? JSON.parse(fs.readFileSync(CACHE, 'utf8')) : {};
   const days = firstRun ? 30 : 3;
   const lists = await Promise.all([...FEEDS.map((f) => getNews(f, days).catch(() => [])), anthropicLinks().catch(() => [])]);
@@ -51,12 +50,12 @@ export async function getSelfReported({ firstRun = false, save = true } = {}) {
     try {
       const text = htmlToText(await fetchText(p.link, { headers: { 'User-Agent': 'Mozilla/5.0' }, timeout: 30000 }));
       if (!/GPQA|SWE-bench|SimpleQA/i.test(text)) { cache[p.link] = []; continue; }
-      const raw = await askLlm(PROMPT(text), { think: false, timeout: 120000 });
+      const raw = await askLlm(PROMPT(text), { timeout: 120000 });
       if (raw == null) continue; // AI가 답하지 못하면 다음 날 다시 읽는다
       const arr = JSON.parse(String(raw || '[]').replace(/^```(json)?|```$/g, '').trim());
       cache[p.link] = Array.isArray(arr) ? arr : [];
-    } catch (e) {
-      if (e instanceof KeyBlockedError) throw e; // 키가 막힌 건 위로 알린다
+    } catch {
+      // 못 읽은 글은 다음 날 다시 읽는다
     }
   }
   if (save) {

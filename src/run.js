@@ -13,7 +13,7 @@ import { getEpochScores } from './sources/epoch.js';
 import { getSelfReported } from './sources/selfreported.js';
 import { getPolicies } from './sources/policy.js';
 import { judgePolicies } from './judge.js';
-import { aiKakaoLines, koreanNews, KeyBlockedError } from './summarize.js';
+import { aiKakaoLines, koreanNews, aiProblem } from './summarize.js';
 import { sendToMe } from './kakao.js';
 import { renderAi, renderPolicy, renderIndex, DOCS, logoPng, logosPng } from './pages.js';
 import { CARD_MAX } from './policy-page.js';
@@ -79,6 +79,7 @@ async function aiBriefing() {
   const recent = models.filter((m) => m.created > Date.now() / 1000 - 7 * 86400).sort((a, b) => b.created - a.created);
   const newest = [...models].sort((a, b) => b.created - a.created)[0] || null;
   const lines = await aiKakaoLines(newModels, priceChanges, news);
+  if (aiProblem()) problems.push('AI 요약: ' + aiProblem());
   renderAi(day, { lines, newModels, mainModels, recent, newest, priceChanges, news, rate, scores, problems, firstRun });
   if (models.length) {
     state.prices = prices;
@@ -95,13 +96,12 @@ async function policyBriefing() {
   const { isDemo } = got;
   problems.push(...(got.problems || []));
   let items = got.items;
-  // 질문 58: 대가대 AI가 내 조건과 비교해 "해당 안 됨"을 뺀다. 키가 막히면 위로 알려 카톡으로 "키가 막혔어요"를 보낸다.
+  // 질문 58: AI(Claude)가 내 조건과 비교해 "해당 안 됨"을 뺀다. Claude가 막히면 판정 못 한 정책은 "확인 필요"로 두고 브리핑은 그대로 낸다.
   if (!isDemo) {
     let judged = null;
     try {
       judged = await judgePolicies(items, profile, { save: !args.has('--demo'), log: (m) => console.log(m) });
     } catch (e) {
-      if (e instanceof KeyBlockedError) throw e;
       problems.push('정책 AI 판정: ' + e.message);
     }
     if (judged) {
@@ -114,6 +114,7 @@ async function policyBriefing() {
   const fresh = items.filter((p) => !seen.has(p.id));
   // D-3: 전에 알려 준 정책 중 마감이 3일 이내로 남은 것 (같은 정책은 한 번만 다시 알림)
   const soon = items.filter((p) => p.dLeft !== null && p.dLeft <= 3 && (seen.has(p.id) || isDemo) && !reminded.has(p.id));
+  if (aiProblem()) problems.push('AI 판정: ' + aiProblem());
   renderPolicy(day, { isDemo, fresh, soon, all: items, problems });
 
   if (!isDemo) {
@@ -201,6 +202,8 @@ try {
   if (!args.has('--no-send')) {
     await sendToMe(ai);
     await sendToMe(policy);
+    // Claude가 막힌 날은 규칙 요약으로 보낸 뒤, 이유를 따로 한 번 알린다
+    if (aiProblem()) await sendToMe({ title: '[아침 브리핑] AI가 답하지 못했어요', body: aiProblem() + ' 오늘 브리핑은 AI 없이 만들었어요.', url: pageUrl('index.html') }).catch(() => {});
     state.lastSent = day.date;
     saveState();
   }
@@ -208,7 +211,7 @@ try {
   console.log(`\n완료: ${day.date}${problems.length ? `\n막힌 출처: ${problems.join(' / ')}` : ''}`);
 } catch (e) {
   saveState();
-  const msg = e instanceof KeyBlockedError ? '대가대 AI 키가 막혔어요. 새 키를 .env 에 넣어 주세요.' : `브리핑을 만들다 멈췄어요: ${e.message}`;
+  const msg = `브리핑을 만들다 멈췄어요: ${e.message}`;
   console.error(msg);
   await sendToMe({ title: '[아침 브리핑] 문제가 생겼어요', body: msg, url: pageUrl('index.html') }).catch(() => {});
   process.exitCode = 1;
