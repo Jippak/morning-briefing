@@ -29,7 +29,8 @@ test('askLlm: 꺼져 있으면 묻지 않고, 켜져 있으면 답을 돌려준�
   assert.equal(await askLlm('q', { run }), null);
   assert.equal(calls, 0);
   process.env.AI = 'claude';
-  assert.equal(aiModel(), 'sonnet');
+  delete process.env.CLAUDE_MODEL;
+  assert.equal(aiModel(), 'opus');
   assert.equal(await askLlm('q', { run }), '답');
   assert.equal(calls, 1);
 });
