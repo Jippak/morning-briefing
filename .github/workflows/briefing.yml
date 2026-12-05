@@ -1,10 +1,10 @@
 # 노트북 없이 매일 아침 브리핑을 만든다. 키는 저장소의 Secrets 에만 있고, 여기에는 이름만 적는다.
-# 지금은 손으로 누를 때만 돈다. 시험이 끝나면 아래 schedule 두 줄의 # 을 지워 매일 돌게 한다.
+# 매일 한국 시각 오전 9시 5분쯤 스스로 돈다. 손으로 누를 수도 있다(열쇠 필요).
 name: morning-briefing
 
 on:
-  # schedule:
-  #   - cron: '5 0 * * *' # 한국 시각 오전 9시 5분 (GitHub 사정으로 조금 늦을 수 있음)
+  schedule:
+    - cron: '5 0 * * *' # 한국 시각 오전 9시 5분 (GitHub 사정으로 조금 늦을 수 있음)
   workflow_dispatch:
     inputs:
       mode:
