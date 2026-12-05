@@ -1,0 +1,37 @@
+# 사이트의 "지금 소식 받기" 버튼이 누를 때마다 한 번 돈다(수파베이스 함수가 부탁한다).
+# 방금의 모델 소식을 Claude가 정리해 수파베이스의 요청 줄에 적고, 디스코드로도 보낸다.
+name: refresh
+run-name: refresh ${{ inputs.id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: '수파베이스 briefs 표의 요청 번호'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-${{ inputs.id }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      BRIEF_ID: ${{ inputs.id }}
+      REFRESH_MODEL: ${{ vars.REFRESH_MODEL || 'sonnet' }}
+      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: prepare
+        run: npm install -g @anthropic-ai/claude-code
+      - name: claude
+        run: node scripts/refresh-live.js

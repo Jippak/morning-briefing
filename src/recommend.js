@@ -98,27 +98,3 @@ export async function getRecommendations(models, scores, { save = true, ask = as
   return Object.keys(cache.items).length ? cache.items : null;
 }
 
-// ── 시연용: 버튼을 누를 때 한 번만 묻기 (GitHub의 ask 실행이 쓴다) ──
-// 아침 브리핑이 오늘의 표를 docs/data/table.json 에 적어 두고, 누를 때는 그 표를 그대로 보여 주며 묻는다.
-const TABLE_FILE = path.join(ROOT, 'docs', 'data', 'table.json');
-
-export function saveTable(models, scores, date) {
-  if (!models.length) return;
-  fs.mkdirSync(path.dirname(TABLE_FILE), { recursive: true });
-  fs.writeFileSync(TABLE_FILE, JSON.stringify({ date, names: models.map((m) => m.name), table: tableText(models, scores) }));
-}
-
-export const loadTable = () => (fs.existsSync(TABLE_FILE) ? JSON.parse(fs.readFileSync(TABLE_FILE, 'utf8')) : null);
-
-// 돌려주는 값: { picks, note, input, output, ms, costUsd } 또는 { error }
-export async function askOne(saved, modelKeyName, purposeKey, { ask = askLlmFull } = {}) {
-  const m = ASK_MODELS.find((x) => x.key === modelKeyName);
-  const p = PURPOSES.find((x) => x.key === purposeKey);
-  if (!m || !p) return { error: '모르는 모델이나 용도예요.' };
-  if (!saved?.table) return { error: '오늘의 모델 표가 아직 없어요.' };
-  const got = await ask(PROMPT(p, saved.table), { model: m.key, timeout: 180000 });
-  if (!got) return { error: aiProblem() || 'Claude가 답하지 못했어요.' };
-  const parsed = parsePicks(got.text, saved.names);
-  if (!parsed) return { error: 'Claude의 답을 읽지 못했어요. 다시 눌러 주세요.', input: got.input, output: got.output, ms: got.ms, costUsd: got.costUsd };
-  return { ...parsed, input: got.input, output: got.output, ms: got.ms, costUsd: got.costUsd };
-}

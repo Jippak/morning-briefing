@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { digest, ruleLines, parseLines } from '../scripts/refresh-live.js';
+import { embed } from '../src/discord.js';
+
+const now = Date.parse('2026-12-06T03:00:00Z');
+const m = (name, hoursAgo, out) => ({ name, company: 'OpenAI', released: '2026-12-05', created: now / 1000 - hoursAgo * 3600, inputUsd: 1, outputUsd: out });
+
+test('digest: 최근 24시간·7일 개수와 가장 새 모델 3개', () => {
+  const d = digest([m('A', 2, 10), m('B', 30, 0.4), m('C', 100, 0), m('D', 300, 5)], [{ title: 't', link: 'l', source: 's', date: '2026-12-05' }], now);
+  assert.equal(d.count24h, 1);
+  assert.equal(d.count7d, 3);
+  assert.deepEqual(d.newest.map((x) => x.name), ['A', 'B', 'C']);
+  const lines = ruleLines(d);
+  assert.equal(lines.length, 3);
+  assert.ok(lines[0].includes('1개'));
+  assert.ok(lines[1].includes('$10.00'));
+});
+
+test('parseLines: 세 줄이 아니면 쓰지 않는다', () => {
+  assert.deepEqual(parseLines('답 {"lines":["가","나","다"]}'), ['가', '나', '다']);
+  assert.equal(parseLines('{"lines":["가"]}'), null);
+  assert.equal(parseLines('모르겠어요'), null);
+});
+
+test('embed: 긴 글은 자르고 줄을 이어 붙인다', () => {
+  const e = embed({ title: '제목', lines: ['가', '나'], fields: [{ name: 'n', value: '' }] });
+  assert.equal(e.description, '가\n나');
+  assert.equal(e.fields[0].value, '-');
+});

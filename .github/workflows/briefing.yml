@@ -38,6 +38,10 @@ jobs:
       DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
       AA_API_KEY: ${{ secrets.AA_API_KEY }}
       PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
+      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+      DISCORD_INVITE_URL: ${{ vars.DISCORD_INVITE_URL }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
       MODE: ${{ github.event_name == 'schedule' && 'send' || inputs.mode }}
     steps:
       - name: 손으로 돌릴 때는 열쇠 확인

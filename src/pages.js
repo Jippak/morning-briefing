@@ -11,6 +11,7 @@ import { ROOT, esc } from './util.js';
 import { THEME_HEAD, THEME_BTN, THEME_FIX } from './theme.js';
 import { modelKey } from './sources/epoch.js';
 import { askSection } from './ask-section.js';
+import { messenger } from './messenger.js';
 export { renderPolicy } from './policy-page.js';
 
 export const DOCS = path.join(ROOT, 'docs');
@@ -241,7 +242,7 @@ function layout({ title, page, body, depth = 1 }) {
   return `<!DOCTYPE html><html lang="ko" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>${THEME_HEAD}<style>${CSS}</style></head><body>${buildSprite()}
 <nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="${up}index.html" style="text-decoration:none">아침 브리핑</a></b><span>${depth ? `<a href="ai.html"${on('ai')}>AI 모델</a><a href="policy.html"${on('policy')}>지원 정책</a>` : ''}<a href="${up}index.html"${on('index')}>지난 브리핑</a>${SIZE_BTN}${THEME_BTN}</span></div></nav>
-${body}<script>${THEME_FIX}${SCRIPT}</script></body></html>`;
+${body}<script>${THEME_FIX}${SCRIPT}</script>${messenger()}</body></html>`;
 }
 
 const usd = (v) => (v === 0 ? '무료' : `$${v < 1 ? v.toFixed(3) : v.toFixed(2)}`);
