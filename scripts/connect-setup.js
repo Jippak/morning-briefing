@@ -1,12 +1,12 @@
-// 디스코드·수파베이스 연결 준비물 받기: 값을 하나씩 "복사한 뒤 Enter"로 받아 .env 에 적는다.
+// 디스코드·수파베이스 연결 준비물 받기: 값을 복사하면 알아채서 .env 에 적는다.
 // 값은 화면에 찍지 않는다. 이미 받은 값은 건너뛰므로, 빠진 것만 다시 받을 때도 이 파일을 돌리면 된다.
 // 쓰는 법: node scripts/connect-setup.js        (빠진 것만)
 //          node scripts/connect-setup.js 다시   (전부 다시)
 import fs from 'node:fs';
 import path from 'node:path';
-import readline from 'node:readline/promises';
+import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { ROOT } from '../src/util.js';
 
 // 정규식에는 역슬래시를 쓰지 않는다([.] [/] 로 적는다)
@@ -32,30 +32,44 @@ export function setLine(text, key, value) {
 
 const has = (text, key) => new RegExp('^' + key + '=.+', 'm').test(text);
 
+// 복사만 하면 알아챈다: 클립보드를 지켜보다가, 준비물 모양에 맞는 값이 복사되면 바로 받아 적는다.
+// 검은 창을 누르거나 Enter 를 칠 필요가 없다. 창을 마우스로 누르면 '선택 모드'가 되어
+// 복사해 둔 값이 바뀌거나 창이 멈출 수 있어서, 창을 건드리지 않아도 되게 만들었다.
+const WATCH = "$l='';while($true){$c=Get-Clipboard -Raw;if($c -ne $l){$l=$c;[Console]::Out.WriteLine([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes([string]$c)))};Start-Sleep -Milliseconds 400}";
+
 async function main() {
   const file = path.join(ROOT, '.env');
   const again = Boolean(process.argv[2]);
-  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-  let got = 0;
-  for (const item of ITEMS) {
-    if (!again && has(fs.readFileSync(file, 'utf8'), item.key)) { console.log(`- ${item.name}: 이미 받았어요`); continue; }
-    for (let i = 0; i < 5; i++) {
-      const a = (await rl.question(`\n[${item.name}] ${item.hint}\n복사한 뒤 여기서 Enter 를 눌러 주세요 (나중에 하려면 s 를 치고 Enter): `)).trim();
-      if (a.toLowerCase() === 's') { console.log('  건너뛰었어요.'); break; }
-      let raw = '';
-      try { raw = execFileSync('powershell', ['-NoProfile', '-Command', 'Get-Clipboard -Raw'], { encoding: 'utf8' }); } catch { /* 아래에서 다시 묻는다 */ }
-      const v = valid(item, raw);
-      if (!v) { console.log(`  복사된 것이 ${item.name} 모양이 아니에요 (글자 수 ${clean(raw).length}). 다시 복사해 주세요.`); continue; }
-      fs.writeFileSync(file, setLine(fs.readFileSync(file, 'utf8'), item.key, v));
-      console.log('  받았어요.');
-      got++;
-      break;
-    }
+  const done = new Set();
+  const missing = () => ITEMS.filter((i) => !done.has(i.key) && (again || !has(fs.readFileSync(file, 'utf8'), i.key)));
+  if (!missing().length) {
+    console.log('다섯 가지를 이미 모두 받았어요. Claude에게 "넣었어"라고 알려 주세요.');
+    return;
   }
-  rl.close();
+  console.log('이 창은 그대로 두고, 아래 값을 하나씩 "복사"만 해 주세요. 순서는 상관없어요.');
+  console.log('복사하면 이 창이 알아채고 [받았어요]라고 적어요.');
+  console.log('이 창을 마우스로 누르거나, 글자를 치거나, 붙여 넣을 필요는 없어요.\n');
+  console.log('아직 없는 것:');
+  for (const i of missing()) console.log(`  - ${i.name} (${i.hint})`);
+  console.log('\n기다리는 중…\n');
+
+  const ps = spawn('powershell', ['-NoProfile', '-Command', WATCH], { stdio: ['ignore', 'pipe', 'ignore'] });
+  const stop = () => { try { ps.kill(); } catch { /* 이미 끝남 */ } };
+  process.on('SIGINT', () => { stop(); process.exit(0); });
+  for await (const line of readline.createInterface({ input: ps.stdout })) {
+    let raw = '';
+    try { raw = Buffer.from(line.trim(), 'base64').toString('utf8'); } catch { continue; }
+    const item = missing().find((i) => valid(i, raw));
+    if (!item) continue;
+    fs.writeFileSync(file, setLine(fs.readFileSync(file, 'utf8'), item.key, valid(item, raw)));
+    done.add(item.key);
+    const left = missing();
+    console.log(`[받았어요] ${item.name}${left.length ? `   (남은 것: ${left.map((i) => i.name).join(', ')})` : ''}`);
+    if (!left.length) break;
+  }
+  stop();
   try { execFileSync('powershell', ['-NoProfile', '-Command', 'Set-Clipboard -Value " "']); } catch { /* 못 비워도 넘어간다 */ }
-  const left = ITEMS.filter((i) => !has(fs.readFileSync(file, 'utf8'), i.key)).map((i) => i.name);
-  console.log(left.length ? `\n아직 없는 것: ${left.join(', ')}` : '\n다섯 가지를 모두 받았어요. Claude에게 "넣었어"라고 알려 주세요.');
+  console.log('\n다섯 가지를 모두 받았어요. 복사해 둔 것은 지웠어요. Claude에게 "넣었어"라고 알려 주세요.');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
