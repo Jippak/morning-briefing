@@ -1,0 +1,14 @@
+# 수파베이스 프로젝트 설정 (비밀 값은 여기 적지 않고 env(...) 로 읽는다)
+project_id = "isymqxgrspdypgjwqzum"
+
+[auth]
+site_url = "https://jippak.github.io/morning-briefing/"
+additional_redirect_urls = ["https://jippak.github.io/morning-briefing/**", "http://127.0.0.1:8787/**"]
+
+[auth.external.discord]
+enabled = true
+client_id = "env(DISCORD_CLIENT_ID)"
+secret = "env(DISCORD_CLIENT_SECRET)"
+
+[functions.refresh]
+verify_jwt = false
