@@ -17,12 +17,12 @@ const md = (iso) => `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}�
 
 const CSS = `
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
-:root{--bg:#F4F6FA;--card:#fff;--ink:#17202E;--sub:#4B5768;--mute:#8A94A3;--line:#E3E8EF;--blue:#2563EB;--blue-d:#1D4ED8;--blue-l:#EAF1FF;--navy:#0B2A5B;--on-navy:#fff;
+:root{--bg:#F4F6FA;--card:#fff;--ink:#17202E;--sub:#4B5768;--mute:#8A94A3;--line:#E3E8EF;--blue:#3F56D6;--blue-d:#3246B8;--blue-l:#ECEFFE;--navy:#1B2559;--ic:#7C8CF8;--bar:#F0B429;--mk:.09;--mk2:.045;--strip:#C9D2FF;--on-navy:#fff;
   --ok:#0A7B45;--ok-l:#E4F6EC;--warn:#B45309;--warn-l:#FFF3DC;--red:#D92D20;--red-l:#FFECEA;--soft:#F7F9FC;--chip:#EEF1F5;
-  --hero-a:#DCE8FF;--hero-b:#EEF3FC;--hero-ink:#0B2A5B;--demo-bg:#FFF8E1;--demo-fg:#8A6100;--nav-bg:rgba(255,255,255,.9);--shadow:0 2px 8px rgba(11,42,91,.05);color-scheme:light}
-html[data-theme=dark]{--bg:#0F1218;--card:#1B202A;--ink:#ECEFF4;--sub:#B3BCC9;--mute:#7F8998;--line:#2B3340;--blue:#6C9BFF;--blue-d:#8FB3FF;--blue-l:rgba(108,155,255,.16);--navy:#2B4C8C;--on-navy:#fff;
+  --hero-a:#DCE8FF;--hero-b:#F3F5FF;--hero-ink:#1B2559;--mesh1:rgba(255,196,230,.55);--mesh2:rgba(160,190,255,.75);--mesh3:rgba(196,170,255,.5);--demo-bg:#FFF8E1;--demo-fg:#8A6100;--nav-bg:rgba(255,255,255,.9);--shadow:0 2px 8px rgba(11,42,91,.05);color-scheme:light}
+html[data-theme=dark]{--bg:#0F1218;--card:#1B202A;--ink:#ECEFF4;--sub:#B3BCC9;--mute:#7F8998;--line:#2B3340;--blue:#8C9DFF;--blue-d:#A9B6FF;--blue-l:rgba(140,157,255,.16);--navy:#2A3570;--ic:#5B6BE0;--bar:#D9A21B;--mk:.12;--mk2:.05;--strip:#C9D2FF;--on-navy:#fff;
   --ok:#4FD08B;--ok-l:rgba(79,208,139,.14);--warn:#F5B95A;--warn-l:rgba(245,185,90,.14);--red:#FF7A70;--red-l:rgba(255,122,112,.15);--soft:#222835;--chip:#262D39;
-  --hero-a:#16233F;--hero-b:#121826;--hero-ink:#E6EEFF;--demo-bg:rgba(255,214,102,.12);--demo-fg:#FFD666;--nav-bg:rgba(15,18,24,.9);--shadow:none;color-scheme:dark}
+  --hero-a:#16233F;--hero-b:#12151F;--hero-ink:#E6EAFF;--mesh1:rgba(160,70,130,.28);--mesh2:rgba(60,90,200,.4);--mesh3:rgba(110,80,200,.3);--demo-bg:rgba(255,214,102,.12);--demo-fg:#FFD666;--nav-bg:rgba(15,18,24,.9);--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -103,6 +103,35 @@ h2{font-size:1.2rem;letter-spacing:-.02em;margin:0 0 12px}
 .next a{flex:1;display:flex;align-items:center;justify-content:center;height:50px;border-radius:14px;background:var(--chip);color:var(--sub);text-decoration:none;font-weight:700}
 footer{max-width:1040px;margin:0 auto;padding:10px 20px 110px;color:var(--mute);font-size:.8rem;line-height:1.7}
 
+/* 초안 2 꾸밈: 번지는 배경, 옅은 표식(직접 그린 것. 정부 마크를 흉내 내지 않는다), 동그라미 아이콘, 색 띠 카드 */
+.strip{background:var(--navy);color:var(--strip);font-size:.78rem}
+.strip div{max-width:1040px;margin:0 auto;padding:6px 20px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(520px 300px at 8% 0%,var(--mesh1),transparent 70%),radial-gradient(560px 340px at 92% 10%,var(--mesh2),transparent 70%),radial-gradient(480px 300px at 55% 120%,var(--mesh3),transparent 70%),var(--hero-b)}
+.hero .in{position:relative;z-index:1;padding-top:44px}
+.mk{position:absolute;right:-70px;top:-90px;width:520px;height:520px;color:var(--blue);opacity:var(--mk);transform:rotate(-12deg);pointer-events:none}
+.wrap{position:relative}
+.mk2{position:absolute;left:-190px;bottom:40px;width:440px;height:440px;color:var(--blue);opacity:var(--mk2);transform:rotate(14deg);pointer-events:none}
+.me{border:1px solid var(--blue-l)}
+.stats{position:relative;z-index:2}
+.stat{border-top:3px solid var(--blue)}.stat.ok{border-top-color:var(--ok)}.stat.hot{border-top-color:var(--red)}
+h2{display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:5px;height:18px;border-radius:3px;background:var(--blue)}
+.cat{border:0;background:none;padding:6px 0}
+.cat[aria-pressed=true]{box-shadow:none}
+.cat .ic{width:76px;height:76px;border-radius:50%;background:var(--ic);color:#fff;box-shadow:0 8px 18px rgba(63,86,214,.22)}
+.cat .ic svg{width:34px;height:34px}
+.cat[aria-pressed=true] .ic{background:var(--blue);outline:3px solid var(--bg);box-shadow:0 0 0 5px var(--blue),0 8px 18px rgba(63,86,214,.3)}
+.cat[aria-pressed=true] b{color:var(--blue)}
+.cols{position:relative;z-index:1}
+.pc{border-radius:16px;border-left:5px solid var(--bar)}
+.pc.best{border:1px solid var(--line);border-left:5px solid var(--ok);background:linear-gradient(90deg,var(--ok-l),var(--card) 40%)}
+.pc .go{background:var(--blue);color:#fff}.pc .go:hover{background:var(--blue-d)}
+.side .box{border-radius:16px}
+.side .box:first-child{background:var(--navy);border:0;color:#fff}
+.side .box:first-child .lane{border-color:rgba(255,255,255,.14)}
+.side .box:first-child .lane b{color:#C9D2FF}.side .box:first-child .lane b.hot{color:#FF9B9B}
+.side .box:first-child .none{color:#C9D2FF}
+
 @media (max-width:900px){
   .hero .in{grid-template-columns:1fr;padding-bottom:48px}
   .cols{grid-template-columns:1fr}
@@ -112,6 +141,7 @@ footer{max-width:1040px;margin:0 auto;padding:10px 20px 110px;color:var(--mute);
   .theme .tx{display:none}.theme{padding:5px 8px}
   .nav .in{padding:0 14px}.nav b{font-size:.95rem}.nav span{gap:10px;font-size:.8rem}
   .stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:12px 14px}.stat .v{font-size:1.4rem}
+  .cat .ic{width:60px;height:60px}.cat .ic svg{width:28px;height:28px}.mk{width:380px;height:380px;right:-120px}
   .pc{grid-template-columns:1fr;padding:16px}.pc .dd{text-align:left;order:0}.pc .dd small{display:inline;margin-left:8px}
 }
 `;
@@ -162,6 +192,9 @@ const ICON = {
 };
 const icon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(ICON[k] || ICON.etc).replace(/(\d)\.(\d)00/g, '$1.$2')}</svg>`;
 
+// 배경에 옅게 까는 표식: 고리 두 겹 안에 원(₩) 모양과 반짝임. 직접 그린 것
+const mark = (cls) => `<svg class="${cls}" viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="200" cy="200" r="188" stroke-width="10"/><circle cx="200" cy="200" r="160" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/><circle cx="200" cy="200" r="120" stroke-width="16"/><path d="M138 150l28 104 34-84 34 84 28-104M128 190h144M128 216h144" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M330 60l8 22 22 8-22 8-8 22-8-22-22-8 22-8z" fill="currentColor" stroke="none"/><path d="M58 300l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="currentColor" stroke="none"/></svg>`;
+
 // d.cond: 지금 보고 있는 조건의 꼬리표(사이트 주인의 조건). 없으면 그 칸은 안내 글만 보인다
 export function renderPolicy(day, d) {
   const all = d.all;
@@ -195,11 +228,11 @@ ${p.reason ? `<p class="chk"><b>${best ? '왜 해당하나요' : '확인할 것'
   const h1 = all.length ? `지금 신청해 볼 지원금이<br><em>${all.length}건</em> 있어요` : '오늘은 조건에 맞는<br>지원금이 없어요';
   const cond = (d.cond || []).filter(Boolean);
 
-  const body = `<header class="hero"><div class="in"><div><p class="date">${esc(day.label)} 아침, 지원 정책</p><h1>${h1}</h1>
+  const body = `<div class="strip"><div>정부24 공공서비스 자료 · 매일 아침 9시 갱신</div></div><header class="hero">${mark('mk')}<div class="in"><div><p class="date">${esc(day.label)} 아침, 지원 정책</p><h1>${h1}</h1>
 <p class="lead">${judged ? '정부24의 지원 정책을 조건표로 거른 뒤, AI가 조건과 하나씩 비교해서 남긴 결과예요.' : '정부24의 지원 정책 가운데 조건에 맞는 것을 모았어요.'}</p></div>
 <aside class="me" aria-label="지금 보고 있는 조건"><small>지금 보고 있는 조건 (사이트 주인 예시)</small>${cond.length ? `<div class="tags">${cond.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : '<p>사는 곳, 나이, 하는 일을 넣으면 나에게 맞는 지원을 바로 나눠 드려요.</p>'}<a href="../find.html">내 조건으로 바꿔서 찾기 →</a></aside></div></header>
 ${d.isDemo ? '<p class="demo">지금은 [예시] 가짜 자료로 도는 시험판이에요. 공공데이터포털 키를 넣으면 실제 정책으로 바뀌어요.</p>' : ''}
-<main class="wrap">
+<main class="wrap">${mark('mk2')}
 <div class="stats"><div class="stat ok"><div class="k">바로 해당</div><div class="v">${okN}<small>건</small></div></div><div class="stat"><div class="k">확인하면 받을 수 있음</div><div class="v">${all.length - okN}<small>건</small></div></div><div class="stat"><div class="k">새로 올라옴</div><div class="v">${d.fresh.length}<small>건</small></div></div><div class="stat${within30 ? ' hot' : ''}"><div class="k">30일 안 마감</div><div class="v">${within30}<small>건</small></div></div></div>
 ${cats}
 <div class="cols"><section aria-label="지원 정책 목록">
