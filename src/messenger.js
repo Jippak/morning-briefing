@@ -199,7 +199,7 @@ const SCRIPT = `
 const ACCT_CSS = `.acct{position:relative;display:inline-flex}
 .acct[hidden],.acct [hidden]{display:none!important}
 .acct button{font:inherit;cursor:pointer}
-.acct .dc{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 13px;border-radius:99px;border:0;background:#5865F2;color:#fff;font-weight:600}
+.acct .dc{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;letter-spacing:-.01em;border-radius:99px;border:0;background:#5865F2;color:#fff;font-weight:600}
 .acct .dc i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9}
 .acct .me{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 10px 0 4px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg,var(--ink));font-weight:600}
 .acct .me img,.acct .av{width:22px;height:22px;border-radius:50%;flex:none}
@@ -218,7 +218,7 @@ const ready = () => /^https:[/][/][a-z0-9]+[.]supabase[.]co$/.test((process.env.
 export function accountMenu() {
   if (!ready()) return '';
   const invite = (process.env.DISCORD_INVITE_URL || '').trim();
-  return `<style>${ACCT_CSS}</style><div class="acct" id="acct" hidden><button type="button" class="dc"><i aria-hidden="true"></i><u class="lg">Discord로</u>로그인</button><button type="button" class="me" hidden aria-haspopup="true" aria-expanded="false" aria-label="내 계정"><img alt="" hidden><i class="av" aria-hidden="true"></i><u class="nm"></u><i class="dn" aria-hidden="true">▾</i></button><div class="menu" hidden><small>Discord로 로그인됨</small>${/^https:[/][/]discord[.](gg|com)[/]/.test(invite) ? `<a href="${esc(invite)}" target="_blank" rel="noopener">디스코드 서버 들어가기</a>` : ''}<button type="button" class="out">로그아웃</button></div></div>`;
+  return `<style>${ACCT_CSS}</style><div class="acct" id="acct" hidden><button type="button" class="dc"><i aria-hidden="true"></i><u class="lg">Discord</u>Login</button><button type="button" class="me" hidden aria-haspopup="true" aria-expanded="false" aria-label="내 계정"><img alt="" hidden><i class="av" aria-hidden="true"></i><u class="nm"></u><i class="dn" aria-hidden="true">▾</i></button><div class="menu" hidden><small>Discord 로그인됨</small>${/^https:[/][/]discord[.](gg|com)[/]/.test(invite) ? `<a href="${esc(invite)}" target="_blank" rel="noopener">디스코드 서버 들어가기</a>` : ''}<button type="button" class="out">로그아웃</button></div></div>`;
 }
 
 // 설정이 없으면 빈 글자. cooldown 은 함수의 제한(초)과 같은 값을 보여 주기용으로 싣는다
