@@ -176,6 +176,9 @@ html[data-theme=light] .grad{background:linear-gradient(90deg,#C8643F,#D97757 30
 .g-tasks div{display:flex;flex-wrap:wrap;gap:8px}
 .g-tasks a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:600;font-size:.95rem}
 .g-tasks a:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.g-label{margin:clamp(26px,5vh,44px) 0 10px;padding-top:18px;border-top:1px solid var(--line);font-size:.95rem;font-weight:700;color:var(--fg)}
+.g-label span{font-weight:500;color:var(--sub);margin-left:8px;font-size:.85rem}
+.glance .trio{margin-top:0}
 .g-calm{margin:14px 0 0;font-size:clamp(1rem,2vw,1.2rem);color:var(--sum);max-width:34em;line-height:1.6}
 .glance .card .s{white-space:normal;overflow:visible;line-height:1.45}
 @media (max-width:640px){.glance .cards{grid-template-columns:1fr}.glance .card .v{font-size:1.25rem}.glance .card .s{font-size:.85rem}.nav .size{display:none}.nav span{gap:10px;font-size:.76rem;white-space:nowrap}.nav b{font-size:.92rem;white-space:nowrap}}
@@ -329,9 +332,9 @@ export function renderAi(day, d) {
     m ? `<div class="fact"><p class="eyebrow">${esc(eyebrow)}</p><div class="who">${mark(m.company)}${esc(m.name)}</div>${value}<div class="won">${sub}</div></div>` : '';
   const big = (t) => `<div class="price">${esc(t)}</div>`;
   const facts = [
-    fact('가장 좋은 모델', best?.m, big('성능 1위'), esc(bestWhy)),
     fact('가장 최근에 등록된 모델', latestOne, latestOne && big(md(latestOne.released)), latestOne ? `${esc(latestOne.company)}가 새로 내놓았어요` : ''),
     fact('가성비 좋은 모델', value?.m, big('가성비 1위'), esc(valueWhy)),
+    fact('가장 좋은 모델', best?.m, big('성능 1위'), esc(bestWhy)),
   ].filter(Boolean);
 
   const chartModels = [...pool].sort((a, b) => b.outputUsd - a.outputUsd).slice(0, 10);
@@ -352,10 +355,11 @@ export function renderAi(day, d) {
   ${d.newModels.length || d.news?.length || d.priceChanges?.length ? `<ul class="g-sum">${sum.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : '<p class="g-calm">어제 이후 새로 나온 모델도, 값이 바뀐 모델도 없어요. 지금 쓰기 좋은 모델은 아래에서 바로 골라 보세요.</p>'}
   ${d.recommend?.picks ? `<div class="g-tasks"><p>무슨 일에 쓰려고 하나요? 누르면 맞는 AI를 바로 알려 드려요.</p><div>${TASKS.map((t) => `<a href="#ask" data-go-task="${t.key}">${esc(t.label)}</a>`).join('')}</div></div>` : ''}
   <div class="cards">
-    ${best ? card('가장 좋은 모델', `${mark(best.m.company)}${esc(best.m.name)}`, esc(bestWhy)) : card('가장 좋은 모델', '–', '성능 점수가 아직 없어요')}
     ${latestOne ? card('가장 최근에 나온 모델', `${mark(latestOne.company)}${esc(latestOne.name)}`, `${md(latestOne.released)} 등록`) : card('가장 최근에 나온 모델', '–', '')}
     ${value ? card('가성비 좋은 모델', `${mark(value.m.company)}${esc(value.m.name)}`, esc(valueWhy)) : card('가성비 좋은 모델', '–', '성능 점수가 아직 없어요')}
+    ${best ? card('가장 좋은 모델', `${mark(best.m.company)}${esc(best.m.name)}`, esc(bestWhy)) : card('가장 좋은 모델', '–', '성능 점수가 아직 없어요')}
   </div>
+  <p class="g-label">회사별로 가장 새로운 모델 <span>Claude · GPT · Gemini</span></p>
   <div class="trio">${['Anthropic', 'OpenAI', 'Google'].map((c) => { const m = latest(c); return m ? `<a class="t-${slug(c)}" href="#tiles"><span class="badge">${logo(c, 'lg')}</span><span style="min-width:0"><b>${esc(m.name)}</b><small>${md(m.released)} 등록</small></span></a>` : ''; }).join('')}</div>
   <a class="more" href="#more">자세히 보기 ↓</a>
   <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-go-task]');if(!a)return;var b=document.querySelector('#ask [data-task="'+a.getAttribute('data-go-task')+'"]');if(b)b.click()})</script>
