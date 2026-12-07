@@ -5,7 +5,7 @@
 // 결과는 세 묶음으로 나눈다: 내 조건을 콕 집은 지원 / 우리 지역 지원 / 누구나 신청할 수 있는 지원.
 (function () {
   var M = JSON.parse(document.getElementById('finder-meta').textContent);
-  var KEY = 'finder-conditions-v3';
+  var KEY = 'finder-conditions-v3', STEP = 5;
   var DEFAULT_TYPES = ['현금', '현금(감면)', '이용권', '현금(장학금)'];
   var TYPE_LABEL = { '현금': '현금 지원', '현금(감면)': '감면·할인', '이용권': '이용권(바우처)', '현금(장학금)': '장학금', '현금(융자)': '대출·융자', '현금(보험)': '보험', '현물': '물품', '기타(교육)': '교육', '기타(상담)': '상담', '서비스(의료)': '의료 서비스', '서비스(돌봄)': '돌봄 서비스', '서비스(일자리)': '일자리 서비스' };
   var JOBS = 3; // M.person 의 앞 세 가지(구직자, 근로자, 대학생)는 '하는 일'로 먼저 묻는다
@@ -19,7 +19,8 @@
   if (saved) { for (var k in S) if (k in saved) S[k] = saved[k]; }
   else if (M.defaults) { for (var d in M.defaults) S[d] = M.defaults[d]; sample = true; }
   if (!Array.isArray(S.types)) S.types = M.types.map(function (t, i) { return DEFAULT_TYPES.indexOf(t) >= 0 ? i : -1; }).filter(function (i) { return i >= 0; });
-  var SHOW = { fit: 10, local: 10, all: 10 };
+  var SHOW = { fit: STEP, local: STEP, all: STEP };
+  // 묶음마다 5건씩 보여 주고 '더 보기'로 5건씩 늘린다. '접기'는 처음 5건으로 되돌린다
   var cache = {}, rows = [], form = document.getElementById('form');
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, attrs, kids) {
@@ -105,7 +106,7 @@
     var cats = $('cats'); cats.textContent = '';
     var mk = function (i, name, n) {
       var b = el('button', { type: 'button', class: 'chip', 'aria-pressed': String(S.field === i), text: name + ' ' + n.toLocaleString('ko-KR') });
-      b.addEventListener('click', function () { S.field = i; SHOW = { fit: 10, local: 10, all: 10 }; save(); render(); });
+      b.addEventListener('click', function () { S.field = i; SHOW = { fit: STEP, local: STEP, all: STEP }; save(); render(); });
       return b;
     };
     cats.appendChild(mk(-1, '전체', base.length));
@@ -127,13 +128,18 @@
     GROUPS.forEach(function (g) {
       var items = found.filter(function (r) { return bucket(r) === g[0]; });
       if (!items.length) return;
-      var head = el('div', { class: 'group' }, [el('h3', {}, [document.createTextNode(g[1] + ' '), el('b', { text: items.length.toLocaleString('ko-KR') })]), el('p', { text: g[2] })]);
+      var head = el('div', { class: 'group', id: 'grp-' + g[0] }, [el('h3', {}, [document.createTextNode(g[1] + ' '), el('b', { text: items.length.toLocaleString('ko-KR') })]), el('p', { text: g[2] })]);
       list.appendChild(head);
       items.slice(0, SHOW[g[0]]).forEach(function (r) { list.appendChild(card(r)); });
       if (items.length > SHOW[g[0]]) {
         var more = el('button', { type: 'button', class: 'more', text: '이 묶음 더 보기 (' + (items.length - SHOW[g[0]]).toLocaleString('ko-KR') + '건 남음)' });
-        more.addEventListener('click', function () { SHOW[g[0]] += 20; render(); });
+        more.addEventListener('click', function () { SHOW[g[0]] += STEP; render(); });
         list.appendChild(more);
+      }
+      if (SHOW[g[0]] > STEP && items.length > STEP) {
+        var fold = el('button', { type: 'button', class: 'more fold', text: '접기' });
+        fold.addEventListener('click', function () { SHOW[g[0]] = STEP; render(); var h = document.getElementById('grp-' + g[0]); if (h) h.scrollIntoView({ block: 'start' }); });
+        list.appendChild(fold);
       }
     });
     var p = incomePct(), hint = $('inc-hint');
@@ -157,7 +163,7 @@
       render();
     }).catch(function () { $('count').textContent = '자료를 불러오지 못했어요. 잠시 뒤 새로 고쳐 주세요.'; });
   }
-  function change(fn, reload) { return function (e) { sample = false; fn(e); SHOW = { fit: 10, local: 10, all: 10 }; if (reload) refresh(); else { save(); render(); } }; }
+  function change(fn, reload) { return function (e) { sample = false; fn(e); SHOW = { fit: STEP, local: STEP, all: STEP }; if (reload) refresh(); else { save(); render(); } }; }
 
   // 여러 개 고르는 버튼 묶음
   function chipGroup(names, get, toggle, labelOf) {

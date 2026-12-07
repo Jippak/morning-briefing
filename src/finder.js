@@ -235,6 +235,8 @@ details.adv{border-top:1px solid var(--line);margin-top:4px}
 details.adv summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:.92rem;color:var(--sub)}
 details.adv fieldset:first-of-type{padding-top:4px}
 .more{margin-bottom:6px;width:100%;height:50px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+.more.fold{height:42px;background:none;box-shadow:none;color:var(--sub);font-weight:600}
+.group{scroll-margin-top:76px}
 .empty{background:var(--card);border-radius:20px;padding:34px 22px;text-align:center;color:var(--sub)}
 footer{max-width:1080px;margin:0 auto;padding:0 20px 120px;color:var(--mute);font-size:.82rem;line-height:1.7}
 @media (max-width:860px){.grid{grid-template-columns:1fr}.form{position:static;max-height:none}.nav .in{padding:0 14px}.nav b{font-size:.95rem}.nav span{gap:10px;font-size:.8rem}}

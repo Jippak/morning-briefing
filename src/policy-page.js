@@ -87,6 +87,8 @@ h2{font-size:1.2rem;letter-spacing:-.02em;margin:0 0 12px}
 .pc .go{grid-column:1/-1;justify-self:start;margin-top:10px;display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:11px;background:var(--blue-l);color:var(--blue);font-weight:700;font-size:.88rem;text-decoration:none}
 .pc .go:hover{background:var(--blue);color:#fff}
 .more{width:100%;height:50px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.more.fold{margin-top:8px;height:44px;background:none;color:var(--sub);font-weight:600}
+#plist{scroll-margin-top:76px}
 .empty{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 22px;color:var(--mute);text-align:center}
 
 .side .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:12px}
@@ -146,23 +148,25 @@ h2::before{content:"";width:5px;height:18px;border-radius:3px;background:var(--b
 }
 `;
 
+// 한 번에 5건씩 보여 주고 '더 보기'로 5건씩 늘린다. '접기'는 처음 5건으로 되돌린다(2026-12-07 사용자 결정)
 // 분야 고르기, 순서 바꾸기, 더 보기. 카드에 붙은 data-f(분야) data-d(남은 날) data-n(새 정책) data-i(추천 순서)만 본다
 const SCRIPT = `(function(){
   var list=document.getElementById('plist');if(!list)return;
-  var cards=[].slice.call(list.querySelectorAll('.pc')),more=document.getElementById('pmore'),none=document.getElementById('pnone');
-  var f='all',sort='rec',show=12;
+  var cards=[].slice.call(list.querySelectorAll('.pc')),more=document.getElementById('pmore'),fold=document.getElementById('pfold'),none=document.getElementById('pnone');
+  var STEP=5,f='all',sort='rec',show=STEP;
   function paint(){
     var on=cards.filter(function(c){return (f==='all'||c.getAttribute('data-f')===f)&&(sort!=='new'||c.getAttribute('data-n')==='1')});
     on.sort(function(a,b){return sort==='due'?(a.getAttribute('data-d')-b.getAttribute('data-d'))||(a.getAttribute('data-i')-b.getAttribute('data-i')):a.getAttribute('data-i')-b.getAttribute('data-i')});
     cards.forEach(function(c){c.hidden=true});
     on.forEach(function(c,i){c.hidden=i>=show;list.insertBefore(c,more)});
-    more.hidden=on.length<=show;more.textContent='더 보기 ('+(on.length-show)+'건 남음)';
+    more.hidden=on.length<=show;more.textContent='더 보기 ('+(on.length-show)+'건 남음)';fold.hidden=show<=STEP||on.length<=STEP;
     none.hidden=on.length>0;
   }
-  function group(sel,attr,set){var bs=[].slice.call(document.querySelectorAll(sel));bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute(attr));show=12;bs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});paint()})})}
+  function group(sel,attr,set){var bs=[].slice.call(document.querySelectorAll(sel));bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute(attr));show=STEP;bs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});paint()})})}
   group('.cat','data-cat',function(v){f=v});
   group('.tab','data-sort',function(v){sort=v});
-  more.addEventListener('click',function(){show+=12;paint()});
+  more.addEventListener('click',function(){show+=STEP;paint()});
+  fold.addEventListener('click',function(){show=STEP;paint();list.scrollIntoView({block:'start'})});
   paint();
 })();`;
 
@@ -237,7 +241,7 @@ ${d.isDemo ? '<p class="demo">지금은 [예시] 가짜 자료로 도는 시험�
 ${cats}
 <div class="cols"><section aria-label="지원 정책 목록">
 ${all.length ? `<div class="tabs" role="group" aria-label="보는 순서"><button type="button" class="tab" data-sort="rec" aria-pressed="true">추천 순</button><button type="button" class="tab" data-sort="due" aria-pressed="false">마감 빠른 순</button><button type="button" class="tab" data-sort="new" aria-pressed="false">새로 올라온 것 ${d.fresh.length}</button></div>
-<div id="plist">${all.map(card).join('')}<button type="button" class="more" id="pmore" hidden></button><div class="empty" id="pnone" hidden>여기에 해당하는 정책이 없어요.</div></div>` : '<div class="empty">조건에 맞는 정책이 없어요.</div>'}
+<div id="plist">${all.map(card).join('')}<button type="button" class="more" id="pmore" hidden></button><button type="button" class="more fold" id="pfold" hidden>접기</button><div class="empty" id="pnone" hidden>여기에 해당하는 정책이 없어요.</div></div>` : '<div class="empty">조건에 맞는 정책이 없어요.</div>'}
 </section>
 <aside class="side"><div class="box"><h3>마감이 가까운 것</h3>${due.length ? due.map((p) => `<a class="lane" href="#p-${esc(p.id)}"><span>${esc(clip(p.title, 26))}</span><b class="${hot(p) ? 'hot' : ''}">${dText(p)}</b></a>`).join('') : '<p class="none">마감일이 정해진 지원이 없어요. 모두 언제든 신청할 수 있어요.</p>'}</div>
 <div class="box"><h3>이 페이지 읽는 법</h3><ol class="steps"><li>초록 "해당"은 조건이 다 맞는 지원이에요</li><li>노란 "확인 필요"는 적힌 것만 확인하면 돼요</li><li>"신청 방법 보기"로 정부24 원문에 가요</li></ol></div></aside></div>
