@@ -55,7 +55,7 @@
     var t = [];
     M.person.forEach(function (name, i) { if (!r[15] && (r[14] & S.person & (1 << i))) t.push(name + ' 대상'); });
     M.home.forEach(function (name, i) { if (!r[17] && (r[16] & S.home & (1 << i))) t.push(name + ' 대상'); });
-    if (r[10] > 0 || r[11] < 999) t.push('만 ' + (r[10] > 0 ? r[10] : 0) + (r[11] < 999 ? '~' + r[11] + '세' : '세 이상'));
+    if (r[10] > 0 || r[11] < 100) t.push('만 ' + (r[10] > 0 ? r[10] : 0) + (r[11] < 100 ? '~' + r[11] + '세' : '세 이상'));
     if (r[13] && r[13] !== 31) { var hi = 0; for (var i = 0; i < 5; i++) if (r[13] & (1 << i)) hi = i; t.push('중위소득 ' + (hi === 4 ? '제한 일부' : BAND_TEXT[hi].replace(/^.*~/, '').replace(' 이하', '') + ' 이하')); }
     return t.slice(0, 4);
   }
