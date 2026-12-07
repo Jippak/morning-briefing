@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchJson, esc, clip } from './util.js';
-import { THEME_HEAD, THEME_BTN, THEME_FIX } from './theme.js';
+import { ogTags, THEME_HEAD, THEME_BTN, THEME_FIX } from './theme.js';
 import { messenger, accountMenu } from './messenger.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -243,7 +243,7 @@ footer{max-width:1080px;margin:0 auto;padding:0 20px 120px;color:var(--mute);fon
 export function renderFinder(meta, { docs }) {
   const client = fs.readFileSync(path.join(HERE, 'finder-client.js'), 'utf8');
   const html = `<!DOCTYPE html><html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>내 조건으로 지원금 찾기</title>${THEME_HEAD}<style>${CSS}</style></head><body>
+<title>내 조건으로 지원금 찾기</title>${ogTags('내 조건으로 지원금 찾기', '사는 곳, 나이, 하는 일을 고르면 받을 수 있는 정부 지원금이 바로 나와요.')}${THEME_HEAD}<style>${CSS}</style></head><body>
 <nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="index.html" style="text-decoration:none">아침 브리핑</a></b><span><a href="now.html">AI 모델</a><a href="find.html" class="on">지원금 찾기</a>${accountMenu()}${THEME_BTN}</span></div></nav>
 <div class="wrap">
 <header class="top"><p>${esc(meta.date)} 기준 · 정부24 공공서비스 ${meta.counts.total.toLocaleString('ko-KR')}건</p>

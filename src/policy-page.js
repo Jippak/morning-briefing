@@ -10,7 +10,7 @@ import { messenger, accountMenu } from './messenger.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, esc, clip } from './util.js';
-import { THEME_HEAD, THEME_BTN, THEME_FIX } from './theme.js';
+import { ogTags, THEME_HEAD, THEME_BTN, THEME_FIX } from './theme.js';
 
 const DOCS = path.join(ROOT, 'docs');
 const md = (iso) => `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}일`;
@@ -246,7 +246,7 @@ ${all.length ? `<div class="tabs" role="group" aria-label="보는 순서"><butto
 <footer>전국, 경상북도, 구미시 정책 가운데 조건에 맞는 것만 모았고, 마감이 지난 공고는 뺐어요. "원문 확인 필요"는 기관 게시판 글에서 마감일을 읽어 온 정책이라 신청 전에 원문으로 한 번 더 확인해 주세요.${judged ? '<br>"AI 판단"은 Claude가 정책의 대상 조건을 사이트 주인의 조건과 비교해 본 결과예요. 소득·재산처럼 모르는 조건이 있으면 "확인 필요"로 남겨요. AI도 틀릴 수 있으니 신청 전에 원문을 꼭 확인해 주세요. 분명히 해당하지 않는 정책은 목록에서 뺐어요.' : ''}${d.problems.length ? `<br>오늘 불러오지 못한 출처: ${esc(d.problems.join(', '))}` : ''}</footer>`;
 
   const html = `<!DOCTYPE html><html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>지원 정책 브리핑 ${esc(day.date)}</title>${THEME_HEAD}<style>${CSS}</style></head><body>
+<title>지원 정책 브리핑 ${esc(day.date)}</title>${ogTags('아침 브리핑: 맞춤 지원 정책', '내 조건에 맞는 정부 지원금을 AI가 골라 매일 아침 알려 드려요.')}${THEME_HEAD}<style>${CSS}</style></head><body>
 <nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="../index.html" style="text-decoration:none">아침 브리핑</a></b><span><a href="ai.html">AI 모델</a><a href="policy.html" class="on">지원 정책</a>${accountMenu()}${THEME_BTN}</span></div></nav>
 ${body}<script>${THEME_FIX}${SCRIPT}</script>${messenger()}</body></html>`;
   const file = path.join(DOCS, day.date, 'policy.html');

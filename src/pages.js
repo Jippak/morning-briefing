@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, esc } from './util.js';
-import { THEME_HEAD, THEME_BTN, THEME_FIX } from './theme.js';
+import { ogTags, THEME_HEAD, THEME_BTN, THEME_FIX } from './theme.js';
 import { modelKey } from './sources/epoch.js';
 import { askSection, monthUsd } from './ask-section.js';
 import { TASKS } from './recommend.js';
@@ -271,7 +271,7 @@ function layout({ title, page, body, depth = 1 }) {
   const up = depth ? '../' : '';
   const on = (p) => (p === page ? ' class="on"' : '');
   return `<!DOCTYPE html><html lang="ko" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title>${THEME_HEAD}<style>${CSS}</style></head><body>${buildSprite()}
+<title>${esc(title)}</title>${ogTags(title === '아침 브리핑' ? '아침 브리핑: AI 모델 소식과 맞춤 지원 정책' : title, 'AI 모델 소식과 맞춤 지원 정책을 매일 아침 정리해 드려요. Claude, GPT, Gemini의 새 모델과 내 조건에 맞는 지원금을 한눈에.')}${THEME_HEAD}<style>${CSS}</style></head><body>${buildSprite()}
 <nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="${up}index.html" style="text-decoration:none">아침 브리핑</a></b><span>${depth ? `<a href="ai.html"${on('ai')}>AI 모델</a><a href="policy.html"${on('policy')}>지원 정책</a>` : ''}${accountMenu()}${THEME_BTN}</span></div></nav>
 ${body}<script>${THEME_FIX}${SCRIPT}</script>${messenger()}</body></html>`;
 }
@@ -419,8 +419,10 @@ export function renderIndex() {
   <ul class="news">${days.map((x) => `<li class="rv"><span class="d">${x.slice(0, 4)}년</span><span><a href="${x}/ai.html">${md(x)} AI 모델 브리핑</a><br><a href="${x}/policy.html" style="font-size:1rem;color:var(--link)">지원 정책 브리핑</a></span></li>`).join('')}</ul>
 </div></section>
 <footer><div class="in">디스코드 서버에는 매일 아침 요약 세 줄과 이 페이지 링크가 올라와요.</div></footer>`;
+  // 링크 미리 보기 그림
+  try { fs.mkdirSync(path.join(DOCS, 'img'), { recursive: true }); fs.copyFileSync(path.join(ROOT, 'src', 'og.png'), path.join(DOCS, 'img', 'og.png')); } catch { /* 그림이 없어도 페이지는 만든다 */ }
   // now.html: 늘 가장 새 AI 모델 페이지로 넘겨 준다(주소 끝의 # 뒤 글자도 그대로 넘긴다). 시연 링크가 날마다 바뀌지 않게
-  if (latest) write('now.html', `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>아침 브리핑</title><meta name="robots" content="noindex"></head><body><p><a href="${latest}/ai.html">오늘의 AI 모델 브리핑으로 가기</a></p><script>location.replace('${latest}/ai.html'+location.hash)</script></body></html>`);
+  if (latest) write('now.html', `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>아침 브리핑</title>${ogTags('아침 브리핑: AI 모델 소식과 맞춤 지원 정책', 'AI 모델 소식과 맞춤 지원 정책을 매일 아침 정리해 드려요. Claude, GPT, Gemini의 새 모델과 내 조건에 맞는 지원금을 한눈에.')}<meta name="robots" content="noindex"></head><body><p><a href="${latest}/ai.html">오늘의 AI 모델 브리핑으로 가기</a></p><script>location.replace('${latest}/ai.html'+location.hash)</script></body></html>`);
   return write('index.html', layout({ title: '아침 브리핑', page: 'index', body, depth: 0 }));
 }
 
