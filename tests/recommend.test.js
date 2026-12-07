@@ -14,8 +14,12 @@ const answer = (extra = {}) => JSON.stringify({ ...Object.fromEntries(TASKS.map(
 
 test('parseTaskPicks: 표에 있는 이름만, 겹치면 한 번만, 일마다 채운다', () => {
   const got = parseTaskPicks('답: ' + answer(), names);
-  assert.deepEqual(Object.keys(got), TASKS.map((t) => t.key));
+  assert.deepEqual(Object.keys(got), TASKS.filter((t) => !t.image).map((t) => t.key));
   assert.deepEqual(got.coding.map((p) => p.name), ['Claude A', 'GPT B']);
+  // 그림 일은 그림 모델 표에 있는 이름만 받는다
+  const withImage = parseTaskPicks(answer({ image: [{ name: 'Claude A', why: '글 모델이라 안 됨' }, { name: 'Banana X', why: '그림을 잘 그려요' }] }), names, ['Banana X']);
+  assert.deepEqual(withImage.image.map((p) => p.name), ['Banana X']);
+  assert.deepEqual(Object.keys(withImage), TASKS.map((t) => t.key));
   assert.equal(parseTaskPicks('모르겠어요', names), null);
   assert.equal(parseTaskPicks(answer({ daily: [{ name: '없는 모델', why: 'x' }] }), names), null);
 });
@@ -49,8 +53,14 @@ test('rulePicks: 점수가 있는 모델이 셋보다 적으면 고르지 않는
 test('askSection: 일 버튼과 답을 그리고, AI가 쓴 글은 그대로 풀지 않는다', () => {
   const picks = Object.fromEntries(TASKS.map((t) => [t.key, [{ name: 'Claude A', why: '<b>굵게</b> 잘해요' }, { name: 'GPT B', why: '값이 싸요' }]]));
   const html = askSection({ by: 'ai', picks }, { rate: 1400, models, logo: () => '' });
-  assert.equal((html.match(/data-task="/g) || []).length, TASKS.length);
-  assert.equal((html.match(/data-panel="/g) || []).length, TASKS.length);
+  assert.equal((html.match(/data-task="/g) || []).length, TASKS.length - 1);
+  assert.equal((html.match(/data-panel="/g) || []).length, TASKS.length - 1);
+  const img = { company: 'Google', name: 'Banana X', image: true, released: '2026-10-01', inputUsd: 1, outputUsd: 7 };
+  const html2 = askSection({ by: 'ai', picks: { ...picks, image: [{ name: 'Banana X', why: '그림을 잘 그려요' }] } }, { rate: 1400, models: [...models, img], logo: () => '' });
+  assert.equal((html2.match(/data-task="/g) || []).length, TASKS.length);
+  assert.ok(html2.includes('그림을 만드는 모델'));
+  assert.equal(TASKS[0].key, 'daily');
+  assert.equal(TASKS.at(-1).key, 'coding');
   assert.ok(html.includes('&lt;b&gt;굵게'));
   assert.ok(!html.includes('<b>굵게'));
   assert.equal(askSection(null), '');

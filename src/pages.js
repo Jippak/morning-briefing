@@ -377,7 +377,7 @@ ${facts.length ? `<section class="stage facts" data-stage><div class="pin">${fac
   <div class="tiles">${['Anthropic', 'OpenAI', 'Google'].map((c, i) => { const m = latest(c); return m ? `<div class="tile t-${slug(c)} rv${i ? ' d' + i : ''}"><div><span class="badge">${logo(c, 'lg')}</span><h3>${esc(m.name)}</h3><p>${c}, ${md(m.released)} 등록</p></div><div class="p">${usd(m.outputUsd)}<small>출력</small><p style="font-size:.9rem;font-weight:500;letter-spacing:0">${wonText(m.outputUsd, d.rate)}</p></div></div>` : ''; }).join('')}</div>
 </div></section>
 
-${askSection(d.recommend, { rate: d.rate, models: d.candidates || d.mainModels, logo })}
+${askSection(d.recommend, { rate: d.rate, models: [...(d.candidates || d.mainModels), ...(d.images || [])], logo })}
 
 <section class="stage bars" data-stage><div class="pin">
   <p class="eyebrow">출력 가격 비교, 100만 토큰 기준</p><h2 class="big">한눈에 보는 값.</h2>

@@ -37,3 +37,17 @@ export async function getModels() {
     .filter(Boolean)
     .sort((a, b) => b.created - a.created);
 }
+
+// 그림을 만드는 모델(출력에 image 가 있는 것). '이미지 생성' 추천에만 쓴다. 미리보기판과 자동 고르기 항목은 뺀다
+export async function getImageModels() {
+  const { data } = await fetchJson('https://openrouter.ai/api/v1/models');
+  return data
+    .map((m) => {
+      const company = COMPANIES.find((c) => m.id.startsWith(c.prefix));
+      if (!company || !(m.architecture?.output_modalities || []).includes('image')) return null;
+      if (/preview|:(batch|free|beta|extended)$/i.test(m.id)) return null;
+      return { id: m.id, name: m.name.split(': ').slice(1).join(': ') || m.name, company: company.name, image: true, released: new Date(m.created * 1000).toISOString().slice(0, 10), created: m.created, inputUsd: Number(m.pricing?.prompt || 0) * 1e6, outputUsd: Number(m.pricing?.completion || 0) * 1e6 };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.created - a.created);
+}

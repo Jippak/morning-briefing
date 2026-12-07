@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { ROOT, loadEnv, loadProfile, kstNow, safe } from './util.js';
-import { getModels, COMPANIES } from './sources/openrouter.js';
+import { getModels, getImageModels, COMPANIES } from './sources/openrouter.js';
 import { getNews, FEEDS } from './sources/news.js';
 import { getUsdKrw, getScores } from './sources/extra.js';
 import { getEpochScores } from './sources/epoch.js';
@@ -84,9 +84,10 @@ async function aiBriefing() {
   const lines = await aiBriefLines(newModels, priceChanges, news);
   // 무슨 일에 어떤 AI: 회사마다 최근 모델(3사는 6개, 나머지는 1개)을 놓고 Claude가 일마다 고른다. 못 만들어도 브리핑은 그대로 낸다
   const candidates = COMPANIES.flatMap((c) => models.filter((m) => m.company === c.name).slice(0, c.top ? 6 : 1));
-  const recommend = await safe('일마다 쓸 모델', () => getTaskPicks(candidates, scores, { save: !args.has('--demo'), log: (m) => console.log(m) }), null, problems);
+  const images = (await safe('그림 모델 목록', getImageModels, [], problems)).slice(0, 8);
+  const recommend = await safe('일마다 쓸 모델', () => getTaskPicks(candidates, scores, { images, save: !args.has('--demo'), log: (m) => console.log(m) }), null, problems);
   if (aiProblem()) problems.push('AI 요약: ' + aiProblem());
-  renderAi(day, { lines, newModels, mainModels, recent, newest, priceChanges, news, rate, scores, problems, firstRun, recommend, candidates, usage: aiUsage() });
+  renderAi(day, { lines, newModels, mainModels, recent, newest, priceChanges, news, rate, scores, problems, firstRun, recommend, candidates, images, usage: aiUsage() });
   if (models.length) {
     state.prices = prices;
     state.lastModelCheck = Math.floor(Date.now() / 1000);
