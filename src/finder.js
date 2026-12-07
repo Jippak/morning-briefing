@@ -57,7 +57,13 @@ export function regionOf(agency, type, known) {
   return null;
 }
 
-async function fetchAll(name) {
+// 같은 날 정책 브리핑과 지원금 찾기가 같은 자료를 쓰므로 한 번 받은 것은 다시 받지 않는다
+const fetched = new Map();
+export function fetchAll(name) {
+  if (!fetched.has(name)) fetched.set(name, fetchAllNow(name).catch((e) => { fetched.delete(name); throw e; }));
+  return fetched.get(name);
+}
+async function fetchAllNow(name) {
   const key = process.env.DATA_GO_KR_KEY;
   const rows = [];
   for (let page = 1; page <= 30; page++) {
@@ -85,6 +91,40 @@ export function finderDefaults(profile, meta, year) {
   };
 }
 
+// 사업자·단체 조건(JA11~JA22)만 켜져 있고 개인·가구 특성은 하나도 없는 정책은 사람이 받는 지원이 아니라서 뺀다
+// (예: 수산식품 가공설비 지원. 2026-12-07 실제 자료로 확인)
+const BIZ = /^JA(11|12|21|22)/;
+export const bizOnly = (r, c) => /법인|소상공인/.test(r['사용자구분'] || '') && Object.keys(c).some((k) => BIZ.test(k) && c[k] === 'Y')
+  && !bits(c, PERSON.map((p) => p[0])) && !bits(c, HOME.map((p) => p[0]));
+
+// 사이트 주인의 조건(profile.finder)에 조건표가 맞는 정책의 서비스ID. 규칙은 finder-client.js 의 matches 와 같다.
+// 정책 브리핑이 이 정책들도 AI 판정에 넘겨서, 두 페이지가 같은 후보를 보게 한다.
+const OWNER_TYPES = ['현금', '현금(감면)', '이용권', '현금(장학금)'];
+const RE_MARRY = /결혼|신혼|혼인|예비부부|웨딩|난임/;
+const RE_KIDS = /출산|임신|임산부|산모|육아|양육|보육|영유아|신생아|자녀|다자녀|어린이집|아동수당|출생|아이돌봄|입학/;
+export function ownerMatchIds(list, conds, profile, date) {
+  const { meta, files } = packFinder(list, conds, date);
+  const S = finderDefaults(profile, meta, Number(date.slice(0, 4)));
+  if (!S) return new Set();
+  const types = meta.types.map((t, i) => (OWNER_TYPES.includes(t) ? i : -1)).filter((i) => i >= 0);
+  const pct = S.income === '' || isNaN(Number(S.income)) ? null : Math.round(((Number(S.income) * 10000) / MEDIAN.won[Math.min(Math.max(S.size, 1), 6) - 1]) * 100);
+  const band = pct === null ? -1 : pct <= 50 ? 0 : pct <= 75 ? 1 : pct <= 100 ? 2 : pct <= 200 ? 3 : 4;
+  const preg = meta.fields.indexOf('임신·출산');
+  const ok = (r) => {
+    if (types.length && !r[8].some((t) => types.includes(t))) return false;
+    if (S.age !== '' && (Number(S.age) < r[10] || Number(S.age) > r[11])) return false;
+    if (band >= 0 && r[13] && !(r[13] & (1 << band))) return false;
+    if ((r[14] || r[15]) && !r[15] && !(r[14] & S.person)) return false;
+    if ((r[16] || r[17]) && !r[17] && !(r[16] & S.home)) return false;
+    const text = r[1] + ' ' + r[2];
+    if (S.marry === 1 && RE_MARRY.test(text)) return false;
+    if (S.kids === 1 && (RE_KIDS.test(text) || (r[7] === preg && !RE_MARRY.test(text)))) return false;
+    return true;
+  };
+  const rows = files.nation.concat((files[S.sido] || []).filter((r) => r[6] < 0 || S.sgg < 0 || r[6] === S.sgg));
+  return new Set(rows.filter(ok).map((r) => r[0]));
+}
+
 export function packFinder(list, conds, date) {
   const condById = new Map(conds.map((c) => [c['서비스ID'], c]));
   const people = list.filter((r) => !r['사용자구분'] || /개인|가구/.test(r['사용자구분']));
@@ -104,7 +144,7 @@ export function packFinder(list, conds, date) {
   for (const r of people) {
     const c = condById.get(r['서비스ID']);
     const g = regionOf(r['소관기관명'], r['소관기관유형'] || '', known);
-    if (!c || !g || (g.sido && !known[g.sido])) { skipped++; continue; }
+    if (!c || !g || (g.sido && !known[g.sido]) || bizOnly(r, c)) { skipped++; continue; }
     const url = String(r['상세조회URL'] || '');
     const seq = (url.match(/svcSeq=(\d+)/) || [])[1];
     const rec = [
@@ -174,6 +214,9 @@ label.f{display:block;font-size:.8rem;color:var(--mute);margin-bottom:4px}
 .tag{font-size:.76rem;font-weight:600;padding:3px 9px;border-radius:7px;background:var(--chip);color:var(--sub)}
 .tag.loc{background:var(--blue-l);color:var(--blue-d)}html[data-theme=dark] .tag.loc{color:var(--blue)}
 .tag.fit{background:var(--ok-l);color:var(--ok)}
+.tag.ai{background:var(--blue);color:#fff}
+.card .why{margin-top:8px;font-size:.88rem;color:var(--sub);background:var(--chip);border-radius:10px;padding:8px 11px}
+.card .why b{color:var(--ink);margin-right:6px}
 .go{display:inline-flex;align-items:center;margin-top:12px;height:42px;padding:0 16px;border-radius:11px;background:var(--blue-l);color:var(--blue-d);font-weight:700;font-size:.9rem;text-decoration:none}
 html[data-theme=dark] .go{color:var(--blue)}
 .step{margin:14px 0 0;font-size:.8rem;font-weight:700;color:var(--blue)}
@@ -216,12 +259,14 @@ export function renderFinder(meta, { docs }) {
 }
 
 // 자료를 받아 docs/data/finder-*.json 과 docs/find.html 을 만든다. 돌려주는 값: 정책 수
-export async function buildFinder({ docs, date, profile = null, log = () => {} }) {
+// picks: 정책 브리핑에서 AI가 주인 조건에 맞다고 본 정책 { 서비스ID: [0 해당 | 1 확인 필요, 이유] }. 처음 화면(주인 조건 예시)은 이것만 보여 준다
+export async function buildFinder({ docs, date, profile = null, picks = null, log = () => {} }) {
   if (!process.env.DATA_GO_KR_KEY) return 0;
   const [list, conds] = [await fetchAll('serviceList'), await fetchAll('supportConditions')];
   if (list.length < 1000 || conds.length < 1000) throw new Error(`지원금 찾기 자료가 너무 적어요 (${list.length}, ${conds.length})`);
   const { meta, files } = packFinder(list, conds, date);
   meta.defaults = finderDefaults(profile, meta, Number(date.slice(0, 4)));
+  if (meta.defaults && picks && Object.keys(picks).length) meta.picks = picks;
   const dir = path.join(docs, 'data');
   fs.mkdirSync(dir, { recursive: true });
   for (const [k, rows] of Object.entries(files)) fs.writeFileSync(path.join(dir, `finder-${k}.json`), JSON.stringify(rows));

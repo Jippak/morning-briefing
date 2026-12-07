@@ -2,6 +2,7 @@
 // 키(DATA_GO_KR_KEY)가 없으면 [예시] 가짜 자료로 돈다. 가짜 자료는 제목에 [예시]가 붙는다.
 import { fetchJson, kstNow, daysBetween } from '../util.js';
 import { getBoardPosts } from './boards.js';
+import { fetchAll, ownerMatchIds } from '../finder.js';
 
 // "2026.12.31", "2026-12-31", "~ 12. 31." 같은 글에서 마감일을 찾는다. 못 찾으면 null(상시 등).
 export function parseDeadline(text, today) {
@@ -47,18 +48,9 @@ function matchesProfile(p, profile) {
   return regionOk(p, profile) && targetOk;
 }
 
-async function fromGov24() {
-  const key = process.env.DATA_GO_KR_KEY;
-  // 공공데이터포털 "행정안전부_대한민국 공공서비스(혜택) 정보" /gov24/v3/serviceList (2026-12-03 문서 확인)
-  // 전체가 1만 건 가까이라 1,000건씩 끝까지 받는다(하루 약 10번 호출, 개발 계정 한도 1만 번).
-  const rows = [];
-  for (let page = 1; page <= 30; page++) {
-    const url = `https://api.odcloud.kr/api/gov24/v3/serviceList?page=${page}&perPage=1000&returnType=JSON&serviceKey=${encodeURIComponent(key)}`;
-    const d = await fetchJson(url, { timeout: 60000 });
-    const got = d.data || [];
-    rows.push(...got);
-    if (!got.length || rows.length >= (d.totalCount || d.matchCount || 0)) break;
-  }
+// 공공데이터포털 "행정안전부_대한민국 공공서비스(혜택) 정보" /gov24/v3/serviceList (2026-12-03 문서 확인)
+// 전체가 1만 건 가까이라 1,000건씩 끝까지 받는다(하루 약 10번 호출, 개발 계정 한도 1만 번).
+function fromGov24(rows) {
   return rows
     .filter((r) => !r['사용자구분'] || /개인|가구/.test(r['사용자구분'])) // 법인·소상공인 전용은 뺀다
     .map((r) => ({
@@ -93,7 +85,14 @@ function demoPolicies(today) {
 export async function getPolicies(profile, { demo = false } = {}) {
   const today = kstNow().date;
   const useDemo = demo || !process.env.DATA_GO_KR_KEY;
-  const raw = useDemo ? demoPolicies(today) : await fromGov24();
+  const list = useDemo ? [] : await fetchAll('serviceList');
+  const raw = useDemo ? demoPolicies(today) : fromGov24(list);
+  // 지원금 찾기와 같은 조건표로도 후보를 고른다(2026-12-07). 낱말 검색만 쓰면 "광역구직활동비"처럼 낱말이 안 겹치는 지원을 놓쳐서,
+  // 같은 사람 조건인데 두 페이지의 결과가 달라졌다. 조건표를 못 받으면 낱말 검색만으로 간다.
+  let own = new Set();
+  if (!useDemo && profile.finder) {
+    try { own = ownerMatchIds(list, await fetchAll('supportConditions'), profile, today); } catch { /* 낱말 검색만으로 간다 */ }
+  }
   // 구미시청·경상북도청 고시공고 게시판 (2026-12-04). 게시판이 막혀도 보조금24 자료는 그대로 쓴다.
   let boardProblems = [];
   if (!useDemo) {
@@ -115,6 +114,6 @@ export async function getPolicies(profile, { demo = false } = {}) {
       })
       .filter((p) => p.dLeft === null || p.dLeft >= 0) // 마감 지난 공고는 뺀다
       // 게시판 글은 제목으로 이미 골랐고 본문이 짧아, 낱말 검색 없이 AI 판정으로 넘긴다
-      .filter((p) => p.fromBoard || matchesProfile(p, profile)),
+      .filter((p) => p.fromBoard || matchesProfile(p, profile) || own.has(p.id.slice(6))),
   };
 }

@@ -96,6 +96,7 @@ async function aiBriefing() {
   return { title: `[AI 모델 브리핑] ${day.label}`, body: lines, url: aiUrl, problems, list: aiList({ newModels, priceChanges, news, mainModels, firstRun, aiUrl }) };
 }
 
+let ownerPicks = null; // AI가 주인 조건에 맞다고 본 정책. 지원금 찾기의 처음 화면이 이것을 그대로 쓴다
 async function policyBriefing() {
   const problems = [];
   const profile = loadProfile();
@@ -113,6 +114,7 @@ async function policyBriefing() {
     }
     if (judged) {
       const rank = { 해당: 0, '확인 필요': 1 };
+      ownerPicks = Object.fromEntries(judged.filter((p) => p.verdict !== '해당 안 됨' && p.id.startsWith('gov24-')).map((p) => [p.id.slice(6), [p.verdict === '해당' ? 0 : 1, p.reason || '']]));
       items = judged.filter((p) => p.verdict !== '해당 안 됨').sort((a, b) => rank[a.verdict] - rank[b.verdict] || (a.dLeft ?? 999) - (b.dLeft ?? 999));
     }
   }
@@ -220,7 +222,7 @@ try {
   const ai = await aiBriefing();
   renderIndex();
   // 누구나 자기 조건으로 찾는 '지원금 찾기' 페이지. 못 만들어도 브리핑은 계속한다
-  if (!args.has('--demo')) await buildFinder({ docs: DOCS, date: day.date, profile: loadProfile(), log: (m) => console.log(m) }).catch((e) => console.log('지원금 찾기를 만들지 못했어요: ' + e.message));
+  if (!args.has('--demo')) await buildFinder({ docs: DOCS, date: day.date, profile: loadProfile(), picks: ownerPicks, log: (m) => console.log(m) }).catch((e) => console.log('지원금 찾기를 만들지 못했어요: ' + e.message));
   publish();
   // --no-send: 화면만 만들어 보고 알림은 보내지 않는다(시험용). 보낸 날짜도 적지 않는다.
   if (!args.has('--no-send')) {

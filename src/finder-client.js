@@ -39,8 +39,12 @@
   var BAND_TEXT = ['50% 이하', '51~75%', '76~100%', '101~200%', '200% 초과'];
   var FIELD_PREG = M.fields.indexOf('임신·출산');
 
+  // 주인 조건 예시를 보는 동안에는 AI가 주인 조건과 하나씩 비교해 고른 정책만 보여 준다(지원 정책 페이지와 같은 결과).
+  // 방문자가 조건을 하나라도 바꾸면 그때부터는 조건표로 거른다.
+  function picked(r) { return sample && M.picks ? M.picks[r[0]] : null; }
   // 분야를 뺀 나머지 조건으로 거른다(분야별 건수를 세려고 분야는 따로 본다)
   function matches(r) {
+    if (sample && M.picks) return Boolean(M.picks[r[0]]) && !(S.q && (r[1] + ' ' + r[2] + ' ' + r[5]).indexOf(S.q) < 0);
     if (S.types.length && !r[8].some(function (t) { return S.types.indexOf(t) >= 0; })) return false;
     if (S.age !== '' && (Number(S.age) < r[10] || Number(S.age) > r[11])) return false;
     if (S.gender && r[12] && !(r[12] & S.gender)) return false;
@@ -58,6 +62,7 @@
   var isFit = function (r) { return (!r[15] && (r[14] & S.person)) || (!r[17] && (r[16] & S.home)) || (S.age !== '' && r[11] - r[10] <= 30); };
   // 어느 묶음에 넣을지: 내 조건을 콕 집은 것이 먼저, 그다음 우리 지역, 나머지는 누구나
   function bucket(r) { return isFit(r) ? 'fit' : r._loc ? 'local' : 'all'; }
+  function rank(r) { var p = picked(r); return p ? (p[0] === 0 ? 100 : 0) : 0; }
   function score(r) {
     var s = 0;
     if (!r[15] && (r[14] & S.person)) s += 30;
@@ -65,7 +70,7 @@
     if (S.age !== '' && r[11] - r[10] <= 30) s += 15;
     if (r._loc === 2) s += 14; else if (r._loc === 1) s += 9;
     if (incomePct() !== null && r[13] && r[13] !== 31) s += 8;
-    return s + Math.min(r[18], 200000) / 200000 * 6;
+    return s + rank(r) + Math.min(r[18], 200000) / 200000 * 6;
   }
   function fitTags(r) {
     var t = [];
@@ -80,10 +85,12 @@
     var url = typeof r[19] === 'number' ? 'https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=' + r[19] + '&bnefType=all&svcId=' + encodeURIComponent(r[0]) : (/^https?:/.test(r[19]) ? r[19] : 'https://www.gov.kr');
     var tags = el('div', { class: 'tags' }, [el('span', { class: 'tag loc', text: r._loc ? r[5] : '전국' }), el('span', { class: 'tag', text: M.fields[r[7]] })]
       .concat(r[8].slice(0, 1).map(function (t) { return el('span', { class: 'tag', text: TYPE_LABEL[M.types[t]] || M.types[t] }); }))
+      .concat(picked(r) ? [el('span', { class: 'tag ai', text: picked(r)[0] === 0 ? 'AI 판단: 해당' : 'AI 판단: 확인 필요' })] : [])
       .concat(fitTags(r).map(function (t) { return el('span', { class: 'tag fit', text: t }); })));
     var dl = el('dl', {}, []);
     [['대상', r[3]], ['내용', r[4]], ['신청', r[9] || '원문에서 확인']].forEach(function (p) { if (p[1]) { dl.appendChild(el('dt', { text: p[0] })); dl.appendChild(el('dd', { text: p[1] })); } });
-    return el('article', { class: 'card' }, [tags, el('h3', { text: r[1] }), r[2] ? el('p', { text: r[2] }) : null, dl,
+    var why = picked(r) && picked(r)[1] ? el('p', { class: 'why' }, [el('b', { text: 'AI 판단' }), document.createTextNode(picked(r)[1])]) : null;
+    return el('article', { class: 'card' }, [tags, el('h3', { text: r[1] }), r[2] ? el('p', { text: r[2] }) : null, why, dl,
       el('a', { class: 'go', href: url, target: '_blank', rel: 'noopener', text: '자세히 보기 · 신청 방법' })]);
   }
 
@@ -114,7 +121,7 @@
     $('count').appendChild(document.createTextNode('건'));
     $('note').textContent = S.sido < 0 ? '전국 공통 정책만 보고 있어요' : '전국 + ' + M.sidos[S.sido] + (S.sgg >= 0 ? ' ' + M.sggs[S.sido][S.sgg] : '');
     list.textContent = '';
-    if (sample) list.appendChild(el('div', { class: 'guide', text: '지금은 사이트 주인의 조건(' + M.sidos[S.sido] + (S.sgg >= 0 ? ' ' + M.sggs[S.sido][S.sgg] : '') + ', 만 ' + S.age + '세)으로 채워 둔 예시예요. 왼쪽에서 내 조건으로 바꾸면 바로 다시 나눠 드려요.' }));
+    if (sample) list.appendChild(el('div', { class: 'guide', text: '지금은 사이트 주인의 조건(' + M.sidos[S.sido] + (S.sgg >= 0 ? ' ' + M.sggs[S.sido][S.sgg] : '') + ', 만 ' + S.age + '세)으로 채워 둔 예시예요.' + (M.picks ? ' 정부 조건표로 먼저 거른 뒤, AI가 주인의 조건과 하나씩 비교해서 받을 수 있어 보이는 것만 남겼어요.' : '') + ' 왼쪽에서 내 조건으로 바꾸면 바로 다시 나눠 드려요.' }));
     if (!ready()) list.appendChild(el('div', { class: 'guide', text: '왼쪽의 "꼭 필요한 조건"에서 사는 곳과 나이를 넣으면 나에게 맞게 나눠 드려요. 지금은 넣은 조건만으로 거른 결과예요.' }));
     if (!found.length) list.appendChild(el('div', { class: 'empty', text: '지금 조건에 맞는 지원이 없어요. 지원 종류를 더 고르거나 조건을 조금 풀어 보세요.' }));
     GROUPS.forEach(function (g) {

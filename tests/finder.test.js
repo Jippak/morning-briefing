@@ -45,3 +45,21 @@ test('내 조건 파일의 finder 칸을 화면의 처음 값으로 바꾼다', 
   assert.equal(finderDefaults({ finder: { sido: '' } }, meta, 2026), null);
   assert.equal(finderDefaults({}, meta, 2026), null);
 });
+
+test('주인 조건에 맞는 후보를 조건표로 고르고, 사업자 전용 정책은 뺀다', async () => {
+  const { ownerMatchIds, bizOnly } = await import('../src/finder.js');
+  const row = (id, name, over = {}) => ({ 서비스ID: id, 서비스명: name, 서비스목적요약: '', 소관기관명: '고용노동부', 소관기관유형: '중앙행정기관', 사용자구분: '개인', 지원유형: '현금', ...over });
+  const list = [
+    row('A', '구직 활동비'), row('B', '결혼 축하금'), row('C', '어르신 수당'), row('D', '가공설비 지원', { 사용자구분: '개인||법인/시설/단체' }),
+    row('E', '구미 지원', { 소관기관명: '경상북도 구미시', 소관기관유형: '시군구' }), row('F', '김천 지원', { 소관기관명: '경상북도 김천시', 소관기관유형: '시군구' }),
+  ];
+  const conds = [
+    { 서비스ID: 'A', JA0327: 'Y', JA0110: 19, JA0111: 65 }, { 서비스ID: 'B', JA0322: 'Y' }, { 서비스ID: 'C', JA0322: 'Y', JA0110: 65, JA0111: 120 },
+    { 서비스ID: 'D', JA0322: 'Y', JA0410: 'Y', JA2103: 'Y' }, { 서비스ID: 'E', JA0410: 'Y' }, { 서비스ID: 'F', JA0410: 'Y' },
+  ];
+  const profile = { birthYear: 1996, finder: { sido: '경상북도', sgg: '구미시', marry: 1, kids: 1, person: ['구직자·미취업'], home: ['1인 가구'], size: 1, income: '100' } };
+  assert.deepEqual([...ownerMatchIds(list, conds, profile, '2026-12-07')].sort(), ['A', 'E']);
+  assert.equal(bizOnly(list[3], conds[3]), true);
+  assert.equal(bizOnly(list[0], conds[0]), false);
+  assert.equal(ownerMatchIds(list, conds, {}, '2026-12-07').size, 0);
+});
