@@ -16,6 +16,7 @@ import { judgePolicies } from './judge.js';
 import { aiBriefLines, koreanNews, aiProblem, aiUsage } from './summarize.js';
 import { getRecommendations } from './recommend.js';
 import { sendDiscord, embed } from './discord.js';
+import { sendToMe, kakaoReady } from './kakao.js';
 import { renderAi, renderPolicy, renderIndex, DOCS, logoPng, logosPng } from './pages.js';
 import { buildFinder } from './finder.js';
 import { CARD_MAX } from './policy-page.js';
@@ -224,6 +225,16 @@ try {
     await deliver({ content: `${day.label} 아침 브리핑이에요.`, embeds: [ai, policy].map(card) });
     // Claude가 막힌 날은 규칙 요약으로 보낸 뒤, 이유를 따로 한 번 알린다
     if (aiProblem()) await deliver({ content: `AI가 답하지 못했어요: ${aiProblem()} 오늘 브리핑은 AI 없이 만들었어요.` }).catch(() => {});
+    // 카카오톡 '나에게 보내기'는 주인만 받는 덤이다. 연결되어 있을 때만 보내고, 막혀도 브리핑은 성공으로 본다
+    if (kakaoReady() && !args.has('--demo')) {
+      try {
+        await sendToMe(ai);
+        await sendToMe(policy);
+      } catch (e) {
+        console.log(e.message);
+        await deliver({ content: `카카오톡으로는 보내지 못했어요: ${e.message}` }).catch(() => {});
+      }
+    }
     state.lastSent = day.date;
     saveState();
   }

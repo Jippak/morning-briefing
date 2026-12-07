@@ -7,6 +7,7 @@
   "scripts": {
     "demo": "node src/run.js --force --demo",
     "brief": "node src/run.js",
+    "kakao-login": "node scripts/kakao-login.js",
     "watch": "node scripts/watch.js",
     "cleanup": "node scripts/cleanup-shared-pc.js",
     "model": "node scripts/set-model.js",
