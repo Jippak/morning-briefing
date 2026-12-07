@@ -115,221 +115,39 @@ footer{max-width:760px;margin:40px auto 0;padding:20px 20px 64px;color:var(--mut
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.lane .fillb{transition:none;width:var(--w)}}
 </style></head><body>
-<nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="../index.html" style="text-decoration:none">아침 브리핑</a></b><span><a href="ai.html">AI 모델</a><a href="policy.html" class="on">지원 정책</a><a href="../find.html">지원금 찾기</a><a href="../index.html">지난 브리핑</a><button class="size" type="button" onclick="var h=document.documentElement;h.classList.toggle('big');this.textContent=h.classList.contains('big')?'글자 작게':'글자 크게'">글자 크게</button><button class="theme" type="button" aria-label="화면 밝기 바꾸기" onclick="var h=document.documentElement,t=h.dataset.theme==='light'?'dark':'light';h.dataset.theme=t;try{localStorage.setItem('brief-theme',t)}catch(e){}this.querySelector('.tx').textContent=t==='light'?'다크 모드':'라이트 모드';this.querySelector('.ic').textContent=t==='light'?'☾':'☀'"><span class="ic">☀</span><span class="tx">라이트 모드</span></button></span></div></nav>
+<nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="../index.html" style="text-decoration:none">아침 브리핑</a></b><span><a href="ai.html">AI 모델</a><a href="policy.html" class="on">지원 정책</a><style>.acct{position:relative;display:inline-flex}
+.acct[hidden],.acct [hidden]{display:none!important}
+.acct button{font:inherit;cursor:pointer}
+.acct .dc{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 13px;border-radius:99px;border:0;background:#5865F2;color:#fff;font-weight:600}
+.acct .dc i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9}
+.acct .me{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 10px 0 4px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg,var(--ink));font-weight:600}
+.acct .me img,.acct .av{width:22px;height:22px;border-radius:50%;flex:none}
+.acct .av{background:linear-gradient(135deg,#5865F2,#9B84EE);color:#fff;font-size:.7rem;font-style:normal;display:grid;place-items:center}
+.acct .nm{text-decoration:none;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.acct .lg{text-decoration:none}
+.acct .dn{font-style:normal;font-size:.6rem;color:var(--navfg,var(--sub))}
+.acct .menu{position:absolute;right:0;top:38px;min-width:190px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);display:flex;flex-direction:column;white-space:nowrap}
+.acct .menu small{padding:8px 12px 6px;font-size:.7rem;color:var(--navfg,var(--sub));border-bottom:1px solid var(--line);margin-bottom:4px}
+.acct .menu a,.acct .menu button{padding:9px 12px;border-radius:9px;font-size:.82rem;color:var(--fg,var(--ink));text-align:left;border:0;background:none;text-decoration:none}
+.acct .menu a:hover,.acct .menu button:hover{background:var(--line)}
+.acct button:focus-visible,.acct a:focus-visible{outline:2px solid var(--link,var(--blue));outline-offset:2px}
+@media (max-width:640px){.acct .nm,.acct .dn,.acct .lg,.acct .dc i{display:none}.acct .me{padding:0 4px}.acct .dc{padding:0 10px}}</style><div class="acct" id="acct" hidden><button type="button" class="dc"><i aria-hidden="true"></i><u class="lg">Discord로</u>로그인</button><button type="button" class="me" hidden aria-haspopup="true" aria-expanded="false" aria-label="내 계정"><img alt="" hidden><i class="av" aria-hidden="true"></i><u class="nm"></u><i class="dn" aria-hidden="true">▾</i></button><div class="menu" hidden><small>Discord로 로그인됨</small><a href="https://discord.gg/b6RsDEWh3g" target="_blank" rel="noopener">디스코드 서버 들어가기</a><button type="button" class="out">로그아웃</button></div></div><button class="theme" type="button" aria-label="화면 밝기 바꾸기" onclick="var h=document.documentElement,t=h.dataset.theme==='light'?'dark':'light';h.dataset.theme=t;try{localStorage.setItem('brief-theme',t)}catch(e){}this.querySelector('.tx').textContent=t==='light'?'다크 모드':'라이트 모드';this.querySelector('.ic').textContent=t==='light'?'☾':'☀'"><span class="ic">☀</span><span class="tx">라이트 모드</span></button></span></div></nav>
 <main class="col">
-<div class="top"><p class="date">2026년 12월 7일 아침, 지원 정책</p><h1>오늘 챙길 지원 정책이<br><em>12건</em> 있어요</h1>
+<div class="top"><p class="date">2026년 12월 7일 아침, 지원 정책</p><h1>오늘은 조건에 맞는<br>정책이 없어요</h1>
 <a class="mine" href="../find.html"><b>내 조건으로 직접 찾아보기</b><span>이 페이지는 사이트 주인의 조건으로 고른 결과예요. 사는 곳, 나이, 결혼, 자녀, 하는 일을 넣으면 나에게 맞는 지원을 바로 나눠 드려요.</span><i aria-hidden="true">→</i></a>
-</div>
+<p class="demo">지금은 [예시] 가짜 자료로 도는 시험판이에요. 공공데이터포털 키를 넣으면 실제 정책으로 바뀌어요.</p></div>
 
-<div class="stats"><div class="stat"><div class="k">새로 올라옴</div><div class="v">12<small>건</small></div></div><div class="stat"><div class="k">30일 안 마감</div><div class="v">0<small>건</small></div></div><div class="stat"><div class="k">신청 가능</div><div class="v">31<small>건</small></div></div></div>
-<section class="box"><h2>마감까지 남은 날</h2><p class="hint">막대가 짧을수록 마감이 가까워요. 누르면 신청 안내로 가요.</p><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2116314&amp;bnefType=all&amp;svcId=149200005023"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">청년 국가기술자격시험 응시료 지원</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=762701&amp;bnefType=all&amp;svcId=134200000045"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">평생교육이용권 지원</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=588576&amp;bnefType=all&amp;svcId=135200000101"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">저소득층 금연치료 지원</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=557989&amp;bnefType=all&amp;svcId=143000000006"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">생활발명 발굴 지원(생활발명 코리아)</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2102313&amp;bnefType=all&amp;svcId=145000000107"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">저소득층 에너지효율개선(냉방지원)</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=558379&amp;bnefType=all&amp;svcId=148000000007"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">운행 자동차 저공해 조치 지원</span><span class="d">상시</span></div></div></a></section>
+<div class="stats"><div class="stat"><div class="k">새로 올라옴</div><div class="v">0<small>건</small></div></div><div class="stat"><div class="k">30일 안 마감</div><div class="v">0<small>건</small></div></div><div class="stat"><div class="k">신청 가능</div><div class="v">0<small>건</small></div></div></div>
 
-<section class="sect"><h2>새로 올라온 정책<small>12</small></h2>
-<article class="pc rv" id="p-gov24-135200000101"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>저소득층 금연치료 지원</h3><p class="what">금연치료 프로그램에 참여하는 저소득층에게 진료상담, 금연보조제 구입비용 등을 지원</p>
-<p class="why"><b>AI 판단</b> 건보료 하위 20% 여부와 금연치료 등록 확인 필요</p>
-<dl><dt>대상</dt><dd>○ 금연치료 지원사업 참여 병·의원(보건소, 보건지소 포함)의 금연치료 프로그램에 등록한 자</dd><dt>기관</dt><dd>보건복지부</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=588576&amp;bnefType=all&amp;svcId=135200000101">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-148000000007"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>운행 자동차 저공해 조치 지원</h3><p class="what">매연 초과 차량 또는 저공해조치 의무화 차량을 대상으로 조기폐치, 저감장치 부착 등 지원</p>
-<p class="why"><b>AI 판단</b> 대기관리권역 등록 특정경유차 소유 여부 확인 필요</p>
-<dl><dt>대상</dt><dd>○ 대기관리권역에 등록된 특정경유자동차의 소유자 중 자동차 정밀검사(매연) 초과 차량 또는 지자체 조례에 의한 저공해조치(매연저감장치 부착 등) 의무화 차량</dd><dt>기관</dt><dd>기후에너지환경부</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=558379&amp;bnefType=all&amp;svcId=148000000007">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-148000000040"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>낙동강수계 주민지원(일반지원사업)</h3><p class="what">재산상 불이익을 받는 낙동강 상수원관리지역 주민 등에게 소득증대, 편의시설 등의 사업 지원</p>
-<p class="why"><b>AI 판단</b> 상수원관리지역 토지 소유·실거주 여부 확인 필요</p>
-<dl><dt>대상</dt><dd>○ 상수원관리지역 지정 전부터 토지 등을 소유하고 있고 해당 시ㆍ군ㆍ구의 주민등록이 되어 있는 주민(실거주자) 또는 그 주민이 거주하는 마을 ○ 위 조건에 해당하는 자의 토지 등을 상속 또는 전부 증여받은 배우자ㆍ직계존비속으로서 상속‧증여받기 전부터…</dd><dt>기관</dt><dd>기후에너지환경부</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=591868&amp;bnefType=all&amp;svcId=148000000040">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-149200005001"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>직업능력개발수당</h3><p class="what">구직급여 수급자 중 직업능력개발훈련을 받는 수급자에게 수당 지원(1일 10,320원)지급</p>
-<p class="why"><b>AI 판단</b> 구직급여 수급자격자 여부와 지시 훈련 수강 여부 확인 필요</p>
-<dl><dt>대상</dt><dd>○ 수급자격자가 직업안정기관장이 지시한 훈련을 받는 경우 교통비와 식대 지원</dd><dt>기관</dt><dd>고용노동부</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999034&amp;bnefType=all&amp;svcId=149200005001">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-149200005002"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>광역구직활동비</h3><p class="what">구직급여 수급자 중 거주지에서 25km 이상 떨어진 곳에서 구직활동 시 지원</p>
-<p class="why"><b>AI 판단</b> 직업안정기관 소개로 25km 밖 구직활동 여부 확인 필요</p>
-<dl><dt>대상</dt><dd>○ 직업안정기관의 소개에 따라 거주지에서 25km 떨어진 곳에서 구직활동을 한 사람</dd><dt>기관</dt><dd>고용노동부</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999015&amp;bnefType=all&amp;svcId=149200005002">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-B41000200042"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>송주법 지원사업 신청</h3><p class="what">송ㆍ변전설비 주변지역에 대한 보상 및 지원사업 서비스 신청</p>
-<p class="why"><b>AI 판단</b> 송전선로·변전소 주변지역 거주 여부 불명</p>
-<dl><dt>대상</dt><dd>□ 송전선로 및 변전소 주변지역 주민 ○ 송전선로 주변지역 - 765kV : 1000m - 500kV : 800m - 345kV : 700m ○ 변전소 주변지역 - 765kV : 850m - 500kV : 800m - 345kV : 600m ○ 이 …</dd><dt>기관</dt><dd>한국전력공사</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2173627&amp;bnefType=all&amp;svcId=B41000200042">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-B50000400002"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>고속도로 출퇴근 이용차량 할인</h3><p class="what">출퇴근시간 이용차량 고속도로 통행료 감면(시간별 상이)</p>
-<p class="why"><b>AI 판단</b> 하이패스 이용 차량 보유 여부 불명</p>
-<dl><dt>대상</dt><dd>한국도로공사 관리 고속국도 요금소간 거리 20㎞ 미만 구간을 05~09시, 18~22시에 이용하는 승용차, 승합차, 3축미만의 화물차로서, 하이패스카드를 이용하여 수납하는 차량</dd><dt>기관</dt><dd>한국도로공사</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000493&amp;bnefType=all&amp;svcId=B50000400002">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-B50000400003"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>통행료 감면(친환경차)</h3><p class="what">친환경차 이용 시 고속도로 통행료 감면</p>
-<p class="why"><b>AI 판단</b> 친환경(전기·수소)차 보유 여부 불명</p>
-<dl><dt>대상</dt><dd>감면신청 및 감면하이패스단말기를 통해 통행료를 수납한 친환경(전기,수소)차량(단, 2027.12.31까지) * 감면하이패스 단말기 종료 1)전용단말기 (구입) 2)탈부착식 단말기 : 한국도로공사 영업소 내방 또는 고속도로 통행료 홈페이지(hipass…</dd><dt>기관</dt><dd>한국도로공사</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001297&amp;bnefType=all&amp;svcId=B50000400003">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-B50000400014"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>고속도로 경차 통행료 할인</h3><p class="what">경차 이용고객 대상으로 고속도로 통행료 50% 감면</p>
-<p class="why"><b>AI 판단</b> 경차 보유 여부 불명</p>
-<dl><dt>대상</dt><dd>경차 이용 고객</dd><dt>기관</dt><dd>한국도로공사</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002155&amp;bnefType=all&amp;svcId=B50000400014">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-B55258400009"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>탄소중립포인트제 에너지 분야</h3><p class="what">참여자에게 전기, 수도, 도시가스 등의 사용량 절감에 따라 포인트 부여 및 인센티브 제공</p>
-<p class="why"><b>AI 판단</b> 세대주 여부·사용량 5% 이상 절감 여부 불명</p>
-<dl><dt>대상</dt><dd>○ 탄소포인트제 참여자 ○ (개인) 가정의 세대주(구성원) 또는 상업시설 등의 실제사용자</dd><dt>기관</dt><dd>기후에너지환경부</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999225&amp;bnefType=all&amp;svcId=B55258400009">신청 안내 보기</a></article>
-<p class="more-note">나머지 2건은 아래 "지역별로 보기"에 있어요.</p></section>
 
-<section class="sect"><h2>지역별로 보기</h2><div class="grp rv"><h3><span class="chip c-gb">경상북도</span>2건</h3><a id="r-gov24-647000000102" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000381&amp;bnefType=all&amp;svcId=647000000102"><span class="dd">상시</span><span class="tx"><b>대학생 학자금 대출이자 지원</b><small>○ 대학생 본인 또는 직계존속이 경상북도 내에 1년 이상 거주자(주민등록상)
+<section class="sect"><h2>새로 올라온 정책<small>0</small></h2>
+<div class="empty">어제 이후 새로 올라온 정책이 없어요.</div>
+</section>
 
-○ 경북 또는 대구 소재 대학의 재학생(휴학생) 또는 졸업생(졸업 후 2년 이내 미취업자)</small></span><span class="ar">›</span></a><a id="r-gov24-647000000180" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128536&amp;bnefType=all&amp;svcId=647000000180"><span class="dd">상시</span><span class="tx"><b>2026년 경북 청년애꿈 수당</b><small>○ 면접수당
-  - 2025. 12. 31.까지 경상북도 내 주민등록 되어 있는 미취업 청년
-  - 2026. 1. 1. 이후 공식적인 채용 공고를 통해 도내 중소·중견기업에 면접을 응시한 자
- ※ 워크넷, 경북일자리종합센터, 지역신문 등- 면접일 기준 미취업, 미창업자
-
-○ 취업성공수당
-  - 경상북도 내 주민등록 되어 있는 자
-  ※ 취업 전후 3개월 이내 경북으로 주소를 이전한 경우 신청 가능
-  - 2025. 1. 1. 이후 도내 중소·중견 기업에 생애 최초 취업한 청년
-  ※ 취업 후 3개월 이후 신청 가능
-  - 근로계약 체결 및 4대 보험 가입
-  - 월소득 2026년 최저임금 이상 ~ 기준중위소득 150%(3,846,357원) 이하인 자
-
-○ 근속장려수당
-  - 2024. 12. 31.까지 도내 중소·중견기업에 취업하여 현재 재직 중이며 계속 도내 주민등록을 유지한 청년
-  - 근로계약 체결 및 4대 보험 가입
-  - 월소득 2026년 최저임금 이상 ~ 기준중위소득 150%(3,846,357원) 이하인 자</small></span><span class="ar">›</span></a></div><div class="grp rv"><h3><span class="chip c-nat">전국</span>29건</h3><a id="r-gov24-149200005023" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2116314&amp;bnefType=all&amp;svcId=149200005023"><span class="dd">상시</span><span class="tx"><b>청년 국가기술자격시험 응시료 지원<span class="vk c-ok">해당</span></b><small>만 34세이하 청년
-한국산업인력공단이 시행하는 국가기술자격 시험(&#39;26년 기준 491 종목)의 응시료의 50%를 선 지원</small></span><span class="ar">›</span></a><a id="r-gov24-134200000045" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=762701&amp;bnefType=all&amp;svcId=134200000045"><span class="dd">상시</span><span class="tx"><b>평생교육이용권 지원</b><small>○ 19세 이상 성인 중 기초생활보장 수급자, 차상위계층, 지역특화 대상자 등</small></span><span class="ar">›</span></a><a id="r-gov24-135200000101" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=588576&amp;bnefType=all&amp;svcId=135200000101"><span class="dd">상시</span><span class="tx"><b>저소득층 금연치료 지원</b><small>○ 금연치료 지원사업 참여 병·의원(보건소, 보건지소 포함)의 금연치료 프로그램에 등록한 자</small></span><span class="ar">›</span></a><a id="r-gov24-143000000006" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=557989&amp;bnefType=all&amp;svcId=143000000006"><span class="dd">상시</span><span class="tx"><b>생활발명 발굴 지원(생활발명 코리아)</b><small>○ 대한민국 여성</small></span><span class="ar">›</span></a><a id="r-gov24-145000000107" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2102313&amp;bnefType=all&amp;svcId=145000000107"><span class="dd">상시</span><span class="tx"><b>저소득층 에너지효율개선(냉방지원)</b><small>○ 국민기초생활 보장법 제2조 제1호에 따른 국민기초생활수급자 및 같은 법 제2조 제10호에 따른 차상위계층
-
-○ 복지 사각지대 일반 저소득 가구(지자체 추천)
- 
- ※ 수급가구 중 주거급여 “자가” 집수리 대상 가구는 지원제외
- ※ 차상위계층 가구는 “자가”, “임차” 구분 없이 모두 지원 가능</small></span><span class="ar">›</span></a><a id="r-gov24-148000000007" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=558379&amp;bnefType=all&amp;svcId=148000000007"><span class="dd">상시</span><span class="tx"><b>운행 자동차 저공해 조치 지원</b><small>○ 대기관리권역에 등록된 특정경유자동차의 소유자 중 자동차 정밀검사(매연) 초과 차량 또는 지자체 조례에 의한 저공해조치(매연저감장치 부착 등) 의무화 차량</small></span><span class="ar">›</span></a><a id="r-gov24-148000000040" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=591868&amp;bnefType=all&amp;svcId=148000000040"><span class="dd">상시</span><span class="tx"><b>낙동강수계 주민지원(일반지원사업)</b><small>○ 상수원관리지역 지정 전부터 토지 등을 소유하고 있고 해당 시ㆍ군ㆍ구의 주민등록이 되어 있는 주민(실거주자) 또는 그 주민이 거주하는 마을
-
-○ 위 조건에 해당하는 자의 토지 등을 상속 또는 전부 증여받은 배우자ㆍ직계존비속으로서 상속‧증여받기 전부터 상수원관리지역 관할 시ㆍ군ㆍ구에 주민등록이 되어 있는 주민(실거주자) 또는 그 주민이 거주하는 마을 등
-
-○  댐건설 전부터 댐 주변지역의 관할 시ㆍ군ㆍ구에 주민등록이 되어 있고(실거주자), 토지 등을 소유하고 있는 자 등</small></span><span class="ar">›</span></a><a id="r-gov24-149200000135" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=744475&amp;bnefType=all&amp;svcId=149200000135"><span class="dd">상시</span><span class="tx"><b>한국폴리텍대학 훈련생 훈련장려금등 지원</b><small>○ 15세 이상 미취업자로 폴리텍대학 직업훈련과정을 수강 중인 훈련생으로 매월 80% 이상 출석한 자</small></span><span class="ar">›</span></a><a id="r-gov24-149200005001" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999034&amp;bnefType=all&amp;svcId=149200005001"><span class="dd">상시</span><span class="tx"><b>직업능력개발수당</b><small>○ 수급자격자가 직업안정기관장이 지시한 훈련을 받는 경우 교통비와 식대 지원</small></span><span class="ar">›</span></a><a id="r-gov24-149200005002" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999015&amp;bnefType=all&amp;svcId=149200005002"><span class="dd">상시</span><span class="tx"><b>광역구직활동비</b><small>○ 직업안정기관의 소개에 따라 거주지에서 25km 떨어진 곳에서 구직활동을 한 사람</small></span><span class="ar">›</span></a><a id="r-gov24-149200005007" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797786&amp;bnefType=all&amp;svcId=149200005007"><span class="dd">상시</span><span class="tx"><b>국민취업지원제도</b><small>∙ I유형
-  -(요건심사형) 15세~69세 구직자 중 중위소득 60% 이하, 재산 4억 이하(15~34세 청년은 재산 5억원 이하)이면서, 최근 2년 이내 100일 또는 800시간 이상의 취업경험이 있는 분
-  -(선발형) 15세~69세 구직자 중 요건심사형 중 취업경험 요건을 충족하지 못한 분( 15~34세 청년은 중위소득 120% 이하, 재산 5억원 이하, 취업경험은 선발시 고려)
-
-∙ II유형: 15세~69세 구직자 중 I유형에 해당하지 않는 가구단위 중위소득 100% 이하(청년은 소득 무관)</small></span><span class="ar">›</span></a><a id="r-gov24-161300000088" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999078&amp;bnefType=all&amp;svcId=161300000088"><span class="dd">상시</span><span class="tx"><b>청년주택드림 청약통장</b><small>○ 19세이상 ~ 34세이하 연 5천만원 이하의 소득이 있는 무주택자</small></span><span class="ar">›</span></a><details><summary>17건 더 보기</summary><a id="r-gov24-161300000099" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=805687&amp;bnefType=all&amp;svcId=161300000099"><span class="dd">상시</span><span class="tx"><b>청년월세 지원</b><small>ㅇ (대상) ｢청년기본법｣상 청년(만 19~34세 이하*)으로 부모님과 별도 거주하는 무주택자
-    * 월세지원 신청연령은 신청년도의 출생년을 기준(만 19〜34세가 되는 해의 1.1〜12.31일)으로 하고, 선정 이후 기준 연령을 초과하여도 계속지원 가능
-※ 제외대상 : ▲주택 소유자(분양권, 입주권 포함) ▲직계존속·형제·자매 등 2촌 이내 주택 임차 ▲공공주택특별법에 따른 공공임대주택 거주 ▲1실(방)에 다수가 거주하는 방식의 전대차인 경우 등
-
- - 임대차계약서*와 함께 실제 임차료 지급사실(계좌입금 확인서 등, 최근 3개월 내) 확인을 위한 임차료 계좌입금 증빙내역 제출(전입신고 필수)
-   * (임대차계약 등 증빙 서류) 임대차계약서, 전대차계약서(등기부등본 또는 건축물대장 제출), 입실서, 기숙사비 납부 영수증 등(입실서, 기숙사비 납부 영수증인 경우 임대인과 임차인의 성명·생년월일, 서명날인, 임차보증금과 월세금액, 계약일자·기간 등 기재 필요)
-
-ㅇ (소득) 청년 원가구*의 소득이 기준 중위소득 100% 이하이면서 청년 독립가구 소득이 기준 중위소득 60% 이하
-    * (원가구) 청년 + 부모 + 부모와 동일 주소지에 거주하는 그 외 「민법」상 가족
-      (청년독립가구) 청년 + 배우자 + 직계비속 + 동일 주소지에 거주하는 그 외「민법」상 가족
-  ** (가족의 범위, 민법§779) ❶배우자, 직계혈족 및 형제자매, ❷직계혈족의 배우자, 배우자의 직계혈족 및 배우자의 형제자매(생계를 같이하는 경우에 한함)
-
- - 청년독립가구가 중위소득 50% 이상의 경제활동, 기혼, 만 30세 이상 등의 사유로 원가구와 분리되어 기초보장제도상 (별도)보장가구로 인정되는 경우 청년독립가구의 소득(60% 이하)만 확인(원가구 소득 미고려)
-  ※ 혼인(사실혼 포함) 또는 형제·자매 관계의 청년 2인 이상이 동일한 주택에 함께 거주하는 경우 가구당 1명에게만 지원</small></span><span class="ar">›</span></a><a id="r-gov24-161300000103" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2126303&amp;bnefType=all&amp;svcId=161300000103"><span class="dd">상시</span><span class="tx"><b>국토교통부 전세보증금반환보증 보증료 지원</b><small>전세보증금 3억원 이하, 연소득 기준 이하(청년 5천만원, 신혼부부 7.5천만원, 청년 외 6천만원)인 무주택 임차인이 납입한 전세보증금반환보증 보증료(40만원 상한)
-
-(지원제외대상) 
- -  외국인 및 국내에 거주하지 않는 재외국민
- -「민간임대주택에 관한 특별법」에 따른 등록임대사업자의 임대주택에 거주하는 임차인
- * 등록임대사업자는 임대보증금보증 가입이 의무이며, 만약 등록임대사업자가 임대보증금보증에 들지 않고 임차인이 전세보증금반환보증에 가입한 경우, ｢민간임대주택에 관한 특별법｣ 제49조 제7항 제3호에 따라 임대인에게 보증료 청구 가능
- -  임차인이 법인인 경우(회사 지원 숙소 등)
- -  보증료 지원을 받았던 보증과 동일한 보증서 번호로 재신청하는 경우
- -  그 밖에 해당 지자체장이 지원이 적합하지 않다고 판단하는 경우</small></span><span class="ar">›</span></a><a id="r-gov24-161300000104" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2143816&amp;bnefType=all&amp;svcId=161300000104"><span class="dd">상시</span><span class="tx"><b>K-패스</b><small>○ 지원조건
- - K-패스 사업에 참여하고 있는 지자체에 주민등록이 되어있는 자
- - 만 19세 이상의 국민
- - 청년층 : 청년기본법에 따른 만19~34세 국민
- - 저소득층 : 기초생활보장법에 따른 기초생활수급자 및 차상위계층</small></span><span class="ar">›</span></a><a id="r-gov24-336000000096" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999076&amp;bnefType=all&amp;svcId=336000000096"><span class="dd">상시</span><span class="tx"><b>주거급여 (맞춤형 급여)</b><small>소득인정액이 기준 중위소득 48% 이내의 가구
-
-※ 지원형태: 서비스(임차급여, 수선유지급여)</small></span><span class="ar">›</span></a><a id="r-gov24-424000000006" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=663171&amp;bnefType=all&amp;svcId=424000000006"><span class="dd">상시</span><span class="tx"><b>저소득층 에너지효율개선(난방지원)</b><small>1. 국민기초생활 보장법 제2조 제2호에 따른 수급자 같은 법 제2조 제10호에 따른 차상위계층 
-2. 특별자치시장ㆍ특별자치도지사ㆍ시장ㆍ군수ㆍ구청장의 추천을 받은 복지 사각지대 저소득가구 
-
-지원대상 제외 기준
-※ 「주거급여법」 제8조에 따른 수선유지비 지급 대상가구 
-※ 「공공주택 특별법」 제2조제1호가목에 따른 공공임대주택 가구(단, 기존전세임대는 가능 ) 
-※ 동 사업을 지원받은지 2년이 경과되지 않은 가구</small></span><span class="ar">›</span></a><a id="r-gov24-B41000200042" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2173627&amp;bnefType=all&amp;svcId=B41000200042"><span class="dd">상시</span><span class="tx"><b>송주법 지원사업 신청</b><small>□ 송전선로 및 변전소 주변지역 주민
- ○ 송전선로 주변지역
-  - 765kV : 1000m
-  - 500kV : 800m
-  - 345kV : 700m
- ○ 변전소 주변지역
-  - 765kV : 850m
-  - 500kV : 800m
-  - 345kV : 600m
- ○ 이 외 법령에서 정한 심의위원회의 심의가 통과된 지역</small></span><span class="ar">›</span></a><a id="r-gov24-B50000400002" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000493&amp;bnefType=all&amp;svcId=B50000400002"><span class="dd">상시</span><span class="tx"><b>고속도로 출퇴근 이용차량 할인</b><small>한국도로공사 관리 고속국도 요금소간 거리 20㎞ 미만 구간을 05~09시, 18~22시에 이용하는 승용차, 승합차, 3축미만의 화물차로서, 하이패스카드를 이용하여 수납하는 차량</small></span><span class="ar">›</span></a><a id="r-gov24-B50000400003" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001297&amp;bnefType=all&amp;svcId=B50000400003"><span class="dd">상시</span><span class="tx"><b>통행료 감면(친환경차)</b><small>감면신청 및 감면하이패스단말기를 통해 통행료를 수납한 친환경(전기,수소)차량(단, 2027.12.31까지)
-
-* 감면하이패스 단말기 종료
-1)전용단말기 (구입)
-2)탈부착식 단말기 : 한국도로공사 영업소 내방 또는 고속도로 통행료 홈페이지(hipass.co.kr) 방문하여 감면코드 등록
-3) 내장형 단말기(룸밀러) : 한국도로공사 영업소 내방하여 감면코드 등록</small></span><span class="ar">›</span></a><a id="r-gov24-B50000400014" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002155&amp;bnefType=all&amp;svcId=B50000400014"><span class="dd">상시</span><span class="tx"><b>고속도로 경차 통행료 할인</b><small>경차 이용 고객</small></span><span class="ar">›</span></a><a id="r-gov24-B55201400002" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002237&amp;bnefType=all&amp;svcId=B55201400002"><span class="dd">상시</span><span class="tx"><b>구직자 직업훈련(취업지원) 및 훈련장려금 지급(한국폴리텍대학)</b><small>취업을 희망하는 만15세 이상 구직자 등
-※ 과정별 지원자격이 상이하므로, 홈페이지 모집요강 참고</small></span><span class="ar">›</span></a><a id="r-gov24-B55258400009" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999225&amp;bnefType=all&amp;svcId=B55258400009"><span class="dd">상시</span><span class="tx"><b>탄소중립포인트제 에너지 분야</b><small>○ 탄소포인트제 참여자
-
-○ (개인) 가정의 세대주(구성원) 또는 상업시설 등의 실제사용자</small></span><span class="ar">›</span></a><a id="r-gov24-B55258400207" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159548&amp;bnefType=all&amp;svcId=B55258400207"><span class="dd">상시</span><span class="tx"><b>조기폐차 지원</b><small>□ 사업대상 
-
-○ 배출가스 4·5등급 경유차*(5등급은 경유 이외 연료 포함)
-
-( * 배출가스등급 조회: 홈페이지(https://www.mecar.or.kr), 콜센터(1833-7435))
-
-○ 2009.8.31. 이전 배출허용기준을 적용받고 제작된 도로용 3종 건설기계**
-
-( ** 덤프트럭, 콘크리트믹서트럭, 콘크리트 펌프트럭(자동차로 등록여부와 관계없이 ｢대기환경보전법 시행규칙｣ 별표5 기준에 따른 자동차의 정의를 따름))
-
-○ 2004.12.31. 이전 배출허용기준에 맞게 제작된 지게차 또는 굴착기*** 
-
-( *** Tier-1 이하의 엔진을 탑재한 지게차, 굴착기로 ‘04년 이전 제작된 것이나, 75kW 이상 130kW 미만은 ’05년 이전 제작 또는 75kW 미만은 ‘06년 이전 제작된 건설기
-
-계을 말함)
-
-​○ 지원대상 : ①~⑤호(총중량 3.5톤 미만은 ①~④) 모두 충족 시 신청 가능
-
- ① (등록기간) 접수일 기준 거주지 관할 시군구에 6개월이상 연속등록된 경유 자동차 또는 건설기계
-
-   ※ 자동차등록령 제20조 및 건설기계관리법 제6조제4항에 따라 신규 등록된 차량 등은 재등록 시점부터 6개월이 경과되어야 함
-
- ② (관능검사)「자동차관리법」제43조의2에 따른 관능검사 결과 적합 판정을 받은 자동차 및 건설기계＊(정기검사 유효기간 이내 차량)
-
-  ＊ 도로용 3종 건설기계, 비도로용 지게차 또는 굴착기는 「건설기계관리법」 제13조제1항제2호에 따른 정기검사 결과 적합 판정을 받은 경우
-
-   ※ 자동차관리법 시행규칙 제75조 및 건설기계관리법 시행규칙 제31조의2에 따라 검사 유효기간이 연장된 경우 인정 
-
- ③ (차량상태) 대상차량확인서(차량상태확인) 상 ‘정상가동’판정받은 차량
-
-   ※ 필히 대상자 선정 이후에 성능검사를 실시하여야 함.
-
- ④ (기타) 정부지원을 통해 배출가스 저감장치를 부착했거나 저공해엔진으로 개조한 사실이 없는 자동차 및 건설기계
-
- ⑤ (3.5톤 이상 차량 및 건설기계) 신청일 기준 소유기간 6개월 이상 차량
-
- ※ 환경개선부담금 수시분(폐차 입고일 전일까지 발생한 부담금) 납부를 완료하여야 보조금 지원 가능
-
- ※ 소상공인 추가 지원을 받고자 하는 차량 소유자(공동명의 포함)는 신청일로부터 역산하여 6개월 이상 차량을 연속으로 소유한 경우 인정(총중량 3.5톤 미만 및 3.5톤 
-
-이상 자동차‧건설기계 동일)</small></span><span class="ar">›</span></a><a id="r-gov24-B55370100044" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2182516&amp;bnefType=all&amp;svcId=B55370100044"><span class="dd">상시</span><span class="tx"><b>청년미래적금</b><small>○ 가입대상 : 개인소득 및 가구소득 기준을 모두 충족하는 19~34세 청년
-- (개인소득) 총급여 7,500만원(종합소득 6,300만원) 이하 또는 연매출 3억원 이하
-- (가구소득) 기준중위소득 200% 이하</small></span><span class="ar">›</span></a><a id="r-gov24-PTR000051505" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999053&amp;bnefType=all&amp;svcId=PTR000051505"><span class="dd">상시</span><span class="tx"><b>국비유학생 선발 파견</b><small>○ 국내 4년제 대학 및 이와 동등한 자격을 가진 자로서 해외 석박사 유학을 희망하는 자
-  - 꿈나래 전형(구 저소득층 특별전형)은 기초생활보장 수급자, 차상위계층, 기준중위소득 일정범위 이하의 자, 한부모가족 지원 대상자, 장애인등록자
-  - 기술기능인 전형은 특성화고 또는 마이스터고 졸업자로서 중소기업 1년 이상 재직 경력이 있는 자</small></span><span class="ar">›</span></a><a id="r-gov24-SD0000015536" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=516503&amp;bnefType=all&amp;svcId=SD0000015536"><span class="dd">상시</span><span class="tx"><b>구직급여</b><small>○ 구직급여: 고용보험 적용 사업장에서 경영상 해고 등 비자발적으로 이직한 피보험자로서, 이직일 이전 18개월간 피보험 단위기간 180일 이상* 근무하고, 근로의 의사와 능력이 있음에도 불구하고 실업한 상태에서 적극적으로 재취업 활동을 하는 사람(일용근로자의 경우 수급자격 인정신청일이 속한 달의 직전 달 초일부터 수급자격 인정신청일까지의 근로일 수의 합이 같은 기간 동안의 총 일수의 3분의 1 미만일 것)
-
- * (예술인) 이직일 이전 24개월간 피보험단위기간 9개월 이상(예술인으로서 3개월 이상)
-    (노무제공자) 이직일 이전 24개월간 피보험단위기간 12개월 이상(노무제공자로서 3개월 이상)
-
-○ 훈련연장급여 : 직업 능력 개발이 필요하다고 판단되어 직업안정기관장이 훈련을 지시한 수급자격자에게 훈련을 받는 기간에 구직급여를 연장하여 지원
-○ 개별연장급여 : 취업이 특히 곤란하고 생활이 어려운 수급자 중 대통령령에 따른 지급요건을 충족하는 자에게 최대 60일간 구직급여의 70%를 연장하여 지원
-○ 특별연장급여 : 대량 실업사태 등 대통령령이 정한 사유 발생 시 최대 60일간 구직급여를 연장하여 지원
-
-  * 자영업자, 예술인, 노무제공자는 연장급여가 지원되지 않음</small></span><span class="ar">›</span></a><a id="r-gov24-SD0000016138" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=75100&amp;bnefType=all&amp;svcId=SD0000016138"><span class="dd">상시</span><span class="tx"><b>지역사회서비스</b><small>○ 지원 대상 : 기준 중위소득 140% 이하(단, 지자체 및 서비스에 따라 상이)
- - 소득 예외기준 :  아동･청소년 심리지원사업(기준 중위소득160%이하), 보완대체의사소통기기활용 중재서비스(기준 중위소득 170%이하), 장애인보조기기렌탈･ 비만아동건강관리서비스(소득기준없음)
-※ 시･도 또는 시･군･구에서 소득기준 및 소득구간별 본인 부담금 차등적용 가능
-○ 연령 기준 : 서비스별 상이</small></span><span class="ar">›</span></a><a id="r-gov24-WII000001410" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=575760&amp;bnefType=all&amp;svcId=WII000001410"><span class="dd">상시</span><span class="tx"><b>생계급여</b><small>○ 가구의 소득 인정액이 생계급여 선정 기준 이하로서 생계급여 수급자로 결정된 수급자
-
-○ 단, 타 법령에 의하여 생계급여를 지원받는 아래 사례는 제외
- - 노숙인 자활시설 및 청소년쉼터 또는 한국법무보호공단 시설 거주자
- - 하나원에 재원 중인 북한이탈주민 등 타 법령에 따라 국가 또는 지방자치단체 등으로부터 생계를 보장받는 자
- - 보장시설 수급자는 별도의 급여기준에 따라 지급
-
-아래 소득 인정액 기준 및 부양의무자 기준을 동시에 충족하여야 함
-○  2026년 생계급여 선정 및 급여기준
- - 기준 중위소득 32%
-  · 1인 가구 : 820,556원
-  · 2인 가구 : 1,343,773원
-  · 3인 가구 : 1,714,892원
-  · 4인 가구 : 2,078,316원
-  · 5인 가구 : 2,418,150원
-* 단, 부양의무자의 연 소득 1.3억원(월 소득 1,084만원) 또는 일반재산 12억원을 초과하는 경우 생계급여 대상에서 제외
-
-○ 생계급여액은 생계급여 선정 기준(급여기준)에서 가구의 소득 인정액을 차감한 금액
- - 소득 인정액 = 소득평가액 + 재산의 소득환산액 
-  · 소득평가액 = 실제 소득 - 가구 특성별 지출비용 - 근로소득공제
-  · 재산의 소득환산액 = {(일반/금융 재산의 종류별 가액-기본재산액-부채)+승용차 재산가액} X 재산의 종류별 소득환산율</small></span><span class="ar">›</span></a></details></div></section>
+<section class="sect"><h2>지역별로 보기</h2><div class="empty">조건에 맞는 정책이 없어요.</div></section>
 <div class="next"><a href="ai.html">AI 모델 브리핑</a><a href="../index.html">지난 브리핑</a></div>
 </main>
-<footer>전국, 경상북도, 구미시 정책 가운데 내 조건에 맞는 것만 모았고, 마감이 지난 공고는 뺐어요. "원문 확인 필요"는 기관 게시판 글에서 마감일을 읽어 온 정책이라 신청 전에 원문으로 한 번 더 확인해 주세요.<br>"AI 판단"은 Claude가 정책의 대상 조건을 내 조건과 비교해 본 결과예요. 소득·재산처럼 제가 모르는 조건이 있으면 "확인 필요"로 남겨요. AI도 틀릴 수 있으니 신청 전에 원문을 꼭 확인해 주세요. 분명히 해당하지 않는 정책은 목록에서 뺐어요.</footer><script>(function(){var b=document.querySelector('.theme');if(!b)return;var l=document.documentElement.dataset.theme==='light';b.querySelector('.tx').textContent=l?'다크 모드':'라이트 모드';b.querySelector('.ic').textContent=l?'☾':'☀';})();(function(){var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15}):null;
+<footer>전국, 경상북도, 구미시 정책 가운데 내 조건에 맞는 것만 모았고, 마감이 지난 공고는 뺐어요. "원문 확인 필요"는 기관 게시판 글에서 마감일을 읽어 온 정책이라 신청 전에 원문으로 한 번 더 확인해 주세요.<br>오늘 불러오지 못한 출처: 정책 자료: https://api.odcloud.kr/api/gov24/v3/serviceList?page=1&amp;perPage=1000&amp;returnType=JSON&amp;serviceKey=a784c8e5ba4192403116319198259bbb75579039a0f0de41148aaadb8b03f675 → HTTP 500</footer><script>(function(){var b=document.querySelector('.theme');if(!b)return;var l=document.documentElement.dataset.theme==='light';b.querySelector('.tx').textContent=l?'다크 모드':'라이트 모드';b.querySelector('.ic').textContent=l?'☾':'☀';})();(function(){var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15}):null;
 [].forEach.call(document.querySelectorAll('.rv'),function(el){io?io.observe(el):el.classList.add('in')});
 setTimeout(function(){[].forEach.call(document.querySelectorAll('.lane'),function(l){l.classList.add('shown')})},250);})();</script><style>
 #msgr{--m-fg:#F5F5F7;--m-sub:rgba(245,245,247,.68);--m-line:rgba(255,255,255,.14);--m-glass:linear-gradient(160deg,rgba(44,44,58,.78),rgba(22,22,30,.72));--m-edge:rgba(255,255,255,.22);--m-hi:rgba(255,255,255,.28);--m-bot:rgba(255,255,255,.11);--m-card:rgba(255,255,255,.09);--m-num:rgba(0,0,0,.28);--m-shadow:0 30px 70px -20px rgba(0,0,0,.75);--m-glow:.5;
