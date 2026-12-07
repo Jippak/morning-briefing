@@ -42,6 +42,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .date{color:var(--mute);font-size:.95rem;font-weight:600;margin:0}
 h1{font-size:clamp(1.75rem,4.6vw,2.35rem);line-height:1.3;letter-spacing:-.03em;margin:8px 0 0;font-weight:700}
 h1 em{font-style:normal;color:var(--blue)}
+.mine{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;margin:18px 0 0;padding:16px 20px;border-radius:18px;background:var(--blue-l);color:var(--blue-d);text-decoration:none}
+html[data-theme=dark] .mine{color:var(--blue)}
+.mine b{font-size:1.05rem}.mine span{grid-column:1;font-size:.86rem;color:var(--sub);line-height:1.5}.mine i{grid-row:1/3;grid-column:2;font-style:normal;font-size:1.4rem;font-weight:700}
 .demo{margin:18px 0 0;padding:12px 16px;border-radius:14px;background:var(--demo-bg);color:var(--demo-fg);font-size:.88rem}
 
 /* 핵심 한 장: 애플카드처럼 색 카드에 크게 */
@@ -181,6 +184,7 @@ ${p.reason ? `<p class="why"><b>AI 판단</b> ${esc(p.reason)}</p>` : ''}
 
   const body = `<main class="col">
 <div class="top"><p class="date">${esc(day.label)} 아침, 지원 정책</p><h1>${greet}</h1>
+<a class="mine" href="../find.html"><b>내 조건으로 직접 찾아보기</b><span>이 페이지는 사이트 주인의 조건으로 고른 결과예요. 사는 곳, 나이, 결혼, 자녀, 하는 일을 넣으면 나에게 맞는 지원을 바로 나눠 드려요.</span><i aria-hidden="true">→</i></a>
 ${d.isDemo ? '<p class="demo">지금은 [예시] 가짜 자료로 도는 시험판이에요. 공공데이터포털 키를 넣으면 실제 정책으로 바뀌어요.</p>' : ''}</div>
 ${lead ? `<section class="hero${hot(lead) ? '' : ' calm'}"><div class="lab">${hot(lead) ? '곧 마감돼요' : '가장 가까운 마감'}</div><div class="dd">${dText(lead)}</div>
 <div class="t">${esc(lead.title)}</div><div class="m">${esc(lead.agency)}, ${deadlineText(lead)}${lead.needCheck ? ', 원문 확인 필요' : ''}</div><a class="go" href="${esc(lead.link)}">신청하러 가기</a></section>` : ''}

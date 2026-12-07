@@ -74,10 +74,10 @@ const SCRIPT = `
   var C=JSON.parse(document.getElementById('msgr-data').textContent);
   var $=function(s){return root.querySelector(s)};
   var panel=$('.wrap'),fab=$('.fab'),log=$('.log'),go=$('.go'),sub=$('.head small'),dot=$('.fab .dot');
-  var sb=null,user=null,busy=false,coolUntil=0,unread=0,greeted=false;
+  var sb=null,user=null,busy=false,coolUntil=0,unread=0,greeted=false,counting=false;
   var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-  function push(node){log.appendChild(node);log.scrollTop=log.scrollHeight;if(panel.hidden&&node.classList.contains('bot')){unread++;dot.textContent=unread;dot.hidden=false}return node}
+  function push(node){log.appendChild(node);log.scrollTop=log.scrollHeight;if(panel.hidden&&counting&&node.classList.contains('bot')){unread++;dot.textContent=unread;dot.hidden=false}return node}
   function bot(text){return push(el('div','msg bot',text))}
   function me(text){return push(el('div','msg me',text))}
   function open(v){panel.hidden=!v;fab.setAttribute('aria-expanded',v);if(v){unread=0;dot.hidden=true;log.scrollTop=log.scrollHeight}try{sessionStorage.setItem('msgr-open',v?'1':'0')}catch(e){}}
@@ -125,12 +125,12 @@ const SCRIPT = `
   async function signed(u){
     if(user&&u&&user.id===u.id)return;
     user=u;paint();
-    if(u&&!greeted){greeted=true;await history();bot(nameOf(u)+' 님, 연결됐어요. "지금 소식 받기"를 누르면 방금 확인한 AI 모델 소식을 여기로 보내 드려요.');open(true)}
+    if(u&&!greeted){greeted=true;await history();bot(nameOf(u)+' 님, 연결됐어요. "지금 소식 받기"를 누르면 방금 확인한 AI 모델 소식을 여기로 보내 드려요.');var j=null;try{j=sessionStorage.getItem('msgr-login');sessionStorage.removeItem('msgr-login')}catch(e){}if(j)open(true)}
     paint();
   }
   async function ask(){
     if(busy||!user)return;
-    busy=true;paint();me('지금 소식 알려 줘');
+    busy=true;counting=true;paint();me('지금 소식 알려 줘');
     var t=el('div','msg bot typing');t.appendChild(el('i'));t.appendChild(el('i'));t.appendChild(el('i'));var st=el('span','','');t.appendChild(st);push(t);
     var t0=Date.now(),done=null,fail='';
     var tick=setInterval(function(){var s=Math.round((Date.now()-t0)/1000);st.textContent=(s<6?'GitHub에 실행을 부탁했어요':s<16?'Claude를 깨우는 중이에요':'최신 모델 목록을 확인하고 정리하는 중이에요')+' · '+s+'초'},500);
@@ -160,13 +160,15 @@ const SCRIPT = `
   $('.head .x').addEventListener('click',function(){open(false);fab.focus()});
   go.addEventListener('click',function(){
     if(!sb)return;
+    if(!user){try{sessionStorage.setItem('msgr-login','1')}catch(e){}}
     if(!user)sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}});
     else ask();
   });
   $('.out').addEventListener('click',function(){if(sb)sb.auth.signOut().then(function(){user=null;greeted=false;bot('로그아웃했어요.');paint()})});
   bot('안녕하세요, 아침 브리핑이에요. 디스코드로 로그인하고 버튼을 누르면, 방금 확인한 AI 모델 소식을 이 창과 디스코드로 보내 드려요.');
   var saved=null;try{saved=sessionStorage.getItem('msgr-open')}catch(e){}
-  open(saved?saved==='1':window.innerWidth>=900&&!window.MSGR_START_CLOSED);
+  // 스스로 열리지 않는다: 사용자가 열어 둔 채 페이지를 옮겼을 때와, 방금 로그인하고 돌아왔을 때만 연다
+  open(saved==='1');
   if(!window.supabase){bot('연결 도구를 불러오지 못했어요. 새로 고침해 주세요.');go.disabled=true;return}
   sb=window.supabase.createClient(C.url,C.key);
   sb.auth.onAuthStateChange(function(ev,session){setTimeout(function(){signed(session?session.user:null)},0)});

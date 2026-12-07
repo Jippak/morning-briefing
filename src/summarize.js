@@ -106,7 +106,9 @@ const RULE = `규칙: 주어진 자료에 있는 사실만 쓴다. 숫자를 지
 
 // 알림에 들어갈 세 줄 요약 (약 150자)
 export async function aiBriefLines(newModels, priceChanges, news) {
-  const llm = await tryLlm(
+  // 새 모델도 가격 변동도 소식도 없는 날은 요약할 것이 없으니 AI에게 묻지 않는다(빈 자료를 주면 어색한 글이 나온다)
+  const quiet = !newModels.length && !priceChanges.length && !news.length;
+  const llm = quiet ? null : await tryLlm(
     `${RULE}\n다음 AI 모델 소식을 한국어 세 줄(전체 150자 이내)로 요약해. 줄마다 "• "로 시작.\n새 모델(회사, 이름, 100만 토큰당 입력 달러, 출력 달러): ${JSON.stringify(newModels.slice(0, 8).map((m) => [m.company, m.name, m.inputUsd, m.outputUsd]))}\n가격 변동: ${JSON.stringify(priceChanges)}\n소식 제목: ${JSON.stringify(news.map((n) => n.title).slice(0, 5))}`
   );
   if (llm) return llm;
@@ -117,9 +119,9 @@ export async function aiBriefLines(newModels, priceChanges, news) {
     const cheapest = [...newModels].filter((m) => m.outputUsd > 0).sort((a, b) => a.outputUsd - b.outputUsd)[0];
     if (cheapest) lines.push(`• 가장 싼 새 모델: ${cheapest.name} (출력 $${cheapest.outputUsd.toFixed(2)})`);
   } else {
-    lines.push('• 오늘은 새 모델 없음');
+    lines.push('• 어제 이후 새로 나온 모델은 없어요');
   }
-  lines.push(priceChanges.length ? `• 가격 변동 ${priceChanges.length}건` : news.length ? `• 공식 소식 ${news.length}건` : '• 가격 변동 없음');
+  lines.push(priceChanges.length ? `• 가격 변동 ${priceChanges.length}건` : news.length ? `• 공식 소식 ${news.length}건` : '• 가격이 바뀐 모델도 없어요');
   return lines.join('\n');
 }
 

@@ -163,7 +163,17 @@ label.f{display:block;font-size:.8rem;color:var(--mute);margin-bottom:4px}
 .tag.fit{background:var(--ok-l);color:var(--ok)}
 .go{display:inline-flex;align-items:center;margin-top:12px;height:42px;padding:0 16px;border-radius:11px;background:var(--blue-l);color:var(--blue-d);font-weight:700;font-size:.9rem;text-decoration:none}
 html[data-theme=dark] .go{color:var(--blue)}
-.more{width:100%;height:50px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+.step{margin:14px 0 0;font-size:.8rem;font-weight:700;color:var(--blue)}
+.cats{margin:0 0 16px}
+.group{margin:22px 0 10px}.group:first-child{margin-top:0}
+.group h3{margin:0;font-size:1.12rem;letter-spacing:-.02em}.group h3 b{color:var(--blue);font-variant-numeric:tabular-nums}
+.group p{margin:2px 0 0;font-size:.86rem;color:var(--mute)}
+.guide{background:var(--blue-l);color:var(--blue-d);border-radius:14px;padding:12px 16px;font-size:.9rem;margin-bottom:14px}
+html[data-theme=dark] .guide{color:var(--blue)}
+details.adv{border-top:1px solid var(--line);margin-top:4px}
+details.adv summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:.92rem;color:var(--sub)}
+details.adv fieldset:first-of-type{padding-top:4px}
+.more{margin-bottom:6px;width:100%;height:50px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
 .empty{background:var(--card);border-radius:20px;padding:34px 22px;text-align:center;color:var(--sub)}
 footer{max-width:1080px;margin:0 auto;padding:0 20px 120px;color:var(--mute);font-size:.82rem;line-height:1.7}
 @media (max-width:860px){.grid{grid-template-columns:1fr}.form{position:static;max-height:none}.nav .in{padding:0 14px}.nav b{font-size:.95rem}.nav span{gap:10px;font-size:.8rem}}
@@ -177,18 +187,18 @@ export function renderFinder(meta, { docs }) {
 <div class="wrap">
 <header class="top"><p>${esc(meta.date)} 기준 · 정부24 공공서비스 ${meta.counts.total.toLocaleString('ko-KR')}건</p>
 <h1>내 조건을 고르면 <em>받을 수 있는 지원금</em>이 바로 나와요</h1>
-<p class="lead">사는 곳, 나이, 소득, 상황을 고를 때마다 아래 목록이 즉시 바뀌어요. 고른 조건은 이 기기에만 저장되고 어디로도 보내지 않아요.</p></header>
+<p class="lead">사는 곳, 나이, 결혼, 자녀, 하는 일 다섯 가지만 넣으면 맞는 지원을 세 묶음으로 나눠 보여 줘요. 고를 때마다 즉시 바뀌어요. 고른 조건은 이 기기에만 저장되고 어디로도 보내지 않아요.</p></header>
 <div class="grid">
 <form class="form" id="form" aria-label="내 조건" onsubmit="return false"></form>
 <section aria-label="찾은 지원금">
 <div class="head"><h2 id="count" aria-live="polite">불러오는 중…</h2><span class="sub" id="note"></span></div>
 <div class="tools"><input type="search" id="q" placeholder="이름으로 더 좁히기 (예: 월세)" aria-label="이름으로 더 좁히기"><select id="sort" aria-label="정렬"><option value="fit">내 조건에 딱 맞는 순</option><option value="hot">많이 찾아본 순</option></select></div>
+<div class="chips cats" id="cats" role="group" aria-label="분야별로 보기"></div>
 <div id="list"></div>
-<button class="more" id="more" hidden>더 보기</button>
 </section></div></div>
-<footer>자료는 행정안전부 "대한민국 공공서비스(혜택) 정보"(보조금24)이고, 정책마다 붙어 있는 나이·성별·소득 구간·개인 특성·가구 특성 조건표로 걸러요. 조건표는 기관이 입력한 값이라 실제 자격과 다를 수 있으니, 신청 전에 "자세히 보기"의 원문을 꼭 확인해 주세요. 재산, 거주 기간처럼 조건표에 없는 기준은 걸러지지 않아요. 소득 구간은 ${meta.median.year}년 기준 중위소득으로 계산해요.</footer>
+<footer>자료는 행정안전부 "대한민국 공공서비스(혜택) 정보"(보조금24)이고, 정책마다 붙어 있는 나이·성별·소득 구간·개인 특성·가구 특성 조건표로 걸러요. 조건표는 기관이 입력한 값이라 실제 자격과 다를 수 있으니, 신청 전에 "자세히 보기"의 원문을 꼭 확인해 주세요. 결혼과 자녀는 조건표에 없어서 정책 이름과 요약의 낱말(결혼, 신혼, 출산, 육아 등)로 걸러요. 재산, 거주 기간처럼 조건표에 없는 기준은 걸러지지 않아요. 소득 구간은 ${meta.median.year}년 기준 중위소득으로 계산해요.</footer>
 <script type="application/json" id="finder-meta">${JSON.stringify(meta).replace(/</g, '\\u003c')}</script>
-<script>${THEME_FIX}</script><script>${client}</script><script>window.MSGR_START_CLOSED=1</script>${messenger()}</body></html>`;
+<script>${THEME_FIX}</script><script>${client}</script>${messenger()}</body></html>`;
   fs.writeFileSync(path.join(docs, 'find.html'), html);
 }
 

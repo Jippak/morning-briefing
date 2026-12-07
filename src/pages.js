@@ -10,7 +10,8 @@ import path from 'node:path';
 import { ROOT, esc } from './util.js';
 import { THEME_HEAD, THEME_BTN, THEME_FIX } from './theme.js';
 import { modelKey } from './sources/epoch.js';
-import { askSection } from './ask-section.js';
+import { askSection, monthUsd } from './ask-section.js';
+import { TASKS } from './recommend.js';
 import { messenger } from './messenger.js';
 export { renderPolicy } from './policy-page.js';
 
@@ -170,6 +171,15 @@ html[data-theme=light] .grad{background:linear-gradient(90deg,#C8643F,#D97757 30
 .news a{font-size:clamp(1.1rem,2.2vw,1.45rem);font-weight:700;letter-spacing:-.02em;text-decoration:none;line-height:1.35}
 .news a:hover{text-decoration:underline}
 .sheet{margin-top:44px;background:var(--card);border:1px solid var(--card-line);box-shadow:var(--shadow);border-radius:24px;overflow:hidden;text-align:left}
+.g-tasks{margin:22px 0 4px}
+.g-tasks p{margin:0 0 10px;font-size:.95rem;font-weight:600;color:var(--sub)}
+.g-tasks div{display:flex;flex-wrap:wrap;gap:8px}
+.g-tasks a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:600;font-size:.95rem}
+.g-tasks a:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.g-calm{margin:14px 0 0;font-size:clamp(1rem,2vw,1.2rem);color:var(--sum);max-width:34em;line-height:1.6}
+.glance .card .s{white-space:normal;overflow:visible;line-height:1.45}
+@media (max-width:640px){.glance .cards{grid-template-columns:1fr}.glance .card .v{font-size:1.25rem}.glance .card .s{font-size:.85rem}.nav .size{display:none}.nav span{gap:10px;font-size:.76rem;white-space:nowrap}.nav b{font-size:.92rem;white-space:nowrap}}
+.glance .card .v{display:flex;align-items:center;gap:0;font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.3;overflow-wrap:anywhere}
 .sheet table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:.92rem}
 .sheet th,.sheet td{padding:14px 10px;text-align:left;border-bottom:1px solid var(--card-line);vertical-align:middle;overflow-wrap:anywhere}
 .sheet tbody tr:last-child td{border-bottom:0}
@@ -307,13 +317,21 @@ export function renderAi(day, d) {
   const newest = [...pool].sort((a, b) => b.created - a.created)[0];
   const word = d.newModels.length ? '새 모델' : '주요 모델';
   const latest = (c) => d.mainModels.find((m) => m.company === c);
+  const cands = d.candidates || d.mainModels;
+  const scored = cands.map((m) => ({ m, o: d.scores?.[modelKey(m.name)]?.overall })).filter((x) => x.o != null && x.m.outputUsd > 0);
+  const best = [...scored].sort((a, b) => b.o - a.o)[0] || null;
+  const value = best ? [...scored].filter((x) => x.m !== best.m && x.o >= best.o * 0.8).sort((a, b) => b.o / monthUsd(b.m) - a.o / monthUsd(a.m))[0] || null : null;
+  const latestOne = d.newest || newest;
+  const times = value ? Math.round(monthUsd(best.m) / monthUsd(value.m)) : 0;
+  const bestWhy = best ? '성능 종합 점수가 가장 높아요' : '';
+  const valueWhy = value ? `성능은 1위의 ${Math.round((value.o / best.o) * 100)}%인데${times >= 2 ? ` 값은 약 ${times}분의 1이에요` : ' 값이 더 싸요'}` : '';
   const fact = (eyebrow, m, value, sub) =>
     m ? `<div class="fact"><p class="eyebrow">${esc(eyebrow)}</p><div class="who">${mark(m.company)}${esc(m.name)}</div>${value}<div class="won">${sub}</div></div>` : '';
-  const money = (v) => `<div class="price" data-to="${v}" data-pre="$" data-dec="2">$${v.toFixed(2)}</div>`;
+  const big = (t) => `<div class="price">${esc(t)}</div>`;
   const facts = [
-    fact(`가장 싼 ${word}`, cheap, cheap && money(cheap.outputUsd), cheap ? `출력 100만 토큰, ${wonText(cheap.outputUsd, d.rate)}` : ''),
-    fact(`가장 비싼 ${word}`, dear, dear && money(dear.outputUsd), dear ? `출력 100만 토큰, ${wonText(dear.outputUsd, d.rate)}` : ''),
-    fact('가장 최근에 등록된 모델', newest, newest && `<div class="price">${md(newest.released)}</div>`, newest ? `${esc(newest.company)}, 출력 ${usd(newest.outputUsd)}` : ''),
+    fact('가장 좋은 모델', best?.m, big('성능 1위'), esc(bestWhy)),
+    fact('가장 최근에 등록된 모델', latestOne, latestOne && big(md(latestOne.released)), latestOne ? `${esc(latestOne.company)}가 새로 내놓았어요` : ''),
+    fact('가성비 좋은 모델', value?.m, big('가성비 1위'), esc(valueWhy)),
   ].filter(Boolean);
 
   const chartModels = [...pool].sort((a, b) => b.outputUsd - a.outputUsd).slice(0, 10);
@@ -331,14 +349,16 @@ export function renderAi(day, d) {
 <section class="glance"><div class="wrap">
   <div class="g-head"><div><p class="eyebrow" style="margin-bottom:6px">${esc(day.label)} 아침, AI 모델</p><h1><span class="grad">${esc(headline)}</span></h1></div>
   <p style="margin:0;color:var(--sub);font-size:.9rem">${d.firstRun ? '첫 실행: 최근 30일치' : '어제 브리핑 이후'}</p></div>
-  <ul class="g-sum">${sum.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>
+  ${d.newModels.length || d.news?.length || d.priceChanges?.length ? `<ul class="g-sum">${sum.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : '<p class="g-calm">어제 이후 새로 나온 모델도, 값이 바뀐 모델도 없어요. 지금 쓰기 좋은 모델은 아래에서 바로 골라 보세요.</p>'}
+  ${d.recommend?.picks ? `<div class="g-tasks"><p>무슨 일에 쓰려고 하나요? 누르면 맞는 AI를 바로 알려 드려요.</p><div>${TASKS.map((t) => `<a href="#ask" data-go-task="${t.key}">${esc(t.label)}</a>`).join('')}</div></div>` : ''}
   <div class="cards">
-    ${card('새 모델', `${d.newModels.length}개`, d.newModels.length ? esc(d.newModels.slice(0, 2).map((m) => m.name).join(', ')) : d.newest ? `가장 최근: ${esc(d.newest.name)}, ${md(d.newest.released)}` : '어제 이후 없음')}
-    ${cheap ? card(`가장 싼 ${word}`, usd(cheap.outputUsd), `${mark(cheap.company)}${esc(cheap.name)}, ${wonText(cheap.outputUsd, d.rate)}`) : card('가장 싼 모델', '–', '')}
-    ${dear ? card(`가장 비싼 ${word}`, usd(dear.outputUsd), `${mark(dear.company)}${esc(dear.name)}, ${wonText(dear.outputUsd, d.rate)}`) : card('가장 비싼 모델', '–', '')}
+    ${best ? card('가장 좋은 모델', `${mark(best.m.company)}${esc(best.m.name)}`, esc(bestWhy)) : card('가장 좋은 모델', '–', '성능 점수가 아직 없어요')}
+    ${latestOne ? card('가장 최근에 나온 모델', `${mark(latestOne.company)}${esc(latestOne.name)}`, `${md(latestOne.released)} 등록`) : card('가장 최근에 나온 모델', '–', '')}
+    ${value ? card('가성비 좋은 모델', `${mark(value.m.company)}${esc(value.m.name)}`, esc(valueWhy)) : card('가성비 좋은 모델', '–', '성능 점수가 아직 없어요')}
   </div>
-  <div class="trio">${['Anthropic', 'OpenAI', 'Google'].map((c) => { const m = latest(c); return m ? `<a class="t-${slug(c)}" href="#tiles"><span class="badge">${logo(c, 'lg')}</span><span style="min-width:0"><b>${esc(m.name)}</b><small>${md(m.released)} 등록, 출력 ${usd(m.outputUsd)}</small></span></a>` : ''; }).join('')}</div>
+  <div class="trio">${['Anthropic', 'OpenAI', 'Google'].map((c) => { const m = latest(c); return m ? `<a class="t-${slug(c)}" href="#tiles"><span class="badge">${logo(c, 'lg')}</span><span style="min-width:0"><b>${esc(m.name)}</b><small>${md(m.released)} 등록</small></span></a>` : ''; }).join('')}</div>
   <a class="more" href="#more">자세히 보기 ↓</a>
+  <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-go-task]');if(!a)return;var b=document.querySelector('#ask [data-task="'+a.getAttribute('data-go-task')+'"]');if(b)b.click()})</script>
 </div></section>
 <div id="more"></div>
 <section class="stage hero" data-stage style="height:150vh"><div class="pin">${orbs()}
