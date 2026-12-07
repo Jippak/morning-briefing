@@ -5,7 +5,7 @@ const ogEsc = (s) => String(s).split('&').join('&amp;').split('"').join('&quot;'
 export function ogTags(title, desc) {
   const base = (process.env.PAGES_BASE_URL || '').replace(/[/]$/, '');
   if (!/^https:[/][/]/.test(base)) return '';
-  const img = base + '/img/og.png?v=1';
+  const img = base + '/img/og.png?v=2';
   return `<meta name="description" content="${ogEsc(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="아침 브리핑"><meta property="og:title" content="${ogEsc(title)}"><meta property="og:description" content="${ogEsc(desc)}"><meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">`;
 }
 export const THEME_HEAD = `<script>(function(){var t;try{t=localStorage.getItem('brief-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;})()</script>`;
