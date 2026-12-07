@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'test = 알림을 보내지 않고 만들어만 본다 / send = 디스코드로 실제로 보낸다'
+        description: 'test = 알림을 보내지 않고 만들어만 본다 / send = 실제로 보낸다 / kakao = 카카오톡 시험 한 통만 보낸다'
         type: choice
-        options: [test, send]
+        options: [test, send, kakao]
         default: test
       key:
         description: '손으로 돌릴 때 넣는 열쇠 (DISPATCH_KEY). 틀리면 돌지 않는다'
@@ -68,7 +68,7 @@ jobs:
       - name: 보관함 풀기 (보낸 기록, 내 조건)
         id: pull
         run: |
-          if [ "$MODE" = "send" ]; then
+          if [ "$MODE" != "test" ]; then
             node scripts/state.js pull
           else
             node scripts/state.js pull || echo "보관함 없이 시험해요"
@@ -77,11 +77,13 @@ jobs:
         run: |
           git config user.name "Jippak"
           git config user.email "358983604+Jippak@users.noreply.github.com"
-          if [ "$MODE" = "send" ]; then
+          if [ "$MODE" = "kakao" ]; then
+            node scripts/kakao-test.js
+          elif [ "$MODE" = "send" ]; then
             PUBLISH=1 node src/run.js
           else
             PUBLISH=0 node src/run.js --force --no-send
           fi
       - name: 보관함에 다시 넣기
-        if: ${{ !cancelled() && env.MODE == 'send' && steps.pull.outcome == 'success' }}
+        if: ${{ !cancelled() && env.MODE != 'test' && steps.pull.outcome == 'success' }}
         run: node scripts/state.js push
