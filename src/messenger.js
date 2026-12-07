@@ -122,9 +122,28 @@ const SCRIPT = `
     var l=await sb.from('briefs').select('created_at').order('created_at',{ascending:false}).limit(1);
     if(l.data&&l.data[0])coolUntil=new Date(l.data[0].created_at).getTime()+C.cooldown*1000;
   }
+  // 페이지 위쪽 메뉴의 로그인 칸(#acct, 2026-12-07). 메신저와 같은 로그인을 쓴다. 로그인 여부를 알게 된 뒤에만 보인다
+  var A=document.getElementById('acct');
+  function acct(){
+    if(!A)return;
+    var i=A.querySelector('.dc'),m=A.querySelector('.me'),menu=A.querySelector('.menu');
+    A.hidden=false;i.hidden=!!user;m.hidden=!user;
+    if(!user){menu.hidden=true;m.setAttribute('aria-expanded','false');return}
+    var md=user.user_metadata||{},n=nameOf(user),img=A.querySelector('img'),av=A.querySelector('.av');
+    A.querySelector('.nm').textContent=n;av.textContent=n.slice(0,1);
+    var pic=String(md.avatar_url||''),ok=pic.indexOf('https://cdn.discordapp.com/')===0;
+    if(ok)img.src=pic;img.hidden=!ok;av.hidden=ok;
+  }
+  if(A){
+    A.querySelector('.dc').addEventListener('click',function(){if(sb)sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}})});
+    A.querySelector('.me').addEventListener('click',function(e){e.stopPropagation();var menu=A.querySelector('.menu');menu.hidden=!menu.hidden;this.setAttribute('aria-expanded',String(!menu.hidden))});
+    document.addEventListener('click',function(e){if(!A.contains(e.target)){A.querySelector('.menu').hidden=true;A.querySelector('.me').setAttribute('aria-expanded','false')}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){A.querySelector('.menu').hidden=true;A.querySelector('.me').setAttribute('aria-expanded','false')}});
+    A.querySelector('.menu .out').addEventListener('click',function(){$('.out').click()});
+  }
   async function signed(u){
     if(user&&u&&user.id===u.id)return;
-    user=u;paint();
+    user=u;acct();paint();
     if(u&&!greeted){greeted=true;await history();bot(nameOf(u)+' 님, 연결됐어요. "지금 소식 받기"를 누르면 방금 확인한 AI 모델 소식을 여기로 보내 드려요.');var j=null;try{j=sessionStorage.getItem('msgr-login');sessionStorage.removeItem('msgr-login')}catch(e){}if(j)open(true)}
     paint();
   }
@@ -164,7 +183,7 @@ const SCRIPT = `
     if(!user)sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}});
     else ask();
   });
-  $('.out').addEventListener('click',function(){if(sb)sb.auth.signOut().then(function(){user=null;greeted=false;bot('로그아웃했어요.');paint()})});
+  $('.out').addEventListener('click',function(){if(sb)sb.auth.signOut().then(function(){user=null;greeted=false;acct();bot('로그아웃했어요.');paint()})});
   bot('안녕하세요, 아침 브리핑이에요. 디스코드로 로그인하고 버튼을 누르면, 방금 확인한 AI 모델 소식을 이 창과 디스코드로 보내 드려요.');
   var saved=null;try{saved=sessionStorage.getItem('msgr-open')}catch(e){}
   // 스스로 열리지 않는다: 사용자가 열어 둔 채 페이지를 옮겼을 때와, 방금 로그인하고 돌아왔을 때만 연다
@@ -176,6 +195,14 @@ const SCRIPT = `
   paint();
 })();
 `;
+
+const ready = () => /^https:[/][/][a-z0-9]+[.]supabase[.]co$/.test((process.env.SUPABASE_URL || '').trim()) && Boolean((process.env.SUPABASE_PUBLISHABLE_KEY || '').trim());
+// 페이지 위쪽 메뉴에 넣는 로그인 칸. 로그인 전에는 버튼, 로그인하면 프로필(누르면 서버 들어가기·로그아웃). 설정이 없으면 빈 글자
+export function accountMenu() {
+  if (!ready()) return '';
+  const invite = (process.env.DISCORD_INVITE_URL || '').trim();
+  return `<div class="acct" id="acct" hidden><button type="button" class="dc"><i aria-hidden="true"></i><u class="lg">Discord로&nbsp;</u>로그인</button><button type="button" class="me" hidden aria-haspopup="true" aria-expanded="false" aria-label="내 계정"><img alt="" hidden><i class="av" aria-hidden="true"></i><u class="nm"></u><i class="dn" aria-hidden="true">▾</i></button><div class="menu" hidden><small>Discord로 로그인됨</small>${/^https:[/][/]discord[.](gg|com)[/]/.test(invite) ? `<a href="${esc(invite)}" target="_blank" rel="noopener">디스코드 서버 들어가기</a>` : ''}<button type="button" class="out">로그아웃</button></div></div>`;
+}
 
 // 설정이 없으면 빈 글자. cooldown 은 함수의 제한(초)과 같은 값을 보여 주기용으로 싣는다
 export function messenger() {

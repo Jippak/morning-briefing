@@ -12,7 +12,7 @@ import { THEME_HEAD, THEME_BTN, THEME_FIX } from './theme.js';
 import { modelKey } from './sources/epoch.js';
 import { askSection, monthUsd } from './ask-section.js';
 import { TASKS } from './recommend.js';
-import { messenger } from './messenger.js';
+import { messenger, accountMenu } from './messenger.js';
 export { renderPolicy } from './policy-page.js';
 
 export const DOCS = path.join(ROOT, 'docs');
@@ -73,6 +73,23 @@ a:focus-visible,button:focus-visible{outline:2px solid #2997FF;outline-offset:3p
 .nav a{text-decoration:none;color:var(--navfg)}.nav a.on{color:var(--fg);font-weight:600}
 .size,.theme{border:0;background:none;color:var(--navfg);font:inherit;cursor:pointer;padding:0}
 .theme{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+.acct{position:relative;display:inline-flex}
+.acct[hidden],.acct [hidden]{display:none!important}
+.acct button{font:inherit;cursor:pointer}
+.acct .dc{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 13px;border-radius:99px;border:0;background:#5865F2;color:#fff;font-weight:600}
+.acct .dc i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9}
+.acct .me{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 10px 0 4px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg);font-weight:600}
+.acct .me img,.acct .av{width:22px;height:22px;border-radius:50%;flex:none}
+.acct .av{background:linear-gradient(135deg,#5865F2,#9B84EE);color:#fff;font-size:.7rem;font-style:normal;display:grid;place-items:center}
+.acct .nm{text-decoration:none;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.acct .lg{text-decoration:none}
+.acct .dn{font-style:normal;font-size:.6rem;color:var(--navfg)}
+.acct .menu{position:absolute;right:0;top:38px;min-width:190px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);display:flex;flex-direction:column;white-space:nowrap}
+.acct .menu small{padding:8px 12px 6px;font-size:.7rem;color:var(--navfg);border-bottom:1px solid var(--line);margin-bottom:4px}
+.acct .menu a,.acct .menu button{padding:9px 12px;border-radius:9px;font-size:.82rem;color:var(--fg);text-align:left;border:0;background:none;text-decoration:none}
+.acct .menu a:hover,.acct .menu button:hover{background:var(--line)}
+.acct button:focus-visible,.acct a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media (max-width:640px){.acct .nm,.acct .dn,.acct .lg,.acct .dc i{display:none}.acct .me{padding:0 4px}.acct .dc{padding:0 10px}}
 
 /* 회사 아이콘 */
 .mk{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.45em;flex:none;color:var(--fg)}
@@ -266,14 +283,13 @@ const SCRIPT = String.raw`
 })();
 `;
 
-const SIZE_BTN = `<button class="size" type="button" onclick="var h=document.documentElement;h.classList.toggle('big');this.textContent=h.classList.contains('big')?'글자 작게':'글자 크게'">글자 크게</button>`;
 
 function layout({ title, page, body, depth = 1 }) {
   const up = depth ? '../' : '';
   const on = (p) => (p === page ? ' class="on"' : '');
   return `<!DOCTYPE html><html lang="ko" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>${THEME_HEAD}<style>${CSS}</style></head><body>${buildSprite()}
-<nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="${up}index.html" style="text-decoration:none">아침 브리핑</a></b><span>${depth ? `<a href="ai.html"${on('ai')}>AI 모델</a><a href="policy.html"${on('policy')}>지원 정책</a>` : ''}<a href="${up}find.html">지원금 찾기</a><a href="${up}index.html"${on('index')}>지난 브리핑</a>${SIZE_BTN}${THEME_BTN}</span></div></nav>
+<nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="${up}index.html" style="text-decoration:none">아침 브리핑</a></b><span>${depth ? `<a href="ai.html"${on('ai')}>AI 모델</a><a href="policy.html"${on('policy')}>지원 정책</a>` : ''}<a href="${up}index.html"${on('index')}>지난 브리핑</a>${accountMenu()}${THEME_BTN}</span></div></nav>
 ${body}<script>${THEME_FIX}${SCRIPT}</script>${messenger()}</body></html>`;
 }
 
