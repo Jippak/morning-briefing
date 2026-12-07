@@ -5,7 +5,7 @@
 // 결과는 세 묶음으로 나눈다: 내 조건을 콕 집은 지원 / 우리 지역 지원 / 누구나 신청할 수 있는 지원.
 (function () {
   var M = JSON.parse(document.getElementById('finder-meta').textContent);
-  var KEY = 'finder-conditions-v2';
+  var KEY = 'finder-conditions-v3';
   var DEFAULT_TYPES = ['현금', '현금(감면)', '이용권', '현금(장학금)'];
   var TYPE_LABEL = { '현금': '현금 지원', '현금(감면)': '감면·할인', '이용권': '이용권(바우처)', '현금(장학금)': '장학금', '현금(융자)': '대출·융자', '현금(보험)': '보험', '현물': '물품', '기타(교육)': '교육', '기타(상담)': '상담', '서비스(의료)': '의료 서비스', '서비스(돌봄)': '돌봄 서비스', '서비스(일자리)': '일자리 서비스' };
   var JOBS = 3; // M.person 의 앞 세 가지(구직자, 근로자, 대학생)는 '하는 일'로 먼저 묻는다
@@ -13,7 +13,11 @@
   var RE_MARRY = /결혼|신혼|혼인|예비부부|웨딩|난임/;
   var RE_KIDS = /출산|임신|임산부|산모|육아|양육|보육|영유아|신생아|자녀|다자녀|어린이집|아동수당|출생|아이돌봄|입학/;
   var S = { sido: -1, sgg: -1, age: '', marry: 0, kids: 0, gender: 0, size: 1, income: '', person: 0, home: 0, types: null, field: -1, q: '', sort: 'fit' };
-  try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) for (var k in S) if (k in saved) S[k] = saved[k]; } catch (e) { /* 저장을 못 읽어도 그냥 쓴다 */ }
+  // 처음 온 사람에게는 사이트 주인의 조건을 채워서 보여 준다(빈 화면 대신 예시). 한 번이라도 고치거나 지우면 그 사람의 조건을 쓴다
+  var saved = null, sample = false;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { /* 저장을 못 읽어도 그냥 쓴다 */ }
+  if (saved) { for (var k in S) if (k in saved) S[k] = saved[k]; }
+  else if (M.defaults) { for (var d in M.defaults) S[d] = M.defaults[d]; sample = true; }
   if (!Array.isArray(S.types)) S.types = M.types.map(function (t, i) { return DEFAULT_TYPES.indexOf(t) >= 0 ? i : -1; }).filter(function (i) { return i >= 0; });
   var SHOW = { fit: 10, local: 10, all: 10 };
   var cache = {}, rows = [], form = document.getElementById('form');
@@ -24,7 +28,7 @@
     (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
     return n;
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 사생활 보호 창 등 */ } }
+  function save() { if (sample) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 사생활 보호 창 등 */ } }
 
   // 소득 구간: 가구원 수와 월 소득(만 원)으로 기준 중위소득의 몇 %인지 계산한다. 비워 두면 소득으로는 거르지 않는다.
   function incomePct() {
@@ -110,6 +114,7 @@
     $('count').appendChild(document.createTextNode('건'));
     $('note').textContent = S.sido < 0 ? '전국 공통 정책만 보고 있어요' : '전국 + ' + M.sidos[S.sido] + (S.sgg >= 0 ? ' ' + M.sggs[S.sido][S.sgg] : '');
     list.textContent = '';
+    if (sample) list.appendChild(el('div', { class: 'guide', text: '지금은 사이트 주인의 조건(' + M.sidos[S.sido] + (S.sgg >= 0 ? ' ' + M.sggs[S.sido][S.sgg] : '') + ', 만 ' + S.age + '세)으로 채워 둔 예시예요. 왼쪽에서 내 조건으로 바꾸면 바로 다시 나눠 드려요.' }));
     if (!ready()) list.appendChild(el('div', { class: 'guide', text: '왼쪽의 "꼭 필요한 조건"에서 사는 곳과 나이를 넣으면 나에게 맞게 나눠 드려요. 지금은 넣은 조건만으로 거른 결과예요.' }));
     if (!found.length) list.appendChild(el('div', { class: 'empty', text: '지금 조건에 맞는 지원이 없어요. 지원 종류를 더 고르거나 조건을 조금 풀어 보세요.' }));
     GROUPS.forEach(function (g) {
@@ -145,7 +150,7 @@
       render();
     }).catch(function () { $('count').textContent = '자료를 불러오지 못했어요. 잠시 뒤 새로 고쳐 주세요.'; });
   }
-  function change(fn, reload) { return function (e) { fn(e); SHOW = { fit: 10, local: 10, all: 10 }; if (reload) refresh(); else { save(); render(); } }; }
+  function change(fn, reload) { return function (e) { sample = false; fn(e); SHOW = { fit: 10, local: 10, all: 10 }; if (reload) refresh(); else { save(); render(); } }; }
 
   // 여러 개 고르는 버튼 묶음
   function chipGroup(names, get, toggle, labelOf) {
@@ -206,7 +211,8 @@
       el('p', { class: 'hint', text: '하나도 고르지 않으면 모든 종류를 보여 줘요.' })]));
     form.appendChild(more);
     var reset = el('button', { type: 'button', class: 'reset', text: '조건 모두 지우기' });
-    reset.addEventListener('click', function () { try { localStorage.removeItem(KEY); } catch (e) { /* 넘어간다 */ } location.reload(); });
+    // 지우면 주인의 예시가 다시 채워지지 않게, 빈 조건을 저장해 둔다
+    reset.addEventListener('click', function () { try { localStorage.setItem(KEY, JSON.stringify({ sido: -1, sgg: -1, age: '', marry: 0, kids: 0, gender: 0, size: 1, income: '', person: 0, home: 0, field: -1, q: '', sort: 'fit' })); } catch (e) { /* 넘어간다 */ } location.reload(); });
     form.appendChild(reset);
   }
 

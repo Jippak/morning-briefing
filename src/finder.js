@@ -72,6 +72,19 @@ async function fetchAll(name) {
 const one = (s) => String(s || '').replace(/\s+/g, ' ').replace(/^[○\-ㆍ·\s]+/, '').trim();
 
 // 받은 자료 두 묶음 → 지역별 파일 내용. (시험할 수 있게 받아 오는 일과 나눠 둔다)
+// 내 조건 파일의 finder 칸 → 화면이 알아듣는 처음 값(번호와 비트). 이름이 자료에 없으면 그 칸은 비운다
+export function finderDefaults(profile, meta, year) {
+  const f = profile?.finder;
+  if (!f || !f.sido) return null;
+  const sido = meta.sidos.indexOf(f.sido);
+  if (sido < 0) return null;
+  const mask = (names, all) => (names || []).reduce((m, n) => (all.indexOf(n) >= 0 ? m | (1 << all.indexOf(n)) : m), 0);
+  return {
+    sido, sgg: meta.sggs[sido].indexOf(f.sgg), age: profile.birthYear ? String(year - profile.birthYear) : '', marry: Number(f.marry) || 0, kids: Number(f.kids) || 0,
+    person: mask(f.person, meta.person), home: mask(f.home, meta.home), size: Number(f.size) || 1, income: String(f.income ?? ''),
+  };
+}
+
 export function packFinder(list, conds, date) {
   const condById = new Map(conds.map((c) => [c['서비스ID'], c]));
   const people = list.filter((r) => !r['사용자구분'] || /개인|가구/.test(r['사용자구분']));
@@ -203,11 +216,12 @@ export function renderFinder(meta, { docs }) {
 }
 
 // 자료를 받아 docs/data/finder-*.json 과 docs/find.html 을 만든다. 돌려주는 값: 정책 수
-export async function buildFinder({ docs, date, log = () => {} }) {
+export async function buildFinder({ docs, date, profile = null, log = () => {} }) {
   if (!process.env.DATA_GO_KR_KEY) return 0;
   const [list, conds] = [await fetchAll('serviceList'), await fetchAll('supportConditions')];
   if (list.length < 1000 || conds.length < 1000) throw new Error(`지원금 찾기 자료가 너무 적어요 (${list.length}, ${conds.length})`);
   const { meta, files } = packFinder(list, conds, date);
+  meta.defaults = finderDefaults(profile, meta, Number(date.slice(0, 4)));
   const dir = path.join(docs, 'data');
   fs.mkdirSync(dir, { recursive: true });
   for (const [k, rows] of Object.entries(files)) fs.writeFileSync(path.join(dir, `finder-${k}.json`), JSON.stringify(rows));

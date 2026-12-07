@@ -36,3 +36,12 @@ test('법인 전용은 빼고 지역별로 나눠 담는다', () => {
   assert.equal(files[0].find((r) => r[0] === '4')[6], -1);
   assert.equal(files.nation[0][19], 7);
 });
+
+test('내 조건 파일의 finder 칸을 화면의 처음 값으로 바꾼다', async () => {
+  const { finderDefaults } = await import('../src/finder.js');
+  const meta = { sidos: ['경기도', '경상북도'], sggs: [['수원시'], ['구미시', '김천시']], person: ['구직자·미취업', '근로자·직장인'], home: ['1인 가구', '무주택'] };
+  const d = finderDefaults({ birthYear: 1996, finder: { sido: '경상북도', sgg: '구미시', marry: 1, kids: 1, person: ['구직자·미취업'], home: ['1인 가구', '무주택', '없는 것'], size: 1, income: '100' } }, meta, 2026);
+  assert.deepEqual(d, { sido: 1, sgg: 0, age: '30', marry: 1, kids: 1, person: 1, home: 3, size: 1, income: '100' });
+  assert.equal(finderDefaults({ finder: { sido: '' } }, meta, 2026), null);
+  assert.equal(finderDefaults({}, meta, 2026), null);
+});
