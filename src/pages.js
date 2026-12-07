@@ -289,7 +289,7 @@ function layout({ title, page, body, depth = 1 }) {
   const on = (p) => (p === page ? ' class="on"' : '');
   return `<!DOCTYPE html><html lang="ko" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>${THEME_HEAD}<style>${CSS}</style></head><body>${buildSprite()}
-<nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="${up}index.html" style="text-decoration:none">아침 브리핑</a></b><span>${depth ? `<a href="ai.html"${on('ai')}>AI 모델</a><a href="policy.html"${on('policy')}>지원 정책</a>` : ''}<a href="${up}index.html"${on('index')}>지난 브리핑</a>${accountMenu()}${THEME_BTN}</span></div></nav>
+<nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="${up}index.html" style="text-decoration:none">아침 브리핑</a></b><span>${depth ? `<a href="ai.html"${on('ai')}>AI 모델</a><a href="policy.html"${on('policy')}>지원 정책</a>` : ''}${accountMenu()}${THEME_BTN}</span></div></nav>
 ${body}<script>${THEME_FIX}${SCRIPT}</script>${messenger()}</body></html>`;
 }
 
