@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchJson, esc, clip } from './util.js';
 import { THEME_HEAD, THEME_BTN, THEME_FIX } from './theme.js';
-import { messenger } from './messenger.js';
+import { messenger, accountMenu } from './messenger.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -239,7 +239,7 @@ export function renderFinder(meta, { docs }) {
   const client = fs.readFileSync(path.join(HERE, 'finder-client.js'), 'utf8');
   const html = `<!DOCTYPE html><html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>내 조건으로 지원금 찾기</title>${THEME_HEAD}<style>${CSS}</style></head><body>
-<nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="index.html" style="text-decoration:none">아침 브리핑</a></b><span><a href="now.html">AI 모델</a><a href="find.html" class="on">지원금 찾기</a><a href="index.html">지난 브리핑</a>${THEME_BTN}</span></div></nav>
+<nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="index.html" style="text-decoration:none">아침 브리핑</a></b><span><a href="now.html">AI 모델</a><a href="find.html" class="on">지원금 찾기</a>${accountMenu()}${THEME_BTN}</span></div></nav>
 <div class="wrap">
 <header class="top"><p>${esc(meta.date)} 기준 · 정부24 공공서비스 ${meta.counts.total.toLocaleString('ko-KR')}건</p>
 <h1>내 조건을 고르면 <em>받을 수 있는 지원금</em>이 바로 나와요</h1>

@@ -6,7 +6,7 @@
 //  - Wise: 길이로 비교하는 둥근 막대 줄 (여기서는 마감까지 남은 날)
 //  - 정부 사이트(KRDS·GOV.UK·복지로): 큰 글씨, 지역·대상 표시, 신청 링크를 맨 앞에
 // 한 손에 쥔 휴대폰 화면처럼 가운데 좁은 한 줄 흐름. 첫 화면에서 오늘 챙길 것이 다 보인다(질문 57).
-import { messenger } from './messenger.js';
+import { messenger, accountMenu } from './messenger.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, esc, clip } from './util.js';
@@ -136,7 +136,6 @@ const SCRIPT = `(function(){var io='IntersectionObserver' in window?new Intersec
 [].forEach.call(document.querySelectorAll('.rv'),function(el){io?io.observe(el):el.classList.add('in')});
 setTimeout(function(){[].forEach.call(document.querySelectorAll('.lane'),function(l){l.classList.add('shown')})},250);})();`;
 
-const SIZE_BTN = `<button class="size" type="button" onclick="var h=document.documentElement;h.classList.toggle('big');this.textContent=h.classList.contains('big')?'글자 작게':'글자 크게'">글자 크게</button>`;
 
 const region = (p) => {
   const r = `${p.region || ''} ${p.agency || ''}`;
@@ -202,7 +201,7 @@ ${d.fresh.length > CARD_MAX ? `<p class="more-note">나머지 ${d.fresh.length -
 
   const html = `<!DOCTYPE html><html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>지원 정책 브리핑 ${esc(day.date)}</title>${THEME_HEAD}<style>${CSS}</style></head><body>
-<nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="../index.html" style="text-decoration:none">아침 브리핑</a></b><span><a href="ai.html">AI 모델</a><a href="policy.html" class="on">지원 정책</a><a href="../find.html">지원금 찾기</a><a href="../index.html">지난 브리핑</a>${SIZE_BTN}${THEME_BTN}</span></div></nav>
+<nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="../index.html" style="text-decoration:none">아침 브리핑</a></b><span><a href="ai.html">AI 모델</a><a href="policy.html" class="on">지원 정책</a>${accountMenu()}${THEME_BTN}</span></div></nav>
 ${body}<script>${THEME_FIX}${SCRIPT}</script>${messenger()}</body></html>`;
   const file = path.join(DOCS, day.date, 'policy.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });

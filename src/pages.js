@@ -73,23 +73,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #2997FF;outline-offset:3p
 .nav a{text-decoration:none;color:var(--navfg)}.nav a.on{color:var(--fg);font-weight:600}
 .size,.theme{border:0;background:none;color:var(--navfg);font:inherit;cursor:pointer;padding:0}
 .theme{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
-.acct{position:relative;display:inline-flex}
-.acct[hidden],.acct [hidden]{display:none!important}
-.acct button{font:inherit;cursor:pointer}
-.acct .dc{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 13px;border-radius:99px;border:0;background:#5865F2;color:#fff;font-weight:600}
-.acct .dc i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9}
-.acct .me{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 10px 0 4px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg);font-weight:600}
-.acct .me img,.acct .av{width:22px;height:22px;border-radius:50%;flex:none}
-.acct .av{background:linear-gradient(135deg,#5865F2,#9B84EE);color:#fff;font-size:.7rem;font-style:normal;display:grid;place-items:center}
-.acct .nm{text-decoration:none;max-width:9em;overflow:hidden;text-overflow:ellipsis}
-.acct .lg{text-decoration:none}
-.acct .dn{font-style:normal;font-size:.6rem;color:var(--navfg)}
-.acct .menu{position:absolute;right:0;top:38px;min-width:190px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);display:flex;flex-direction:column;white-space:nowrap}
-.acct .menu small{padding:8px 12px 6px;font-size:.7rem;color:var(--navfg);border-bottom:1px solid var(--line);margin-bottom:4px}
-.acct .menu a,.acct .menu button{padding:9px 12px;border-radius:9px;font-size:.82rem;color:var(--fg);text-align:left;border:0;background:none;text-decoration:none}
-.acct .menu a:hover,.acct .menu button:hover{background:var(--line)}
-.acct button:focus-visible,.acct a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-@media (max-width:640px){.acct .nm,.acct .dn,.acct .lg,.acct .dc i{display:none}.acct .me{padding:0 4px}.acct .dc{padding:0 10px}}
 
 /* 회사 아이콘 */
 .mk{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.45em;flex:none;color:var(--fg)}

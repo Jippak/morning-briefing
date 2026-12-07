@@ -196,12 +196,29 @@ const SCRIPT = `
 })();
 `;
 
+const ACCT_CSS = `.acct{position:relative;display:inline-flex}
+.acct[hidden],.acct [hidden]{display:none!important}
+.acct button{font:inherit;cursor:pointer}
+.acct .dc{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 13px;border-radius:99px;border:0;background:#5865F2;color:#fff;font-weight:600}
+.acct .dc i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9}
+.acct .me{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 10px 0 4px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg,var(--ink));font-weight:600}
+.acct .me img,.acct .av{width:22px;height:22px;border-radius:50%;flex:none}
+.acct .av{background:linear-gradient(135deg,#5865F2,#9B84EE);color:#fff;font-size:.7rem;font-style:normal;display:grid;place-items:center}
+.acct .nm{text-decoration:none;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.acct .lg{text-decoration:none}
+.acct .dn{font-style:normal;font-size:.6rem;color:var(--navfg,var(--sub))}
+.acct .menu{position:absolute;right:0;top:38px;min-width:190px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);display:flex;flex-direction:column;white-space:nowrap}
+.acct .menu small{padding:8px 12px 6px;font-size:.7rem;color:var(--navfg,var(--sub));border-bottom:1px solid var(--line);margin-bottom:4px}
+.acct .menu a,.acct .menu button{padding:9px 12px;border-radius:9px;font-size:.82rem;color:var(--fg,var(--ink));text-align:left;border:0;background:none;text-decoration:none}
+.acct .menu a:hover,.acct .menu button:hover{background:var(--line)}
+.acct button:focus-visible,.acct a:focus-visible{outline:2px solid var(--link,var(--blue));outline-offset:2px}
+@media (max-width:640px){.acct .nm,.acct .dn,.acct .lg,.acct .dc i{display:none}.acct .me{padding:0 4px}.acct .dc{padding:0 10px}}`;
 const ready = () => /^https:[/][/][a-z0-9]+[.]supabase[.]co$/.test((process.env.SUPABASE_URL || '').trim()) && Boolean((process.env.SUPABASE_PUBLISHABLE_KEY || '').trim());
 // 페이지 위쪽 메뉴에 넣는 로그인 칸. 로그인 전에는 버튼, 로그인하면 프로필(누르면 서버 들어가기·로그아웃). 설정이 없으면 빈 글자
 export function accountMenu() {
   if (!ready()) return '';
   const invite = (process.env.DISCORD_INVITE_URL || '').trim();
-  return `<div class="acct" id="acct" hidden><button type="button" class="dc"><i aria-hidden="true"></i><u class="lg">Discord로&nbsp;</u>로그인</button><button type="button" class="me" hidden aria-haspopup="true" aria-expanded="false" aria-label="내 계정"><img alt="" hidden><i class="av" aria-hidden="true"></i><u class="nm"></u><i class="dn" aria-hidden="true">▾</i></button><div class="menu" hidden><small>Discord로 로그인됨</small>${/^https:[/][/]discord[.](gg|com)[/]/.test(invite) ? `<a href="${esc(invite)}" target="_blank" rel="noopener">디스코드 서버 들어가기</a>` : ''}<button type="button" class="out">로그아웃</button></div></div>`;
+  return `<style>${ACCT_CSS}</style><div class="acct" id="acct" hidden><button type="button" class="dc"><i aria-hidden="true"></i><u class="lg">Discord로</u>로그인</button><button type="button" class="me" hidden aria-haspopup="true" aria-expanded="false" aria-label="내 계정"><img alt="" hidden><i class="av" aria-hidden="true"></i><u class="nm"></u><i class="dn" aria-hidden="true">▾</i></button><div class="menu" hidden><small>Discord로 로그인됨</small>${/^https:[/][/]discord[.](gg|com)[/]/.test(invite) ? `<a href="${esc(invite)}" target="_blank" rel="noopener">디스코드 서버 들어가기</a>` : ''}<button type="button" class="out">로그아웃</button></div></div>`;
 }
 
 // 설정이 없으면 빈 글자. cooldown 은 함수의 제한(초)과 같은 값을 보여 주기용으로 싣는다
