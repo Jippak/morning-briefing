@@ -1,119 +1,103 @@
 <!DOCTYPE html><html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>지원 정책 브리핑 2026-12-07</title><script>(function(){var t;try{t=localStorage.getItem('brief-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;})()</script><style>
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
-:root{--bg:#F2F4F6;--card:#fff;--ink:#191F28;--sub:#4E5968;--mute:#8B95A1;--line:#E5E8EB;--blue:#3182F6;--blue-d:#1B64DA;--blue-l:#E8F3FF;--red:#F04452;--red-l:#FFEEEE;
-  --gumi:#00A6A6;--gumi-l:#E0F7F6;--gb:#7B61FF;--gb-l:#EFEBFF;--nat:#3182F6;--nat-l:#E8F3FF;--hero-go:#191F28;--demo-bg:#FFF8E1;--demo-fg:#8A6100;--always:#EEF0F3;--btn2:#E5E8EB;--nav-bg:rgba(255,255,255,.86);--shadow:0 1px 3px rgba(0,0,0,.04);color-scheme:light}
-html[data-theme=dark]{--bg:#101013;--card:#1E1E24;--ink:#ECECEF;--sub:#B0B0B8;--mute:#80808A;--line:#2E2E36;--blue:#4593FC;--blue-d:#3182F6;--blue-l:rgba(69,147,252,.2);--red:#FF5B67;--red-l:rgba(255,91,103,.18);
-  --gumi:#3DD6CF;--gumi-l:rgba(61,214,207,.15);--gb:#A592FF;--gb-l:rgba(165,146,255,.17);--nat:#6AAEFF;--nat-l:rgba(106,174,255,.16);
-  --demo-bg:rgba(255,214,102,.12);--demo-fg:#FFD666;--always:#2A2A32;--btn2:#2A2A32;--nav-bg:rgba(16,16,19,.86);--shadow:none;color-scheme:dark}
+:root{--bg:#F4F6FA;--card:#fff;--ink:#17202E;--sub:#4B5768;--mute:#8A94A3;--line:#E3E8EF;--blue:#2563EB;--blue-d:#1D4ED8;--blue-l:#EAF1FF;--navy:#0B2A5B;--on-navy:#fff;
+  --ok:#0A7B45;--ok-l:#E4F6EC;--warn:#B45309;--warn-l:#FFF3DC;--red:#D92D20;--red-l:#FFECEA;--soft:#F7F9FC;--chip:#EEF1F5;
+  --hero-a:#DCE8FF;--hero-b:#EEF3FC;--hero-ink:#0B2A5B;--demo-bg:#FFF8E1;--demo-fg:#8A6100;--nav-bg:rgba(255,255,255,.9);--shadow:0 2px 8px rgba(11,42,91,.05);color-scheme:light}
+html[data-theme=dark]{--bg:#0F1218;--card:#1B202A;--ink:#ECEFF4;--sub:#B3BCC9;--mute:#7F8998;--line:#2B3340;--blue:#6C9BFF;--blue-d:#8FB3FF;--blue-l:rgba(108,155,255,.16);--navy:#2B4C8C;--on-navy:#fff;
+  --ok:#4FD08B;--ok-l:rgba(79,208,139,.14);--warn:#F5B95A;--warn-l:rgba(245,185,90,.14);--red:#FF7A70;--red-l:rgba(255,122,112,.15);--soft:#222835;--chip:#262D39;
+  --hero-a:#16233F;--hero-b:#121826;--hero-ink:#E6EEFF;--demo-bg:rgba(255,214,102,.12);--demo-fg:#FFD666;--nav-bg:rgba(15,18,24,.9);--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
-html.big body{font-size:20px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+[hidden]{display:none!important}
 
 .nav{position:sticky;top:0;z-index:20;height:56px;background:var(--nav-bg);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
-.nav .in{max-width:760px;margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:.9rem}
+.nav .in{max-width:1040px;margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:.9rem}
 .nav b{font-size:1.05rem;font-weight:700}
 .nav span{display:flex;gap:18px;align-items:center}
 .nav a{text-decoration:none;color:var(--sub)}.nav a.on{color:var(--ink);font-weight:700}
 .theme{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:none;color:var(--sub);font:inherit;font-size:.82rem;cursor:pointer;padding:5px 11px;border-radius:99px}
-.size{border:0;background:var(--bg);color:var(--sub);font:inherit;font-size:.82rem;cursor:pointer;padding:6px 12px;border-radius:99px}
 
-.col{max-width:760px;margin:0 auto;padding:0 20px}
-.top{padding:36px 0 8px}
-.date{color:var(--mute);font-size:.95rem;font-weight:600;margin:0}
-h1{font-size:clamp(1.75rem,4.6vw,2.35rem);line-height:1.3;letter-spacing:-.03em;margin:8px 0 0;font-weight:700}
+.hero{background:linear-gradient(180deg,var(--hero-a) 0%,var(--hero-b) 100%);border-bottom:1px solid var(--line)}
+.hero .in{max-width:1040px;margin:0 auto;padding:34px 20px 52px;display:grid;grid-template-columns:1fr 330px;gap:28px;align-items:center}
+.hero .date{margin:0;color:var(--hero-ink);font-weight:600;font-size:.92rem;opacity:.75}
+h1{margin:6px 0 10px;font-size:clamp(1.75rem,4.4vw,2.3rem);line-height:1.25;letter-spacing:-.035em;color:var(--hero-ink);font-weight:800}
 h1 em{font-style:normal;color:var(--blue)}
-.mine{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;margin:18px 0 0;padding:16px 20px;border-radius:18px;background:var(--blue-l);color:var(--blue-d);text-decoration:none}
-html[data-theme=dark] .mine{color:var(--blue)}
-.mine b{font-size:1.05rem}.mine span{grid-column:1;font-size:.86rem;color:var(--sub);line-height:1.5}.mine i{grid-row:1/3;grid-column:2;font-style:normal;font-size:1.4rem;font-weight:700}
-.demo{margin:18px 0 0;padding:12px 16px;border-radius:14px;background:var(--demo-bg);color:var(--demo-fg);font-size:.88rem}
+.hero .lead{margin:0;color:var(--sub);max-width:30em}
+.me{background:var(--card);border-radius:20px;padding:18px 20px;box-shadow:0 8px 24px rgba(11,42,91,.08)}
+.me small{color:var(--mute);font-weight:600;font-size:.78rem}
+.me .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.me .tags span{background:var(--blue-l);color:var(--blue);font-weight:600;font-size:.8rem;padding:4px 10px;border-radius:99px}
+.me p{margin:8px 0 14px;font-size:.88rem;color:var(--sub)}
+.me a{display:flex;justify-content:center;align-items:center;height:46px;border-radius:12px;background:var(--navy);color:var(--on-navy);font-weight:700;font-size:.92rem;text-decoration:none}
+.demo{max-width:1040px;margin:14px auto 0;padding:12px 16px;border-radius:14px;background:var(--demo-bg);color:var(--demo-fg);font-size:.88rem}
 
-/* 핵심 한 장: 애플카드처럼 색 카드에 크게 */
-.hero{margin-top:22px;border-radius:28px;padding:26px 26px 22px;color:#fff;position:relative;overflow:hidden;
-  background:radial-gradient(120% 120% at 0% 0%,#FF9A62 0%,#F25A4B 45%,#D63B66 100%);box-shadow:0 14px 30px -26px rgba(214,59,102,.7)}
-.hero.calm{background:radial-gradient(120% 120% at 0% 0%,#6FB4FF 0%,#3182F6 50%,#2A5BD7 100%);box-shadow:0 14px 30px -26px rgba(49,130,246,.7)}
-.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12)}
-.hero .lab{font-size:.92rem;font-weight:600;opacity:.9}
-.hero .dd{font-size:clamp(3.6rem,13vw,5.6rem);font-weight:800;letter-spacing:-.05em;line-height:1;margin:6px 0 10px;font-variant-numeric:tabular-nums}
-.hero .t{font-size:1.25rem;font-weight:700;line-height:1.35}
-.hero .m{opacity:.9;font-size:.92rem;margin-top:2px}
-.hero .go{display:flex;align-items:center;justify-content:center;margin-top:18px;height:52px;border-radius:14px;background:#fff;color:var(--hero-go);text-decoration:none;font-weight:700;position:relative;z-index:1}
-.hero .go:hover{background:#F9FAFB}
-
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.stat{background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 40px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-26px 0 28px}
+.stat{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
 .stat .k{font-size:.82rem;color:var(--mute);font-weight:600}
-.stat .v{font-size:1.7rem;font-weight:800;letter-spacing:-.03em;margin-top:2px;font-variant-numeric:tabular-nums}
-.stat .v small{font-size:1rem;font-weight:700;margin-left:2px}
+.stat .v{font-size:1.7rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:.9rem;font-weight:600;margin-left:2px}
+.stat.ok .v{color:var(--ok)}.stat.hot .v{color:var(--red)}
+h2{font-size:1.2rem;letter-spacing:-.02em;margin:0 0 12px}
 
-/* 마감까지 남은 날: Wise 비교 막대처럼 길이로 */
-.box{background:var(--card);border-radius:24px;padding:22px 20px;margin-top:12px}
-.box h2{font-size:1.2rem;letter-spacing:-.02em;margin:0 0 4px}
-.box .hint{color:var(--mute);font-size:.85rem;margin:0 0 14px}
-.lane{display:block;text-decoration:none;margin-top:8px}
-.lane .bar{position:relative;height:48px;border-radius:14px;background:var(--bg);overflow:hidden}
-.lane .fillb{position:absolute;inset:0 auto 0 0;width:0;border-radius:14px;background:var(--blue-l);transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.lane.hot .fillb{background:var(--red-l)}
-.lane.always .fillb{background:var(--always)}
-.in .lane .fillb,.lane.shown .fillb{width:var(--w)}
-.lane .row{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px}
-.lane .nm{font-weight:600;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lane .d{font-weight:800;font-variant-numeric:tabular-nums;flex:none;color:var(--blue)}
-.lane.hot .d{color:var(--red)}.lane.always .d{color:var(--mute)}
-.lane:hover .nm{text-decoration:underline}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:28px}
+.cat{font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 6px 12px;text-align:center}
+.cat[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-l)}
+.cat .ic{width:48px;height:48px;border-radius:14px;margin:0 auto 8px;display:grid;place-items:center;background:var(--blue-l);color:var(--blue)}
+.cat .ic svg{width:26px;height:26px}
+.cat b{display:block;font-size:.92rem}.cat span{font-size:.78rem;color:var(--mute)}
 
-/* 정책 카드 */
-.sect{margin-top:44px}
-.sect>h2{font-size:1.4rem;letter-spacing:-.03em;margin:0 4px 12px}
-.sect>h2 small{color:var(--blue);margin-left:6px}
-.pc{background:var(--card);box-shadow:var(--shadow);border-radius:24px;padding:22px 22px 20px;margin-bottom:12px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:8px}
-.c-gumi{background:var(--gumi-l);color:var(--gumi)}.c-gb{background:var(--gb-l);color:var(--gb)}.c-nat{background:var(--nat-l);color:var(--nat)}
-.c-ok{background:#E2F5E9;color:#137A43}.c-may{background:var(--bg);color:var(--sub)}
-html[data-theme=dark] .c-ok{background:#173524;color:#5FD48F}
-.pc .why{font-size:.88rem;color:var(--sub);margin:12px 0 0;padding:10px 12px;background:var(--bg);border-radius:12px}
-.pc .why b{color:var(--ink)}
-.more-note{color:var(--sub);font-size:.92rem;margin:4px 4px 0}
-.grp details summary{cursor:pointer;list-style:none;padding:14px;color:var(--blue);font-weight:700;border-radius:16px}
-.grp details summary::-webkit-details-marker{display:none}
-.grp .vk{font-size:.72rem;font-weight:700;padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:1px}
-.c-new{background:var(--ink);color:var(--card)}.c-chk{background:var(--red-l);color:var(--red)}
-.pc h3{font-size:1.25rem;letter-spacing:-.02em;line-height:1.4;margin:12px 0 6px}
-.pc .what{color:var(--sub);margin:0}
-.pc dl{display:grid;grid-template-columns:64px 1fr;gap:6px 12px;margin:14px 0 0;font-size:.92rem}
-.pc dt{color:var(--mute)}.pc dd{margin:0;color:var(--ink)}
-.pc dd b.hot{color:var(--red)}
-.pc .go{display:flex;align-items:center;justify-content:center;margin-top:18px;height:52px;border-radius:14px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700}
-.pc .go:hover{background:var(--blue-d)}
+.cols{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab{font:inherit;cursor:pointer;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:.86rem;font-weight:600;color:var(--sub)}
+.tab[aria-pressed=true]{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.pc{background:var(--card);border-radius:20px;padding:18px 20px;margin-bottom:12px;border:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:6px 16px}
+.pc.best{border:2px solid var(--ok)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.chip{font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:7px;background:var(--chip);color:var(--sub)}
+.c-ok{background:var(--ok-l);color:var(--ok)}.c-may{background:var(--warn-l);color:var(--warn)}.c-new,.c-chk{background:var(--red-l);color:var(--red)}.c-loc{background:var(--blue-l);color:var(--blue)}
+.pc h3{margin:4px 0 2px;font-size:1.12rem;letter-spacing:-.01em;line-height:1.4}
+.pc .what{margin:0;color:var(--sub);font-size:.92rem}
+.pc .who{margin:4px 0 0;color:var(--mute);font-size:.82rem}
+.pc .chk{grid-column:1/-1;margin:8px 0 0;background:var(--soft);border-radius:12px;padding:9px 12px;font-size:.86rem;color:var(--sub)}
+.pc .chk b{color:var(--ink);margin-right:6px}
+.pc .dd{align-self:start;text-align:right;font-weight:800;font-size:1.05rem;color:var(--hero-ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pc .dd small{display:block;font-weight:500;font-size:.75rem;color:var(--mute)}
+.pc .dd.hot{color:var(--red)}
+.pc .go{grid-column:1/-1;justify-self:start;margin-top:10px;display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:11px;background:var(--blue-l);color:var(--blue);font-weight:700;font-size:.88rem;text-decoration:none}
+.pc .go:hover{background:var(--blue);color:#fff}
+.more{width:100%;height:50px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 22px;color:var(--mute);text-align:center}
 
-/* 지역별 한 줄 목록 */
-.grp{background:var(--card);border-radius:24px;padding:8px 8px;margin-bottom:12px}
-.grp h3{display:flex;align-items:center;gap:8px;font-size:1rem;margin:12px 14px 6px}
-.grp a{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;text-decoration:none}
-.grp a:hover{background:var(--bg)}
-.grp .dd{width:64px;flex:none;font-weight:800;font-variant-numeric:tabular-nums}
-.grp .dd.hot{color:var(--red)}
-.grp .tx{flex:1;min-width:0}.grp .tx b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grp .tx small{color:var(--mute)}
-.grp .ar{color:#B0B8C1;font-size:1.2rem}
-.empty{background:var(--card);border-radius:24px;padding:28px 22px;color:var(--mute);text-align:center}
+.side .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:12px}
+.side h3{margin:0 0 10px;font-size:.98rem}
+.lane{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:.88rem;text-decoration:none}
+.lane:first-of-type{border-top:0}
+.lane:hover span{text-decoration:underline}
+.lane b{font-weight:700;color:var(--hero-ink);white-space:nowrap;font-variant-numeric:tabular-nums}.lane b.hot{color:var(--red)}
+.side .none{margin:0;font-size:.86rem;color:var(--mute)}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:10px;padding:7px 0;font-size:.88rem;color:var(--sub)}
+.steps li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--navy);color:var(--on-navy);font-size:.75rem;font-weight:700;display:grid;place-items:center}
+.next{display:flex;gap:10px;margin-top:24px}
+.next a{flex:1;display:flex;align-items:center;justify-content:center;height:50px;border-radius:14px;background:var(--chip);color:var(--sub);text-decoration:none;font-weight:700}
+footer{max-width:1040px;margin:0 auto;padding:10px 20px 110px;color:var(--mute);font-size:.8rem;line-height:1.7}
 
-footer{max-width:760px;margin:40px auto 0;padding:20px 20px 64px;color:var(--mute);font-size:.8rem;line-height:1.7}
-.next{display:flex;gap:10px;margin-top:28px}
-.next a{flex:1;display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;background:var(--btn2);color:var(--sub);text-decoration:none;font-weight:700}
-
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-
+@media (max-width:900px){
+  .hero .in{grid-template-columns:1fr;padding-bottom:48px}
+  .cols{grid-template-columns:1fr}
+  .cats{grid-template-columns:repeat(3,1fr)}
+}
 @media (max-width:560px){
   .theme .tx{display:none}.theme{padding:5px 8px}
-  .stats{gap:8px}.stat{padding:12px 12px;border-radius:16px}.stat .k{font-size:.72rem}.stat .v{font-size:1.35rem}
-  .nav .in{padding:0 14px}.nav b{font-size:.95rem}.nav span{gap:10px;font-size:.8rem}.size{padding:5px 9px;font-size:.75rem}.hero{padding:22px 20px 18px}
+  .nav .in{padding:0 14px}.nav b{font-size:.95rem}.nav span{gap:10px;font-size:.8rem}
+  .stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:12px 14px}.stat .v{font-size:1.4rem}
+  .pc{grid-template-columns:1fr;padding:16px}.pc .dd{text-align:left;order:0}.pc .dd small{display:inline;margin-left:8px}
 }
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.lane .fillb{transition:none;width:var(--w)}}
 </style></head><body>
 <nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="../index.html" style="text-decoration:none">아침 브리핑</a></b><span><a href="ai.html">AI 모델</a><a href="policy.html" class="on">지원 정책</a><style>.acct{position:relative;display:inline-flex}
 .acct[hidden],.acct [hidden]{display:none!important}
@@ -132,222 +116,194 @@ footer{max-width:760px;margin:40px auto 0;padding:20px 20px 64px;color:var(--mut
 .acct .menu a:hover,.acct .menu button:hover{background:var(--line)}
 .acct button:focus-visible,.acct a:focus-visible{outline:2px solid var(--link,var(--blue));outline-offset:2px}
 @media (max-width:640px){.acct .nm,.acct .dn,.acct .lg,.acct .dc i{display:none}.acct .me{padding:0 4px}.acct .dc{padding:0 10px}}</style><div class="acct" id="acct" hidden><button type="button" class="dc"><i aria-hidden="true"></i><u class="lg">Discord</u>Login</button><button type="button" class="me" hidden aria-haspopup="true" aria-expanded="false" aria-label="내 계정"><img alt="" hidden><i class="av" aria-hidden="true"></i><u class="nm"></u><i class="dn" aria-hidden="true">▾</i></button><div class="menu" hidden><small>Discord 로그인됨</small><a href="https://discord.gg/b6RsDEWh3g" target="_blank" rel="noopener">디스코드 서버 들어가기</a><button type="button" class="out">로그아웃</button></div></div><button class="theme" type="button" aria-label="화면 밝기 바꾸기" onclick="var h=document.documentElement,t=h.dataset.theme==='light'?'dark':'light';h.dataset.theme=t;try{localStorage.setItem('brief-theme',t)}catch(e){}this.querySelector('.tx').textContent=t==='light'?'다크 모드':'라이트 모드';this.querySelector('.ic').textContent=t==='light'?'☾':'☀'"><span class="ic">☀</span><span class="tx">라이트 모드</span></button></span></div></nav>
-<main class="col">
-<div class="top"><p class="date">2026년 12월 7일 아침, 지원 정책</p><h1>오늘 챙길 지원 정책이<br><em>12건</em> 있어요</h1>
-<a class="mine" href="../find.html"><b>내 조건으로 직접 찾아보기</b><span>이 페이지는 사이트 주인의 조건으로 고른 결과예요. 사는 곳, 나이, 결혼, 자녀, 하는 일을 넣으면 나에게 맞는 지원을 바로 나눠 드려요.</span><i aria-hidden="true">→</i></a>
-</div>
+<header class="hero"><div class="in"><div><p class="date">2026년 12월 7일 아침, 지원 정책</p><h1>지금 신청해 볼 지원금이<br><em>31건</em> 있어요</h1>
+<p class="lead">정부24의 지원 정책을 조건표로 거른 뒤, AI가 조건과 하나씩 비교해서 남긴 결과예요.</p></div>
+<aside class="me" aria-label="지금 보고 있는 조건"><small>지금 보고 있는 조건 (사이트 주인 예시)</small><div class="tags"><span>경상북도 구미시</span><span>만 30세</span><span>미혼</span><span>구직자·미취업</span><span>1인 가구</span><span>무주택</span></div><a href="../find.html">내 조건으로 바꿔서 찾기 →</a></aside></div></header>
 
-<div class="stats"><div class="stat"><div class="k">새로 올라옴</div><div class="v">12<small>건</small></div></div><div class="stat"><div class="k">30일 안 마감</div><div class="v">0<small>건</small></div></div><div class="stat"><div class="k">신청 가능</div><div class="v">31<small>건</small></div></div></div>
-<section class="box"><h2>마감까지 남은 날</h2><p class="hint">막대가 짧을수록 마감이 가까워요. 누르면 신청 안내로 가요.</p><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2116314&amp;bnefType=all&amp;svcId=149200005023"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">청년 국가기술자격시험 응시료 지원</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=762701&amp;bnefType=all&amp;svcId=134200000045"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">평생교육이용권 지원</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=588576&amp;bnefType=all&amp;svcId=135200000101"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">저소득층 금연치료 지원</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=557989&amp;bnefType=all&amp;svcId=143000000006"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">생활발명 발굴 지원(생활발명 코리아)</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2102313&amp;bnefType=all&amp;svcId=145000000107"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">저소득층 에너지효율개선(냉방지원)</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=558379&amp;bnefType=all&amp;svcId=148000000007"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">운행 자동차 저공해 조치 지원</span><span class="d">상시</span></div></div></a></section>
-
-<section class="sect"><h2>새로 올라온 정책<small>12</small></h2>
-<article class="pc rv" id="p-gov24-135200000101"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>저소득층 금연치료 지원</h3><p class="what">금연치료 프로그램에 참여하는 저소득층에게 진료상담, 금연보조제 구입비용 등을 지원</p>
-<p class="why"><b>AI 판단</b> 건보료 하위 20% 여부와 금연치료 등록 확인 필요</p>
-<dl><dt>대상</dt><dd>○ 금연치료 지원사업 참여 병·의원(보건소, 보건지소 포함)의 금연치료 프로그램에 등록한 자</dd><dt>기관</dt><dd>보건복지부</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=588576&amp;bnefType=all&amp;svcId=135200000101">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-148000000007"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>운행 자동차 저공해 조치 지원</h3><p class="what">매연 초과 차량 또는 저공해조치 의무화 차량을 대상으로 조기폐치, 저감장치 부착 등 지원</p>
-<p class="why"><b>AI 판단</b> 대기관리권역 등록 특정경유차 소유 여부 확인 필요</p>
-<dl><dt>대상</dt><dd>○ 대기관리권역에 등록된 특정경유자동차의 소유자 중 자동차 정밀검사(매연) 초과 차량 또는 지자체 조례에 의한 저공해조치(매연저감장치 부착 등) 의무화 차량</dd><dt>기관</dt><dd>기후에너지환경부</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=558379&amp;bnefType=all&amp;svcId=148000000007">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-148000000040"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>낙동강수계 주민지원(일반지원사업)</h3><p class="what">재산상 불이익을 받는 낙동강 상수원관리지역 주민 등에게 소득증대, 편의시설 등의 사업 지원</p>
-<p class="why"><b>AI 판단</b> 상수원관리지역 토지 소유·실거주 여부 확인 필요</p>
-<dl><dt>대상</dt><dd>○ 상수원관리지역 지정 전부터 토지 등을 소유하고 있고 해당 시ㆍ군ㆍ구의 주민등록이 되어 있는 주민(실거주자) 또는 그 주민이 거주하는 마을 ○ 위 조건에 해당하는 자의 토지 등을 상속 또는 전부 증여받은 배우자ㆍ직계존비속으로서 상속‧증여받기 전부터…</dd><dt>기관</dt><dd>기후에너지환경부</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=591868&amp;bnefType=all&amp;svcId=148000000040">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-149200005001"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>직업능력개발수당</h3><p class="what">구직급여 수급자 중 직업능력개발훈련을 받는 수급자에게 수당 지원(1일 10,320원)지급</p>
-<p class="why"><b>AI 판단</b> 구직급여 수급자격자 여부와 지시 훈련 수강 여부 확인 필요</p>
-<dl><dt>대상</dt><dd>○ 수급자격자가 직업안정기관장이 지시한 훈련을 받는 경우 교통비와 식대 지원</dd><dt>기관</dt><dd>고용노동부</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999034&amp;bnefType=all&amp;svcId=149200005001">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-149200005002"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>광역구직활동비</h3><p class="what">구직급여 수급자 중 거주지에서 25km 이상 떨어진 곳에서 구직활동 시 지원</p>
-<p class="why"><b>AI 판단</b> 직업안정기관 소개로 25km 밖 구직활동 여부 확인 필요</p>
-<dl><dt>대상</dt><dd>○ 직업안정기관의 소개에 따라 거주지에서 25km 떨어진 곳에서 구직활동을 한 사람</dd><dt>기관</dt><dd>고용노동부</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999015&amp;bnefType=all&amp;svcId=149200005002">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-B41000200042"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>송주법 지원사업 신청</h3><p class="what">송ㆍ변전설비 주변지역에 대한 보상 및 지원사업 서비스 신청</p>
-<p class="why"><b>AI 판단</b> 송전선로·변전소 주변지역 거주 여부 불명</p>
-<dl><dt>대상</dt><dd>□ 송전선로 및 변전소 주변지역 주민 ○ 송전선로 주변지역 - 765kV : 1000m - 500kV : 800m - 345kV : 700m ○ 변전소 주변지역 - 765kV : 850m - 500kV : 800m - 345kV : 600m ○ 이 …</dd><dt>기관</dt><dd>한국전력공사</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2173627&amp;bnefType=all&amp;svcId=B41000200042">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-B50000400002"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>고속도로 출퇴근 이용차량 할인</h3><p class="what">출퇴근시간 이용차량 고속도로 통행료 감면(시간별 상이)</p>
-<p class="why"><b>AI 판단</b> 하이패스 이용 차량 보유 여부 불명</p>
-<dl><dt>대상</dt><dd>한국도로공사 관리 고속국도 요금소간 거리 20㎞ 미만 구간을 05~09시, 18~22시에 이용하는 승용차, 승합차, 3축미만의 화물차로서, 하이패스카드를 이용하여 수납하는 차량</dd><dt>기관</dt><dd>한국도로공사</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000493&amp;bnefType=all&amp;svcId=B50000400002">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-B50000400003"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>통행료 감면(친환경차)</h3><p class="what">친환경차 이용 시 고속도로 통행료 감면</p>
-<p class="why"><b>AI 판단</b> 친환경(전기·수소)차 보유 여부 불명</p>
-<dl><dt>대상</dt><dd>감면신청 및 감면하이패스단말기를 통해 통행료를 수납한 친환경(전기,수소)차량(단, 2027.12.31까지) * 감면하이패스 단말기 종료 1)전용단말기 (구입) 2)탈부착식 단말기 : 한국도로공사 영업소 내방 또는 고속도로 통행료 홈페이지(hipass…</dd><dt>기관</dt><dd>한국도로공사</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001297&amp;bnefType=all&amp;svcId=B50000400003">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-B50000400014"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>고속도로 경차 통행료 할인</h3><p class="what">경차 이용고객 대상으로 고속도로 통행료 50% 감면</p>
-<p class="why"><b>AI 판단</b> 경차 보유 여부 불명</p>
-<dl><dt>대상</dt><dd>경차 이용 고객</dd><dt>기관</dt><dd>한국도로공사</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002155&amp;bnefType=all&amp;svcId=B50000400014">신청 안내 보기</a></article><article class="pc rv" id="p-gov24-B55258400009"><div class="chips"><span class="chip c-nat">전국</span><span class="chip c-new">NEW</span><span class="chip c-may">AI 판단: 확인 필요</span></div>
-<h3>탄소중립포인트제 에너지 분야</h3><p class="what">참여자에게 전기, 수도, 도시가스 등의 사용량 절감에 따라 포인트 부여 및 인센티브 제공</p>
-<p class="why"><b>AI 판단</b> 세대주 여부·사용량 5% 이상 절감 여부 불명</p>
-<dl><dt>대상</dt><dd>○ 탄소포인트제 참여자 ○ (개인) 가정의 세대주(구성원) 또는 상업시설 등의 실제사용자</dd><dt>기관</dt><dd>기후에너지환경부</dd><dt>마감</dt><dd>상시 신청</dd></dl>
-<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999225&amp;bnefType=all&amp;svcId=B55258400009">신청 안내 보기</a></article>
-<p class="more-note">나머지 2건은 아래 "지역별로 보기"에 있어요.</p></section>
-
-<section class="sect"><h2>지역별로 보기</h2><div class="grp rv"><h3><span class="chip c-gb">경상북도</span>2건</h3><a id="r-gov24-647000000102" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000381&amp;bnefType=all&amp;svcId=647000000102"><span class="dd">상시</span><span class="tx"><b>대학생 학자금 대출이자 지원</b><small>○ 대학생 본인 또는 직계존속이 경상북도 내에 1년 이상 거주자(주민등록상)
-
-○ 경북 또는 대구 소재 대학의 재학생(휴학생) 또는 졸업생(졸업 후 2년 이내 미취업자)</small></span><span class="ar">›</span></a><a id="r-gov24-647000000180" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128536&amp;bnefType=all&amp;svcId=647000000180"><span class="dd">상시</span><span class="tx"><b>2026년 경북 청년애꿈 수당</b><small>○ 면접수당
-  - 2025. 12. 31.까지 경상북도 내 주민등록 되어 있는 미취업 청년
-  - 2026. 1. 1. 이후 공식적인 채용 공고를 통해 도내 중소·중견기업에 면접을 응시한 자
- ※ 워크넷, 경북일자리종합센터, 지역신문 등- 면접일 기준 미취업, 미창업자
-
-○ 취업성공수당
-  - 경상북도 내 주민등록 되어 있는 자
-  ※ 취업 전후 3개월 이내 경북으로 주소를 이전한 경우 신청 가능
-  - 2025. 1. 1. 이후 도내 중소·중견 기업에 생애 최초 취업한 청년
-  ※ 취업 후 3개월 이후 신청 가능
-  - 근로계약 체결 및 4대 보험 가입
-  - 월소득 2026년 최저임금 이상 ~ 기준중위소득 150%(3,846,357원) 이하인 자
-
-○ 근속장려수당
-  - 2024. 12. 31.까지 도내 중소·중견기업에 취업하여 현재 재직 중이며 계속 도내 주민등록을 유지한 청년
-  - 근로계약 체결 및 4대 보험 가입
-  - 월소득 2026년 최저임금 이상 ~ 기준중위소득 150%(3,846,357원) 이하인 자</small></span><span class="ar">›</span></a></div><div class="grp rv"><h3><span class="chip c-nat">전국</span>29건</h3><a id="r-gov24-149200005023" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2116314&amp;bnefType=all&amp;svcId=149200005023"><span class="dd">상시</span><span class="tx"><b>청년 국가기술자격시험 응시료 지원<span class="vk c-ok">해당</span></b><small>만 34세이하 청년
-한국산업인력공단이 시행하는 국가기술자격 시험(&#39;26년 기준 491 종목)의 응시료의 50%를 선 지원</small></span><span class="ar">›</span></a><a id="r-gov24-134200000045" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=762701&amp;bnefType=all&amp;svcId=134200000045"><span class="dd">상시</span><span class="tx"><b>평생교육이용권 지원</b><small>○ 19세 이상 성인 중 기초생활보장 수급자, 차상위계층, 지역특화 대상자 등</small></span><span class="ar">›</span></a><a id="r-gov24-135200000101" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=588576&amp;bnefType=all&amp;svcId=135200000101"><span class="dd">상시</span><span class="tx"><b>저소득층 금연치료 지원</b><small>○ 금연치료 지원사업 참여 병·의원(보건소, 보건지소 포함)의 금연치료 프로그램에 등록한 자</small></span><span class="ar">›</span></a><a id="r-gov24-143000000006" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=557989&amp;bnefType=all&amp;svcId=143000000006"><span class="dd">상시</span><span class="tx"><b>생활발명 발굴 지원(생활발명 코리아)</b><small>○ 대한민국 여성</small></span><span class="ar">›</span></a><a id="r-gov24-145000000107" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2102313&amp;bnefType=all&amp;svcId=145000000107"><span class="dd">상시</span><span class="tx"><b>저소득층 에너지효율개선(냉방지원)</b><small>○ 국민기초생활 보장법 제2조 제1호에 따른 국민기초생활수급자 및 같은 법 제2조 제10호에 따른 차상위계층
-
-○ 복지 사각지대 일반 저소득 가구(지자체 추천)
- 
- ※ 수급가구 중 주거급여 “자가” 집수리 대상 가구는 지원제외
- ※ 차상위계층 가구는 “자가”, “임차” 구분 없이 모두 지원 가능</small></span><span class="ar">›</span></a><a id="r-gov24-148000000007" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=558379&amp;bnefType=all&amp;svcId=148000000007"><span class="dd">상시</span><span class="tx"><b>운행 자동차 저공해 조치 지원</b><small>○ 대기관리권역에 등록된 특정경유자동차의 소유자 중 자동차 정밀검사(매연) 초과 차량 또는 지자체 조례에 의한 저공해조치(매연저감장치 부착 등) 의무화 차량</small></span><span class="ar">›</span></a><a id="r-gov24-148000000040" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=591868&amp;bnefType=all&amp;svcId=148000000040"><span class="dd">상시</span><span class="tx"><b>낙동강수계 주민지원(일반지원사업)</b><small>○ 상수원관리지역 지정 전부터 토지 등을 소유하고 있고 해당 시ㆍ군ㆍ구의 주민등록이 되어 있는 주민(실거주자) 또는 그 주민이 거주하는 마을
-
-○ 위 조건에 해당하는 자의 토지 등을 상속 또는 전부 증여받은 배우자ㆍ직계존비속으로서 상속‧증여받기 전부터 상수원관리지역 관할 시ㆍ군ㆍ구에 주민등록이 되어 있는 주민(실거주자) 또는 그 주민이 거주하는 마을 등
-
-○  댐건설 전부터 댐 주변지역의 관할 시ㆍ군ㆍ구에 주민등록이 되어 있고(실거주자), 토지 등을 소유하고 있는 자 등</small></span><span class="ar">›</span></a><a id="r-gov24-149200000135" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=744475&amp;bnefType=all&amp;svcId=149200000135"><span class="dd">상시</span><span class="tx"><b>한국폴리텍대학 훈련생 훈련장려금등 지원</b><small>○ 15세 이상 미취업자로 폴리텍대학 직업훈련과정을 수강 중인 훈련생으로 매월 80% 이상 출석한 자</small></span><span class="ar">›</span></a><a id="r-gov24-149200005001" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999034&amp;bnefType=all&amp;svcId=149200005001"><span class="dd">상시</span><span class="tx"><b>직업능력개발수당</b><small>○ 수급자격자가 직업안정기관장이 지시한 훈련을 받는 경우 교통비와 식대 지원</small></span><span class="ar">›</span></a><a id="r-gov24-149200005002" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999015&amp;bnefType=all&amp;svcId=149200005002"><span class="dd">상시</span><span class="tx"><b>광역구직활동비</b><small>○ 직업안정기관의 소개에 따라 거주지에서 25km 떨어진 곳에서 구직활동을 한 사람</small></span><span class="ar">›</span></a><a id="r-gov24-149200005007" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797786&amp;bnefType=all&amp;svcId=149200005007"><span class="dd">상시</span><span class="tx"><b>국민취업지원제도</b><small>∙ I유형
-  -(요건심사형) 15세~69세 구직자 중 중위소득 60% 이하, 재산 4억 이하(15~34세 청년은 재산 5억원 이하)이면서, 최근 2년 이내 100일 또는 800시간 이상의 취업경험이 있는 분
-  -(선발형) 15세~69세 구직자 중 요건심사형 중 취업경험 요건을 충족하지 못한 분( 15~34세 청년은 중위소득 120% 이하, 재산 5억원 이하, 취업경험은 선발시 고려)
-
-∙ II유형: 15세~69세 구직자 중 I유형에 해당하지 않는 가구단위 중위소득 100% 이하(청년은 소득 무관)</small></span><span class="ar">›</span></a><a id="r-gov24-161300000088" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999078&amp;bnefType=all&amp;svcId=161300000088"><span class="dd">상시</span><span class="tx"><b>청년주택드림 청약통장</b><small>○ 19세이상 ~ 34세이하 연 5천만원 이하의 소득이 있는 무주택자</small></span><span class="ar">›</span></a><details><summary>17건 더 보기</summary><a id="r-gov24-161300000099" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=805687&amp;bnefType=all&amp;svcId=161300000099"><span class="dd">상시</span><span class="tx"><b>청년월세 지원</b><small>ㅇ (대상) ｢청년기본법｣상 청년(만 19~34세 이하*)으로 부모님과 별도 거주하는 무주택자
-    * 월세지원 신청연령은 신청년도의 출생년을 기준(만 19〜34세가 되는 해의 1.1〜12.31일)으로 하고, 선정 이후 기준 연령을 초과하여도 계속지원 가능
-※ 제외대상 : ▲주택 소유자(분양권, 입주권 포함) ▲직계존속·형제·자매 등 2촌 이내 주택 임차 ▲공공주택특별법에 따른 공공임대주택 거주 ▲1실(방)에 다수가 거주하는 방식의 전대차인 경우 등
-
- - 임대차계약서*와 함께 실제 임차료 지급사실(계좌입금 확인서 등, 최근 3개월 내) 확인을 위한 임차료 계좌입금 증빙내역 제출(전입신고 필수)
-   * (임대차계약 등 증빙 서류) 임대차계약서, 전대차계약서(등기부등본 또는 건축물대장 제출), 입실서, 기숙사비 납부 영수증 등(입실서, 기숙사비 납부 영수증인 경우 임대인과 임차인의 성명·생년월일, 서명날인, 임차보증금과 월세금액, 계약일자·기간 등 기재 필요)
-
-ㅇ (소득) 청년 원가구*의 소득이 기준 중위소득 100% 이하이면서 청년 독립가구 소득이 기준 중위소득 60% 이하
-    * (원가구) 청년 + 부모 + 부모와 동일 주소지에 거주하는 그 외 「민법」상 가족
-      (청년독립가구) 청년 + 배우자 + 직계비속 + 동일 주소지에 거주하는 그 외「민법」상 가족
-  ** (가족의 범위, 민법§779) ❶배우자, 직계혈족 및 형제자매, ❷직계혈족의 배우자, 배우자의 직계혈족 및 배우자의 형제자매(생계를 같이하는 경우에 한함)
-
- - 청년독립가구가 중위소득 50% 이상의 경제활동, 기혼, 만 30세 이상 등의 사유로 원가구와 분리되어 기초보장제도상 (별도)보장가구로 인정되는 경우 청년독립가구의 소득(60% 이하)만 확인(원가구 소득 미고려)
-  ※ 혼인(사실혼 포함) 또는 형제·자매 관계의 청년 2인 이상이 동일한 주택에 함께 거주하는 경우 가구당 1명에게만 지원</small></span><span class="ar">›</span></a><a id="r-gov24-161300000103" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2126303&amp;bnefType=all&amp;svcId=161300000103"><span class="dd">상시</span><span class="tx"><b>국토교통부 전세보증금반환보증 보증료 지원</b><small>전세보증금 3억원 이하, 연소득 기준 이하(청년 5천만원, 신혼부부 7.5천만원, 청년 외 6천만원)인 무주택 임차인이 납입한 전세보증금반환보증 보증료(40만원 상한)
-
-(지원제외대상) 
- -  외국인 및 국내에 거주하지 않는 재외국민
- -「민간임대주택에 관한 특별법」에 따른 등록임대사업자의 임대주택에 거주하는 임차인
- * 등록임대사업자는 임대보증금보증 가입이 의무이며, 만약 등록임대사업자가 임대보증금보증에 들지 않고 임차인이 전세보증금반환보증에 가입한 경우, ｢민간임대주택에 관한 특별법｣ 제49조 제7항 제3호에 따라 임대인에게 보증료 청구 가능
- -  임차인이 법인인 경우(회사 지원 숙소 등)
- -  보증료 지원을 받았던 보증과 동일한 보증서 번호로 재신청하는 경우
- -  그 밖에 해당 지자체장이 지원이 적합하지 않다고 판단하는 경우</small></span><span class="ar">›</span></a><a id="r-gov24-161300000104" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2143816&amp;bnefType=all&amp;svcId=161300000104"><span class="dd">상시</span><span class="tx"><b>K-패스</b><small>○ 지원조건
- - K-패스 사업에 참여하고 있는 지자체에 주민등록이 되어있는 자
- - 만 19세 이상의 국민
- - 청년층 : 청년기본법에 따른 만19~34세 국민
- - 저소득층 : 기초생활보장법에 따른 기초생활수급자 및 차상위계층</small></span><span class="ar">›</span></a><a id="r-gov24-336000000096" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999076&amp;bnefType=all&amp;svcId=336000000096"><span class="dd">상시</span><span class="tx"><b>주거급여 (맞춤형 급여)</b><small>소득인정액이 기준 중위소득 48% 이내의 가구
-
-※ 지원형태: 서비스(임차급여, 수선유지급여)</small></span><span class="ar">›</span></a><a id="r-gov24-424000000006" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=663171&amp;bnefType=all&amp;svcId=424000000006"><span class="dd">상시</span><span class="tx"><b>저소득층 에너지효율개선(난방지원)</b><small>1. 국민기초생활 보장법 제2조 제2호에 따른 수급자 같은 법 제2조 제10호에 따른 차상위계층 
-2. 특별자치시장ㆍ특별자치도지사ㆍ시장ㆍ군수ㆍ구청장의 추천을 받은 복지 사각지대 저소득가구 
-
-지원대상 제외 기준
-※ 「주거급여법」 제8조에 따른 수선유지비 지급 대상가구 
-※ 「공공주택 특별법」 제2조제1호가목에 따른 공공임대주택 가구(단, 기존전세임대는 가능 ) 
-※ 동 사업을 지원받은지 2년이 경과되지 않은 가구</small></span><span class="ar">›</span></a><a id="r-gov24-B41000200042" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2173627&amp;bnefType=all&amp;svcId=B41000200042"><span class="dd">상시</span><span class="tx"><b>송주법 지원사업 신청</b><small>□ 송전선로 및 변전소 주변지역 주민
- ○ 송전선로 주변지역
-  - 765kV : 1000m
-  - 500kV : 800m
-  - 345kV : 700m
- ○ 변전소 주변지역
-  - 765kV : 850m
-  - 500kV : 800m
-  - 345kV : 600m
- ○ 이 외 법령에서 정한 심의위원회의 심의가 통과된 지역</small></span><span class="ar">›</span></a><a id="r-gov24-B50000400002" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000493&amp;bnefType=all&amp;svcId=B50000400002"><span class="dd">상시</span><span class="tx"><b>고속도로 출퇴근 이용차량 할인</b><small>한국도로공사 관리 고속국도 요금소간 거리 20㎞ 미만 구간을 05~09시, 18~22시에 이용하는 승용차, 승합차, 3축미만의 화물차로서, 하이패스카드를 이용하여 수납하는 차량</small></span><span class="ar">›</span></a><a id="r-gov24-B50000400003" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001297&amp;bnefType=all&amp;svcId=B50000400003"><span class="dd">상시</span><span class="tx"><b>통행료 감면(친환경차)</b><small>감면신청 및 감면하이패스단말기를 통해 통행료를 수납한 친환경(전기,수소)차량(단, 2027.12.31까지)
-
-* 감면하이패스 단말기 종료
-1)전용단말기 (구입)
-2)탈부착식 단말기 : 한국도로공사 영업소 내방 또는 고속도로 통행료 홈페이지(hipass.co.kr) 방문하여 감면코드 등록
-3) 내장형 단말기(룸밀러) : 한국도로공사 영업소 내방하여 감면코드 등록</small></span><span class="ar">›</span></a><a id="r-gov24-B50000400014" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002155&amp;bnefType=all&amp;svcId=B50000400014"><span class="dd">상시</span><span class="tx"><b>고속도로 경차 통행료 할인</b><small>경차 이용 고객</small></span><span class="ar">›</span></a><a id="r-gov24-B55201400002" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002237&amp;bnefType=all&amp;svcId=B55201400002"><span class="dd">상시</span><span class="tx"><b>구직자 직업훈련(취업지원) 및 훈련장려금 지급(한국폴리텍대학)</b><small>취업을 희망하는 만15세 이상 구직자 등
-※ 과정별 지원자격이 상이하므로, 홈페이지 모집요강 참고</small></span><span class="ar">›</span></a><a id="r-gov24-B55258400009" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999225&amp;bnefType=all&amp;svcId=B55258400009"><span class="dd">상시</span><span class="tx"><b>탄소중립포인트제 에너지 분야</b><small>○ 탄소포인트제 참여자
-
-○ (개인) 가정의 세대주(구성원) 또는 상업시설 등의 실제사용자</small></span><span class="ar">›</span></a><a id="r-gov24-B55258400207" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159548&amp;bnefType=all&amp;svcId=B55258400207"><span class="dd">상시</span><span class="tx"><b>조기폐차 지원</b><small>□ 사업대상 
-
-○ 배출가스 4·5등급 경유차*(5등급은 경유 이외 연료 포함)
-
-( * 배출가스등급 조회: 홈페이지(https://www.mecar.or.kr), 콜센터(1833-7435))
-
-○ 2009.8.31. 이전 배출허용기준을 적용받고 제작된 도로용 3종 건설기계**
-
-( ** 덤프트럭, 콘크리트믹서트럭, 콘크리트 펌프트럭(자동차로 등록여부와 관계없이 ｢대기환경보전법 시행규칙｣ 별표5 기준에 따른 자동차의 정의를 따름))
-
-○ 2004.12.31. 이전 배출허용기준에 맞게 제작된 지게차 또는 굴착기*** 
-
-( *** Tier-1 이하의 엔진을 탑재한 지게차, 굴착기로 ‘04년 이전 제작된 것이나, 75kW 이상 130kW 미만은 ’05년 이전 제작 또는 75kW 미만은 ‘06년 이전 제작된 건설기
-
-계을 말함)
-
-​○ 지원대상 : ①~⑤호(총중량 3.5톤 미만은 ①~④) 모두 충족 시 신청 가능
-
- ① (등록기간) 접수일 기준 거주지 관할 시군구에 6개월이상 연속등록된 경유 자동차 또는 건설기계
-
-   ※ 자동차등록령 제20조 및 건설기계관리법 제6조제4항에 따라 신규 등록된 차량 등은 재등록 시점부터 6개월이 경과되어야 함
-
- ② (관능검사)「자동차관리법」제43조의2에 따른 관능검사 결과 적합 판정을 받은 자동차 및 건설기계＊(정기검사 유효기간 이내 차량)
-
-  ＊ 도로용 3종 건설기계, 비도로용 지게차 또는 굴착기는 「건설기계관리법」 제13조제1항제2호에 따른 정기검사 결과 적합 판정을 받은 경우
-
-   ※ 자동차관리법 시행규칙 제75조 및 건설기계관리법 시행규칙 제31조의2에 따라 검사 유효기간이 연장된 경우 인정 
-
- ③ (차량상태) 대상차량확인서(차량상태확인) 상 ‘정상가동’판정받은 차량
-
-   ※ 필히 대상자 선정 이후에 성능검사를 실시하여야 함.
-
- ④ (기타) 정부지원을 통해 배출가스 저감장치를 부착했거나 저공해엔진으로 개조한 사실이 없는 자동차 및 건설기계
-
- ⑤ (3.5톤 이상 차량 및 건설기계) 신청일 기준 소유기간 6개월 이상 차량
-
- ※ 환경개선부담금 수시분(폐차 입고일 전일까지 발생한 부담금) 납부를 완료하여야 보조금 지원 가능
-
- ※ 소상공인 추가 지원을 받고자 하는 차량 소유자(공동명의 포함)는 신청일로부터 역산하여 6개월 이상 차량을 연속으로 소유한 경우 인정(총중량 3.5톤 미만 및 3.5톤 
-
-이상 자동차‧건설기계 동일)</small></span><span class="ar">›</span></a><a id="r-gov24-B55370100044" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2182516&amp;bnefType=all&amp;svcId=B55370100044"><span class="dd">상시</span><span class="tx"><b>청년미래적금</b><small>○ 가입대상 : 개인소득 및 가구소득 기준을 모두 충족하는 19~34세 청년
-- (개인소득) 총급여 7,500만원(종합소득 6,300만원) 이하 또는 연매출 3억원 이하
-- (가구소득) 기준중위소득 200% 이하</small></span><span class="ar">›</span></a><a id="r-gov24-PTR000051505" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999053&amp;bnefType=all&amp;svcId=PTR000051505"><span class="dd">상시</span><span class="tx"><b>국비유학생 선발 파견</b><small>○ 국내 4년제 대학 및 이와 동등한 자격을 가진 자로서 해외 석박사 유학을 희망하는 자
-  - 꿈나래 전형(구 저소득층 특별전형)은 기초생활보장 수급자, 차상위계층, 기준중위소득 일정범위 이하의 자, 한부모가족 지원 대상자, 장애인등록자
-  - 기술기능인 전형은 특성화고 또는 마이스터고 졸업자로서 중소기업 1년 이상 재직 경력이 있는 자</small></span><span class="ar">›</span></a><a id="r-gov24-SD0000015536" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=516503&amp;bnefType=all&amp;svcId=SD0000015536"><span class="dd">상시</span><span class="tx"><b>구직급여</b><small>○ 구직급여: 고용보험 적용 사업장에서 경영상 해고 등 비자발적으로 이직한 피보험자로서, 이직일 이전 18개월간 피보험 단위기간 180일 이상* 근무하고, 근로의 의사와 능력이 있음에도 불구하고 실업한 상태에서 적극적으로 재취업 활동을 하는 사람(일용근로자의 경우 수급자격 인정신청일이 속한 달의 직전 달 초일부터 수급자격 인정신청일까지의 근로일 수의 합이 같은 기간 동안의 총 일수의 3분의 1 미만일 것)
-
- * (예술인) 이직일 이전 24개월간 피보험단위기간 9개월 이상(예술인으로서 3개월 이상)
-    (노무제공자) 이직일 이전 24개월간 피보험단위기간 12개월 이상(노무제공자로서 3개월 이상)
-
-○ 훈련연장급여 : 직업 능력 개발이 필요하다고 판단되어 직업안정기관장이 훈련을 지시한 수급자격자에게 훈련을 받는 기간에 구직급여를 연장하여 지원
-○ 개별연장급여 : 취업이 특히 곤란하고 생활이 어려운 수급자 중 대통령령에 따른 지급요건을 충족하는 자에게 최대 60일간 구직급여의 70%를 연장하여 지원
-○ 특별연장급여 : 대량 실업사태 등 대통령령이 정한 사유 발생 시 최대 60일간 구직급여를 연장하여 지원
-
-  * 자영업자, 예술인, 노무제공자는 연장급여가 지원되지 않음</small></span><span class="ar">›</span></a><a id="r-gov24-SD0000016138" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=75100&amp;bnefType=all&amp;svcId=SD0000016138"><span class="dd">상시</span><span class="tx"><b>지역사회서비스</b><small>○ 지원 대상 : 기준 중위소득 140% 이하(단, 지자체 및 서비스에 따라 상이)
- - 소득 예외기준 :  아동･청소년 심리지원사업(기준 중위소득160%이하), 보완대체의사소통기기활용 중재서비스(기준 중위소득 170%이하), 장애인보조기기렌탈･ 비만아동건강관리서비스(소득기준없음)
-※ 시･도 또는 시･군･구에서 소득기준 및 소득구간별 본인 부담금 차등적용 가능
-○ 연령 기준 : 서비스별 상이</small></span><span class="ar">›</span></a><a id="r-gov24-WII000001410" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=575760&amp;bnefType=all&amp;svcId=WII000001410"><span class="dd">상시</span><span class="tx"><b>생계급여</b><small>○ 가구의 소득 인정액이 생계급여 선정 기준 이하로서 생계급여 수급자로 결정된 수급자
-
-○ 단, 타 법령에 의하여 생계급여를 지원받는 아래 사례는 제외
- - 노숙인 자활시설 및 청소년쉼터 또는 한국법무보호공단 시설 거주자
- - 하나원에 재원 중인 북한이탈주민 등 타 법령에 따라 국가 또는 지방자치단체 등으로부터 생계를 보장받는 자
- - 보장시설 수급자는 별도의 급여기준에 따라 지급
-
-아래 소득 인정액 기준 및 부양의무자 기준을 동시에 충족하여야 함
-○  2026년 생계급여 선정 및 급여기준
- - 기준 중위소득 32%
-  · 1인 가구 : 820,556원
-  · 2인 가구 : 1,343,773원
-  · 3인 가구 : 1,714,892원
-  · 4인 가구 : 2,078,316원
-  · 5인 가구 : 2,418,150원
-* 단, 부양의무자의 연 소득 1.3억원(월 소득 1,084만원) 또는 일반재산 12억원을 초과하는 경우 생계급여 대상에서 제외
-
-○ 생계급여액은 생계급여 선정 기준(급여기준)에서 가구의 소득 인정액을 차감한 금액
- - 소득 인정액 = 소득평가액 + 재산의 소득환산액 
-  · 소득평가액 = 실제 소득 - 가구 특성별 지출비용 - 근로소득공제
-  · 재산의 소득환산액 = {(일반/금융 재산의 종류별 가액-기본재산액-부채)+승용차 재산가액} X 재산의 종류별 소득환산율</small></span><span class="ar">›</span></a></details></div></section>
+<main class="wrap">
+<div class="stats"><div class="stat ok"><div class="k">바로 해당</div><div class="v">1<small>건</small></div></div><div class="stat"><div class="k">확인하면 받을 수 있음</div><div class="v">30<small>건</small></div></div><div class="stat"><div class="k">새로 올라옴</div><div class="v">12<small>건</small></div></div><div class="stat"><div class="k">30일 안 마감</div><div class="v">0<small>건</small></div></div></div>
+<h2>분야별로 보기</h2><div class="cats" role="group" aria-label="분야 고르기"><button type="button" class="cat" data-cat="all" aria-pressed="true"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2zM9 3h6v4H9zM8.5 12h7M8.5 16h5"/></svg></div><b>전체</b><span>31건</span></button><button type="button" class="cat" data-cat="고용·창업" aria-pressed="false"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16M11 13v2h2v-2"/></svg></div><b>고용·창업</b><span>8건</span></button><button type="button" class="cat" data-cat="생활안정" aria-pressed="false"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 9l1.8 7 1.7-5 1.7 5 1.8-7M7.5 12h9"/></svg></div><b>생활안정</b><span>7건</span></button><button type="button" class="cat" data-cat="주거·자립" aria-pressed="false"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg></div><b>주거·자립</b><span>6건</span></button><button type="button" class="cat" data-cat="문화·환경" aria-pressed="false"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></svg></div><b>문화·환경</b><span>4건</span></button><button type="button" class="cat" data-cat="etc" aria-pressed="false"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></div><b>그 밖에</b><span>6건</span></button></div>
+<div class="cols"><section aria-label="지원 정책 목록">
+<div class="tabs" role="group" aria-label="보는 순서"><button type="button" class="tab" data-sort="rec" aria-pressed="true">추천 순</button><button type="button" class="tab" data-sort="due" aria-pressed="false">마감 빠른 순</button><button type="button" class="tab" data-sort="new" aria-pressed="false">새로 올라온 것 12</button></div>
+<div id="plist"><article class="pc best" id="p-gov24-149200005023" data-f="고용·창업" data-d="9999" data-n="0" data-i="0">
+<div class="chips"><span class="chip c-ok">AI 판단: 해당</span><span class="chip c-loc">전국</span><span class="chip">고용·창업</span></div>
+<div><h3>청년 국가기술자격시험 응시료 지원</h3><p class="what">만34세 이하 청년 대상 한국산업인력공단이 시행하는 국가기술자격시험 응시료 50%지원</p><p class="who">고용노동부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>왜 해당하나요</b>만 34세 이하 청년이면 응시료 50% 지원</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2116314&amp;bnefType=all&amp;svcId=149200005023" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-134200000045" data-f="etc" data-d="9999" data-n="0" data-i="1">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">보육·교육</span></div>
+<div><h3>평생교육이용권 지원</h3><p class="what">저소득층에게 평생교육시설 강좌를 수강할 수 있는 이용권 제공</p><p class="who">교육부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>수급자·차상위 아니나 지역특화 대상 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=762701&amp;bnefType=all&amp;svcId=134200000045" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-135200000101" data-f="etc" data-d="9999" data-n="1" data-i="2">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">보건·의료</span><span class="chip c-new">NEW</span></div>
+<div><h3>저소득층 금연치료 지원</h3><p class="what">금연치료 프로그램에 참여하는 저소득층에게 진료상담, 금연보조제 구입비용 등을 지원</p><p class="who">보건복지부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>건보료 하위 20% 여부와 금연치료 등록 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=588576&amp;bnefType=all&amp;svcId=135200000101" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-143000000006" data-f="etc" data-d="9999" data-n="0" data-i="3">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">행정·안전</span></div>
+<div><h3>생활발명 발굴 지원(생활발명 코리아)</h3><p class="what">여성이 참여하여 아이디어 창출 교육, 멘토링부터 특허출원까지 지원하는 사업</p><p class="who">지식재산처</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>여성 대상이나 성별 정보가 없음</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=557989&amp;bnefType=all&amp;svcId=143000000006" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-145000000107" data-f="주거·자립" data-d="9999" data-n="0" data-i="4">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">주거·자립</span></div>
+<div><h3>저소득층 에너지효율개선(냉방지원)</h3><p class="what">기후위기에 취약한 에너지이용 소외계층에게 고효율 벽걸이형 에어컨 보급 지원</p><p class="who">기후에너지환경부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>저소득 가구는 지자체 추천·주택 효율 불량 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2102313&amp;bnefType=all&amp;svcId=145000000107" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-148000000007" data-f="문화·환경" data-d="9999" data-n="1" data-i="5">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">문화·환경</span><span class="chip c-new">NEW</span></div>
+<div><h3>운행 자동차 저공해 조치 지원</h3><p class="what">매연 초과 차량 또는 저공해조치 의무화 차량을 대상으로 조기폐치, 저감장치 부착 등 지원</p><p class="who">기후에너지환경부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>대기관리권역 등록 특정경유차 소유 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=558379&amp;bnefType=all&amp;svcId=148000000007" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-148000000040" data-f="문화·환경" data-d="9999" data-n="1" data-i="6">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">문화·환경</span><span class="chip c-new">NEW</span></div>
+<div><h3>낙동강수계 주민지원(일반지원사업)</h3><p class="what">재산상 불이익을 받는 낙동강 상수원관리지역 주민 등에게 소득증대, 편의시설 등의 사업 지원</p><p class="who">기후에너지환경부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>상수원관리지역 토지 소유·실거주 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=591868&amp;bnefType=all&amp;svcId=148000000040" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-149200000135" data-f="고용·창업" data-d="9999" data-n="0" data-i="7">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">고용·창업</span></div>
+<div><h3>한국폴리텍대학 훈련생 훈련장려금등 지원</h3><p class="what">폴리텍대 훈련생인 15세 이상 미취업자에게 교통비 및 훈련장려금 지급</p><p class="who">고용노동부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>폴리텍대학 훈련과정 수강 여부와 출석률 불명</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=744475&amp;bnefType=all&amp;svcId=149200000135" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-149200005001" data-f="고용·창업" data-d="9999" data-n="1" data-i="8">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">고용·창업</span><span class="chip c-new">NEW</span></div>
+<div><h3>직업능력개발수당</h3><p class="what">구직급여 수급자 중 직업능력개발훈련을 받는 수급자에게 수당 지원(1일 10,320원)지급</p><p class="who">고용노동부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>구직급여 수급자격자 여부와 지시 훈련 수강 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999034&amp;bnefType=all&amp;svcId=149200005001" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-149200005002" data-f="고용·창업" data-d="9999" data-n="1" data-i="9">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">고용·창업</span><span class="chip c-new">NEW</span></div>
+<div><h3>광역구직활동비</h3><p class="what">구직급여 수급자 중 거주지에서 25km 이상 떨어진 곳에서 구직활동 시 지원</p><p class="who">고용노동부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>직업안정기관 소개로 25km 밖 구직활동 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999015&amp;bnefType=all&amp;svcId=149200005002" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-149200005007" data-f="고용·창업" data-d="9999" data-n="0" data-i="10">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">고용·창업</span></div>
+<div><h3>국민취업지원제도</h3><p class="what">직업훈련, 일경험, 복지 프로그램 연계 등 취업지원서비스 제공 및 생계안정 지원</p><p class="who">고용노동부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>가구 소득·재산 기준 불명, 현 지원금과 중복 여부 확인</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797786&amp;bnefType=all&amp;svcId=149200005007" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-161300000088" data-f="주거·자립" data-d="9999" data-n="0" data-i="11">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">주거·자립</span></div>
+<div><h3>청년주택드림 청약통장</h3><p class="what">저소득 무주택 청년 대상으로 청약통장에 우대금리 및 비과세 혜택 제공</p><p class="who">국토교통부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>나이·무주택은 맞으나 소득이 있는 자 요건 확인</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999078&amp;bnefType=all&amp;svcId=161300000088" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-161300000099" data-f="생활안정" data-d="9999" data-n="0" data-i="12">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">생활안정</span></div>
+<div><h3>청년월세 지원</h3><p class="what">만19세 ～ 34세 독립거주 무주택 청년에게 월 최대 20만원 임차료 지원</p><p class="who">국토교통부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>나이·별도거주·보증금·월세는 맞으나 제외대상 확인</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=805687&amp;bnefType=all&amp;svcId=161300000099" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-161300000103" data-f="주거·자립" data-d="9999" data-n="0" data-i="13">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">주거·자립</span></div>
+<div><h3>국토교통부 전세보증금반환보증 보증료 지원</h3><p class="what">- 신청인이 기납부한 전세보증금반환보증 보증료에 대해 최대 40만원 한도 내 지원</p><p class="who">국토교통부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>반환보증 가입·보증료 납입 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2126303&amp;bnefType=all&amp;svcId=161300000103" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-161300000104" data-f="생활안정" data-d="9999" data-n="0" data-i="14">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">생활안정</span></div>
+<div><h3>K-패스</h3><p class="what">월 15회 이상 대중교통 이용 시 지출액의 일정비율 환급(1일 최대 2회, 월 최대 60회</p><p class="who">국토교통부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>구미시가 K-패스 참여 지자체인지 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2143816&amp;bnefType=all&amp;svcId=161300000104" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-336000000096" data-f="주거·자립" data-d="9999" data-n="0" data-i="15">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">주거·자립</span></div>
+<div><h3>주거급여 (맞춤형 급여)</h3><p class="what">저소득층 대상으로 주거형태, 소득, 주거비 부담수준을 고려하여 임차료 지원</p><p class="who">국토교통부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>재산 포함 소득인정액 중위 48% 이하 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999076&amp;bnefType=all&amp;svcId=336000000096" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-424000000006" data-f="주거·자립" data-d="9999" data-n="0" data-i="16">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">주거·자립</span></div>
+<div><h3>저소득층 에너지효율개선(난방지원)</h3><p class="what">기후위기에 취약한 에너지이용 소외계층에게 단열·창호·바닥공사 및 고효율 보일러 보급 지원 </p><p class="who">기후에너지환경부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>수급자 아님, 시군구 추천 저소득가구 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=663171&amp;bnefType=all&amp;svcId=424000000006" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-647000000102" data-f="etc" data-d="9999" data-n="0" data-i="17">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">경상북도</span><span class="chip">보육·교육</span></div>
+<div><h3>대학생 학자금 대출이자 지원</h3><p class="what">대학생에게 학자금대출 이자 지원</p><p class="who">경상북도</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>경북·대구 대학 재학·졸업 2년 이내 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000381&amp;bnefType=all&amp;svcId=647000000102" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-647000000180" data-f="고용·창업" data-d="9999" data-n="0" data-i="18">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">경상북도</span><span class="chip">고용·창업</span></div>
+<div><h3>2026년 경북 청년애꿈 수당</h3><p class="what">도내 청년 미취업자와 청년 근로자의 복지지원</p><p class="who">경상북도</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>2025년 말 경북 주민등록 여부·도내 기업 면접 응시 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128536&amp;bnefType=all&amp;svcId=647000000180" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-B41000200042" data-f="주거·자립" data-d="9999" data-n="1" data-i="19">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">주거·자립</span><span class="chip c-new">NEW</span></div>
+<div><h3>송주법 지원사업 신청</h3><p class="what">송ㆍ변전설비 주변지역에 대한 보상 및 지원사업 서비스 신청</p><p class="who">한국전력공사</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>송전선로·변전소 주변지역 거주 여부 불명</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2173627&amp;bnefType=all&amp;svcId=B41000200042" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-B50000400002" data-f="생활안정" data-d="9999" data-n="1" data-i="20">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">생활안정</span><span class="chip c-new">NEW</span></div>
+<div><h3>고속도로 출퇴근 이용차량 할인</h3><p class="what">출퇴근시간 이용차량 고속도로 통행료 감면(시간별 상이)</p><p class="who">한국도로공사</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>하이패스 이용 차량 보유 여부 불명</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000493&amp;bnefType=all&amp;svcId=B50000400002" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-B50000400003" data-f="생활안정" data-d="9999" data-n="1" data-i="21">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">생활안정</span><span class="chip c-new">NEW</span></div>
+<div><h3>통행료 감면(친환경차)</h3><p class="what">친환경차 이용 시 고속도로 통행료 감면</p><p class="who">한국도로공사</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>친환경(전기·수소)차 보유 여부 불명</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001297&amp;bnefType=all&amp;svcId=B50000400003" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-B50000400014" data-f="생활안정" data-d="9999" data-n="1" data-i="22">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">생활안정</span><span class="chip c-new">NEW</span></div>
+<div><h3>고속도로 경차 통행료 할인</h3><p class="what">경차 이용고객 대상으로 고속도로 통행료 50% 감면</p><p class="who">한국도로공사</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>경차 보유 여부 불명</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002155&amp;bnefType=all&amp;svcId=B50000400014" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-B55201400002" data-f="고용·창업" data-d="9999" data-n="0" data-i="23">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">고용·창업</span></div>
+<div><h3>구직자 직업훈련(취업지원) 및 훈련장려금 지급(한국폴리텍대학)</h3><p class="what">전문기술 습득을 위한 직업훈련(취업지원) 및 훈련장려금 지급</p><p class="who">학교법인한국폴리텍</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>15세 이상 구직자이나 과정별 자격·장려금 중복 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002237&amp;bnefType=all&amp;svcId=B55201400002" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-B55258400009" data-f="문화·환경" data-d="9999" data-n="1" data-i="24">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">문화·환경</span><span class="chip c-new">NEW</span></div>
+<div><h3>탄소중립포인트제 에너지 분야</h3><p class="what">참여자에게 전기, 수도, 도시가스 등의 사용량 절감에 따라 포인트 부여 및 인센티브 제공</p><p class="who">기후에너지환경부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>세대주 여부·사용량 5% 이상 절감 여부 불명</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999225&amp;bnefType=all&amp;svcId=B55258400009" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-B55258400207" data-f="문화·환경" data-d="9999" data-n="1" data-i="25">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">문화·환경</span><span class="chip c-new">NEW</span></div>
+<div><h3>조기폐차 지원</h3><p class="what">조기폐차 지원금 상한액 및 지원율에 따라 차등 지급 </p><p class="who">한국환경공단</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>배출가스 4·5등급 차량 보유 여부 불명</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159548&amp;bnefType=all&amp;svcId=B55258400207" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-B55370100044" data-f="생활안정" data-d="9999" data-n="0" data-i="26">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">생활안정</span></div>
+<div><h3>청년미래적금</h3><p class="what">청년층의 기초자산 형성을 지원하는 정책형 적금상품</p><p class="who">서민금융진흥원</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>19~34세 맞음, 가구소득 중위 200% 이하 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2182516&amp;bnefType=all&amp;svcId=B55370100044" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-PTR000051505" data-f="etc" data-d="9999" data-n="0" data-i="27">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">보육·교육</span></div>
+<div><h3>국비유학생 선발 파견</h3><p class="what">국내 4년제 대학 이상 해외 석박사 유학 희망자에게 전형을 거쳐 장학금 및 항공료 지원</p><p class="who">교육부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>4년제 대학 학력과 해외 석박사 유학 희망 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999053&amp;bnefType=all&amp;svcId=PTR000051505" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-SD0000015536" data-f="고용·창업" data-d="9999" data-n="0" data-i="28">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">고용·창업</span></div>
+<div><h3>구직급여</h3><p class="what">비자발적으로 이직한 고용보험 피보험자에게 120~270일간 구직급여 지급</p><p class="who">고용노동부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>비자발적 이직·피보험 180일 이상 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=516503&amp;bnefType=all&amp;svcId=SD0000015536" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-SD0000016138" data-f="etc" data-d="9999" data-n="1" data-i="29">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">보건·의료</span><span class="chip c-new">NEW</span></div>
+<div><h3>지역사회서비스</h3><p class="what">소득 및 연령기준 등에 따라 서비스별로 정부지원금을 차등지원</p><p class="who">보건복지부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>중위소득 140% 이하 및 서비스별 연령 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=75100&amp;bnefType=all&amp;svcId=SD0000016138" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-WII000001410" data-f="생활안정" data-d="9999" data-n="0" data-i="30">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">생활안정</span></div>
+<div><h3>생계급여</h3><p class="what">생활이 어려운 생계급여 수급자에게 현금 지원(가구별 소득 인정액에 따라 차등지원)</p><p class="who">보건복지부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>1인 가구 소득인정액 820,556원 이하 여부 확인</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=575760&amp;bnefType=all&amp;svcId=WII000001410" target="_blank" rel="noopener">신청 방법 보기</a></article><button type="button" class="more" id="pmore" hidden></button><div class="empty" id="pnone" hidden>여기에 해당하는 정책이 없어요.</div></div>
+</section>
+<aside class="side"><div class="box"><h3>마감이 가까운 것</h3><p class="none">마감일이 정해진 지원이 없어요. 모두 언제든 신청할 수 있어요.</p></div>
+<div class="box"><h3>이 페이지 읽는 법</h3><ol class="steps"><li>초록 "해당"은 조건이 다 맞는 지원이에요</li><li>노란 "확인 필요"는 적힌 것만 확인하면 돼요</li><li>"신청 방법 보기"로 정부24 원문에 가요</li></ol></div></aside></div>
 <div class="next"><a href="ai.html">AI 모델 브리핑</a><a href="../index.html">지난 브리핑</a></div>
 </main>
-<footer>전국, 경상북도, 구미시 정책 가운데 내 조건에 맞는 것만 모았고, 마감이 지난 공고는 뺐어요. "원문 확인 필요"는 기관 게시판 글에서 마감일을 읽어 온 정책이라 신청 전에 원문으로 한 번 더 확인해 주세요.<br>"AI 판단"은 Claude가 정책의 대상 조건을 내 조건과 비교해 본 결과예요. 소득·재산처럼 제가 모르는 조건이 있으면 "확인 필요"로 남겨요. AI도 틀릴 수 있으니 신청 전에 원문을 꼭 확인해 주세요. 분명히 해당하지 않는 정책은 목록에서 뺐어요.</footer><script>(function(){var b=document.querySelector('.theme');if(!b)return;var l=document.documentElement.dataset.theme==='light';b.querySelector('.tx').textContent=l?'다크 모드':'라이트 모드';b.querySelector('.ic').textContent=l?'☾':'☀';})();(function(){var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.15}):null;
-[].forEach.call(document.querySelectorAll('.rv'),function(el){io?io.observe(el):el.classList.add('in')});
-setTimeout(function(){[].forEach.call(document.querySelectorAll('.lane'),function(l){l.classList.add('shown')})},250);})();</script><style>
+<footer>전국, 경상북도, 구미시 정책 가운데 조건에 맞는 것만 모았고, 마감이 지난 공고는 뺐어요. "원문 확인 필요"는 기관 게시판 글에서 마감일을 읽어 온 정책이라 신청 전에 원문으로 한 번 더 확인해 주세요.<br>"AI 판단"은 Claude가 정책의 대상 조건을 사이트 주인의 조건과 비교해 본 결과예요. 소득·재산처럼 모르는 조건이 있으면 "확인 필요"로 남겨요. AI도 틀릴 수 있으니 신청 전에 원문을 꼭 확인해 주세요. 분명히 해당하지 않는 정책은 목록에서 뺐어요.</footer><script>(function(){var b=document.querySelector('.theme');if(!b)return;var l=document.documentElement.dataset.theme==='light';b.querySelector('.tx').textContent=l?'다크 모드':'라이트 모드';b.querySelector('.ic').textContent=l?'☾':'☀';})();(function(){
+  var list=document.getElementById('plist');if(!list)return;
+  var cards=[].slice.call(list.querySelectorAll('.pc')),more=document.getElementById('pmore'),none=document.getElementById('pnone');
+  var f='all',sort='rec',show=12;
+  function paint(){
+    var on=cards.filter(function(c){return (f==='all'||c.getAttribute('data-f')===f)&&(sort!=='new'||c.getAttribute('data-n')==='1')});
+    on.sort(function(a,b){return sort==='due'?(a.getAttribute('data-d')-b.getAttribute('data-d'))||(a.getAttribute('data-i')-b.getAttribute('data-i')):a.getAttribute('data-i')-b.getAttribute('data-i')});
+    cards.forEach(function(c){c.hidden=true});
+    on.forEach(function(c,i){c.hidden=i>=show;list.insertBefore(c,more)});
+    more.hidden=on.length<=show;more.textContent='더 보기 ('+(on.length-show)+'건 남음)';
+    none.hidden=on.length>0;
+  }
+  function group(sel,attr,set){var bs=[].slice.call(document.querySelectorAll(sel));bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute(attr));show=12;bs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});paint()})})}
+  group('.cat','data-cat',function(v){f=v});
+  group('.tab','data-sort',function(v){sort=v});
+  more.addEventListener('click',function(){show+=12;paint()});
+  paint();
+})();</script><style>
 #msgr{--m-fg:#F5F5F7;--m-sub:rgba(245,245,247,.68);--m-line:rgba(255,255,255,.14);--m-glass:linear-gradient(160deg,rgba(44,44,58,.78),rgba(22,22,30,.72));--m-edge:rgba(255,255,255,.22);--m-hi:rgba(255,255,255,.28);--m-bot:rgba(255,255,255,.11);--m-card:rgba(255,255,255,.09);--m-num:rgba(0,0,0,.28);--m-shadow:0 30px 70px -20px rgba(0,0,0,.75);--m-glow:.5;
   --m-grad:linear-gradient(135deg,#6E7BFF,#8B5CF6 55%,#C05CF6);--m-orb:conic-gradient(from 210deg,#7B5CFF,#00C2A8,#FF5C8A,#7B5CFF);position:fixed;right:18px;bottom:18px;z-index:900;font-size:15px;line-height:1.5;font-family:inherit}
 html[data-theme=light] #msgr{--m-fg:#191F28;--m-sub:rgba(25,31,40,.66);--m-line:rgba(25,31,40,.1);--m-glass:linear-gradient(160deg,rgba(255,255,255,.9),rgba(246,248,255,.8));--m-edge:rgba(255,255,255,.95);--m-hi:#fff;--m-bot:rgba(255,255,255,.92);--m-card:rgba(255,255,255,.94);--m-num:rgba(110,123,255,.1);--m-shadow:0 30px 60px -24px rgba(40,60,120,.4);--m-glow:.38}
