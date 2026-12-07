@@ -1,6 +1,7 @@
 // 카카오 "나에게 보내기" 처음 연결 (노트북에서 한 번만). 공용 PC에서는 실행하지 않는다.
 // 1) .env 에 KAKAO_REST_API_KEY 를 넣고  2) npm run kakao-login  3) 뜨는 주소로 로그인하면 끝.
 import http from 'node:http';
+import { spawn } from 'node:child_process';
 import { loadEnv } from '../src/util.js';
 import { saveToken } from '../src/kakao.js';
 
@@ -34,4 +35,8 @@ http
     }
     process.exit(0);
   })
-  .listen(port, () => console.log(`이 주소를 브라우저에서 열어 카카오 로그인을 해 주세요:\n${authUrl}`));
+  .listen(port, () => {
+    console.log(`브라우저를 열었어요. 안 열리면 이 주소를 직접 열어 카카오 로그인을 해 주세요:\n${authUrl}`);
+    // Windows 에서는 기본 브라우저로 바로 연다
+    if (process.platform === 'win32') spawn('rundll32', ['url.dll,FileProtocolHandler', authUrl], { detached: true, stdio: 'ignore' }).unref();
+  });
