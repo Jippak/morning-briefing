@@ -275,6 +275,27 @@ html[data-theme=light] #msgr{--m-fg:#191F28;--m-sub:rgba(25,31,40,.66);--m-line:
 #msgr .nums div{border-radius:14px;padding:8px 6px;text-align:center;background:var(--m-num)}
 #msgr .nums b{display:block;font-size:17px;color:var(--m-fg);margin:0;font-weight:700;font-variant-numeric:tabular-nums}
 #msgr .nums span{font-size:11px;color:var(--m-sub)}
+#msgr .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#msgr .hd h4{margin:0!important}
+#msgr .hd em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:99px;background:var(--m-grad);color:#fff}
+#msgr .mod{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;margin-top:6px;background:var(--m-num)}
+#msgr .mod.first{padding:12px;background:linear-gradient(135deg,rgba(110,123,255,.28),rgba(0,194,168,.18));border:1px solid var(--m-edge)}
+#msgr .mod .av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;color:#fff;background:var(--m-grad)}
+#msgr .mod.first .av{width:38px;height:38px;font-size:16px;box-shadow:0 0 14px rgba(123,92,255,.55)}
+#msgr .mod .tx{flex:1;min-width:0}
+#msgr .mod strong{display:block;font-size:14px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#msgr .mod.first strong{font-size:15.5px}
+#msgr .mod .tx span{display:block;font-size:11.5px;color:var(--m-sub)}
+#msgr .mod .pr{flex:none;text-decoration:none;font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:99px;border:1px solid var(--m-line);font-variant-numeric:tabular-nums}
+#msgr .note{display:block;margin-top:8px;font-size:11px;color:var(--m-sub)}
+#msgr .news .item{position:relative;display:block;text-decoration:none;padding:11px 30px 11px 12px;border-radius:14px;margin-top:6px;background:var(--m-num);font-weight:400}
+#msgr .news .item:hover{outline:1px solid var(--m-edge)}
+#msgr .news .src{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+#msgr .news .src u{text-decoration:none;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--m-grad);color:#fff}
+#msgr .news .src span{font-size:11px;color:var(--m-sub)}
+#msgr .news strong{display:block;font-size:14px;line-height:1.45;letter-spacing:-.01em}
+#msgr .news .orig{display:block;margin-top:3px;font-size:11px;color:var(--m-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#msgr .news .ar{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:18px;color:var(--m-sub)}
 #msgr .msg b{display:block;font-size:12px;color:var(--m-sub);font-weight:600;margin-bottom:3px}
 #msgr .msg ul{margin:0;padding:0;list-style:none}
 #msgr .msg li{padding:6px 0;border-top:1px solid var(--m-line)}
@@ -333,15 +354,26 @@ html[data-theme=light] #msgr{--m-fg:#191F28;--m-sub:rgba(25,31,40,.66);--m-line:
     var nums=el('div','nums');
     [[p.total,'살펴본 모델'],[p.count24h,'24시간 새 모델'],[p.usage?p.usage.input+p.usage.output:null,'쓴 토큰']].forEach(function(n){if(n[0]==null)return;var d=el('div');d.appendChild(el('b','',Number(n[0]).toLocaleString('ko-KR')));d.appendChild(el('span','',n[1]));nums.appendChild(d)});
     if(nums.children.length)card.appendChild(nums);push(card);
+    // 가장 최근에 등록된 모델: 첫 줄을 크게, 회사 첫 글자 동그라미와 값 꼬리표 (2026-12-07 다시 그림)
     if((p.newest||[]).length){
-      var box=el('div','msg bot');box.appendChild(el('b','','가장 최근에 등록된 모델'));var ul=el('ul');
-      p.newest.forEach(function(x){var li=el('li','',x.name);li.appendChild(el('span','',x.company+' · '+x.released+' 등록 · 출력 '+usd(x.outputUsd)+' (100만 토큰)'));ul.appendChild(li)});
-      box.appendChild(ul);push(box);
+      var box=el('div','msg bot card mods');var hd=el('div','hd');hd.appendChild(el('h4','','가장 최근에 등록된 모델'));hd.appendChild(el('em','','NEW'));box.appendChild(hd);
+      p.newest.forEach(function(x,i){
+        var row=el('div','mod'+(i?'':' first'));row.appendChild(el('i','av',String(x.company||'?').slice(0,1)));
+        var tx=el('div','tx');tx.appendChild(el('strong','',x.name));tx.appendChild(el('span','',x.company+' · '+x.released+' 등록'));row.appendChild(tx);
+        row.appendChild(el('u','pr','출력 '+usd(x.outputUsd)));box.appendChild(row);
+      });
+      box.appendChild(el('small','note','값은 100만 토큰 기준이에요'));push(box);
     }
+    // 최근 공식 소식: 한국어로 옮긴 한 줄(ko)이 있으면 그것을, 없으면 원래 제목을 보여 준다
     if((p.news||[]).length){
-      var nb=el('div','msg bot');nb.appendChild(el('b','','최근 공식 소식'));var nl=el('ul');
-      p.news.forEach(function(x){var li=el('li'),a=el('a','',x.title);if(/^https:/.test(x.link)){a.href=x.link;a.target='_blank';a.rel='noopener'}li.appendChild(a);li.appendChild(el('span','',x.source||''));nl.appendChild(li)});
-      nb.appendChild(nl);push(nb);
+      var nb=el('div','msg bot card news');nb.appendChild(el('h4','','최근 공식 소식'));
+      p.news.forEach(function(x){
+        var a=el('a','item');if(String(x.link||'').indexOf('https:')===0){a.href=x.link;a.target='_blank';a.rel='noopener'}
+        var top=el('div','src');top.appendChild(el('u','',x.source||'소식'));if(x.date)top.appendChild(el('span','',String(x.date).slice(5,10).replace('-','.')));a.appendChild(top);
+        a.appendChild(el('strong','',x.ko||x.title));if(x.ko)a.appendChild(el('span','orig',x.title));
+        a.appendChild(el('i','ar','›'));nb.appendChild(a);
+      });
+      push(nb);
     }
     var u=p.usage;
     push(el('div','msg bot use',u?'Claude가 정리했어요 · 입력 '+u.input.toLocaleString('ko-KR')+' · 출력 '+u.output.toLocaleString('ko-KR')+' 토큰 · '+(u.ms/1000).toFixed(1)+'초 · API 환산 $'+u.costUsd.toFixed(4)+' (구독이라 실제 결제는 없어요)':'이번에는 AI 없이 규칙으로 정리했어요.'));
