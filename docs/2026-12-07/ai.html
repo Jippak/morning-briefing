@@ -124,6 +124,9 @@ html[data-theme=light] .grad{background:linear-gradient(90deg,#C8643F,#D97757 30
 .g-tasks div{display:flex;flex-wrap:wrap;gap:8px}
 .g-tasks a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:600;font-size:.95rem}
 .g-tasks a:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.g-label{margin:clamp(26px,5vh,44px) 0 10px;padding-top:18px;border-top:1px solid var(--line);font-size:.95rem;font-weight:700;color:var(--fg)}
+.g-label span{font-weight:500;color:var(--sub);margin-left:8px;font-size:.85rem}
+.glance .trio{margin-top:0}
 .g-calm{margin:14px 0 0;font-size:clamp(1rem,2vw,1.2rem);color:var(--sum);max-width:34em;line-height:1.6}
 .glance .card .s{white-space:normal;overflow:visible;line-height:1.45}
 @media (max-width:640px){.glance .cards{grid-template-columns:1fr}.glance .card .v{font-size:1.25rem}.glance .card .s{font-size:.85rem}.nav .size{display:none}.nav span{gap:10px;font-size:.76rem;white-space:nowrap}.nav b{font-size:.92rem;white-space:nowrap}}
@@ -191,10 +194,11 @@ footer .in{max-width:1000px;margin:0 auto}
   <p class="g-calm">어제 이후 새로 나온 모델도, 값이 바뀐 모델도 없어요. 지금 쓰기 좋은 모델은 아래에서 바로 골라 보세요.</p>
   <div class="g-tasks"><p>무슨 일에 쓰려고 하나요? 누르면 맞는 AI를 바로 알려 드려요.</p><div><a href="#ask" data-go-task="coding">코딩</a><a href="#ask" data-go-task="writing">글쓰기</a><a href="#ask" data-go-task="study">공부·어려운 질문</a><a href="#ask" data-go-task="research">자료 조사</a><a href="#ask" data-go-task="summary">요약·번역</a><a href="#ask" data-go-task="daily">가벼운 질문</a></div></div>
   <div class="cards">
-    <div class="card"><div class="k">가장 좋은 모델</div><div class="v"><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Claude Fable 5.2</div><div class="s">성능 종합 점수가 가장 높아요</div></div>
     <div class="card"><div class="k">가장 최근에 나온 모델</div><div class="v"><svg class="mk" aria-hidden="true"><use href="#lg-mistral"/></svg>Pixtral Large 2502</div><div class="s">11월 20일 등록</div></div>
     <div class="card"><div class="k">가성비 좋은 모델</div><div class="v"><svg class="mk" aria-hidden="true"><use href="#lg-google"/></svg>Gemini 4 Hydrogen</div><div class="s">성능은 1위의 83%인데 값은 약 5분의 1이에요</div></div>
+    <div class="card"><div class="k">가장 좋은 모델</div><div class="v"><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Claude Fable 5.2</div><div class="s">성능 종합 점수가 가장 높아요</div></div>
   </div>
+  <p class="g-label">회사별로 가장 새로운 모델 <span>Claude · GPT · Gemini</span></p>
   <div class="trio"><a class="t-anthropic" href="#tiles"><span class="badge"><svg class="lg" aria-hidden="true"><use href="#lg-anthropic"/></svg></span><span style="min-width:0"><b>Claude Fable 5.2</b><small>11월 9일 등록</small></span></a><a class="t-openai" href="#tiles"><span class="badge"><svg class="lg" aria-hidden="true"><use href="#lg-openai"/></svg></span><span style="min-width:0"><b>GPT-6.2 Astra Pro</b><small>11월 17일 등록</small></span></a><a class="t-google" href="#tiles"><span class="badge"><svg class="lg" aria-hidden="true"><use href="#lg-google"/></svg></span><span style="min-width:0"><b>Gemini 4 Neon</b><small>11월 18일 등록</small></span></a></div>
   <a class="more" href="#more">자세히 보기 ↓</a>
   <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-go-task]');if(!a)return;var b=document.querySelector('#ask [data-task="'+a.getAttribute('data-go-task')+'"]');if(b)b.click()})</script>
@@ -205,7 +209,7 @@ footer .in{max-width:1000px;margin:0 auto}
   <p class="lead">어제 브리핑 이후 새로 등록된 모델은 없어요. 아래에서 최근 7일 동안 나온 모델과 주요 모델의 오늘 가격을 볼 수 있어요.</p></div>
   <div class="scroll-hint">아래로 내려 보세요</div></div></section>
 
-<section class="stage facts" data-stage><div class="pin"><div class="fact"><p class="eyebrow">가장 좋은 모델</p><div class="who"><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Claude Fable 5.2</div><div class="price">성능 1위</div><div class="won">성능 종합 점수가 가장 높아요</div></div><div class="fact"><p class="eyebrow">가장 최근에 등록된 모델</p><div class="who"><svg class="mk" aria-hidden="true"><use href="#lg-mistral"/></svg>Pixtral Large 2502</div><div class="price">11월 20일</div><div class="won">Mistral가 새로 내놓았어요</div></div><div class="fact"><p class="eyebrow">가성비 좋은 모델</p><div class="who"><svg class="mk" aria-hidden="true"><use href="#lg-google"/></svg>Gemini 4 Hydrogen</div><div class="price">가성비 1위</div><div class="won">성능은 1위의 83%인데 값은 약 5분의 1이에요</div></div><div class="dots"><i></i><i></i><i></i></div></div></section>
+<section class="stage facts" data-stage><div class="pin"><div class="fact"><p class="eyebrow">가장 최근에 등록된 모델</p><div class="who"><svg class="mk" aria-hidden="true"><use href="#lg-mistral"/></svg>Pixtral Large 2502</div><div class="price">11월 20일</div><div class="won">Mistral가 새로 내놓았어요</div></div><div class="fact"><p class="eyebrow">가성비 좋은 모델</p><div class="who"><svg class="mk" aria-hidden="true"><use href="#lg-google"/></svg>Gemini 4 Hydrogen</div><div class="price">가성비 1위</div><div class="won">성능은 1위의 83%인데 값은 약 5분의 1이에요</div></div><div class="fact"><p class="eyebrow">가장 좋은 모델</p><div class="who"><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Claude Fable 5.2</div><div class="price">성능 1위</div><div class="won">성능 종합 점수가 가장 높아요</div></div><div class="dots"><i></i><i></i><i></i></div></div></section>
 
 <section class="light" id="tiles"><div class="sec center">
   <p class="eyebrow rv">Claude, GPT, Gemini</p><h2 class="big rv d1">3사의 가장 새로운 모델.</h2>
