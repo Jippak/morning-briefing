@@ -205,12 +205,23 @@ try {
   publish();
   // --no-send: 화면만 만들어 보고 카톡은 보내지 않는다(시험용). 보낸 날짜도 적지 않는다.
   if (!args.has('--no-send')) {
-    await sendToMe(ai);
-    await sendToMe(policy);
+    // 카톡이 막혀도(연결 만료 등) 디스코드에는 보낸다. 카톡 문제는 디스코드로 알리고, 맨 끝에서 실패로 남긴다
+    let kakaoError = null;
+    try {
+      await sendToMe(ai);
+      await sendToMe(policy);
+    } catch (e) {
+      kakaoError = e;
+      console.log(e.message);
+    }
     // 디스코드 서버에도 올린다. 디스코드가 막혀도 카톡 발송 기록은 그대로 남긴다
     await sendDiscord({ content: `${day.label} 아침 브리핑이에요.`, embeds: [ai, policy].map((b) => embed({ title: b.title, url: b.url, lines: String(b.body).split('\n') })) }).catch((e) => console.log(e.message));
     // Claude가 막힌 날은 규칙 요약으로 보낸 뒤, 이유를 따로 한 번 알린다
     if (aiProblem()) await sendToMe({ title: '[아침 브리핑] AI가 답하지 못했어요', body: aiProblem() + ' 오늘 브리핑은 AI 없이 만들었어요.', url: pageUrl('index.html') }).catch(() => {});
+    if (kakaoError) {
+      await sendDiscord({ content: `카카오톡으로는 보내지 못했어요: ${kakaoError.message}` }).catch(() => {});
+      throw kakaoError;
+    }
     state.lastSent = day.date;
     saveState();
   }
