@@ -2,7 +2,27 @@
 // 디스코드로 로그인(수파베이스)한 뒤 "지금 소식 받기"를 누르면, 방금 확인한 AI 모델 소식이 이 창에 메시지로 도착한다.
 // 같은 소식이 디스코드 서버에도 간다. 누르는 간격과 하루 횟수는 수파베이스 함수가 제한한다.
 // 설정(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)이 없으면 아무것도 그리지 않는다. 두 값은 공개되어도 되는 값이다.
-import { esc } from './util.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import { esc, ROOT } from './util.js';
+
+// 메신저가 쓰는 회사 로고 그림. 메신저는 모든 페이지에 뜨므로 로고도 메신저가 직접 들고 다닌다
+// (2026-12-07: AI 페이지의 그림을 빌려 썼더니 지원 정책·지원금 찾기 페이지에서는 로고가 안 나왔다)
+const LOGOS = { anthropic: 'claude-color', openai: 'openai', google: 'gemini-color', meta: 'meta-color', xai: 'xai', mistral: 'mistral-color', deepseek: 'deepseek-color' };
+function logoSprite() {
+  const parts = Object.entries(LOGOS).map(([id, file]) => {
+    const p = path.join(ROOT, 'src', 'logos', file + '.svg');
+    if (!fs.existsSync(p)) return '';
+    const svg = fs.readFileSync(p, 'utf8').trim();
+    const open = (svg.match(/^<svg[^>]*>/) || [''])[0];
+    if (!open) return '';
+    const attr = (n) => (open.match(new RegExp(n + '="([^"]*)"')) || [])[1];
+    const inner = svg.slice(open.length).replace(/<[/]svg>s*$/, '').replace(/<title>.*?<[/]title>/, '');
+    const g = [attr('fill') && 'fill="' + attr('fill') + '"', attr('fill-rule') && 'fill-rule="' + attr('fill-rule') + '"'].filter(Boolean).join(' ');
+    return '<symbol id="mlg-' + id + '" viewBox="' + (attr('viewBox') || '0 0 24 24') + '"><g ' + g + '>' + inner + '</g></symbol>';
+  });
+  return '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + parts.join('') + '</svg>';
+}
 
 const CSS = `
 #msgr{--m-fg:#F5F5F7;--m-sub:rgba(245,245,247,.68);--m-line:rgba(255,255,255,.14);--m-glass:linear-gradient(160deg,rgba(44,44,58,.78),rgba(22,22,30,.72));--m-edge:rgba(255,255,255,.22);--m-hi:rgba(255,255,255,.28);--m-bot:rgba(255,255,255,.11);--m-card:rgba(255,255,255,.09);--m-num:rgba(0,0,0,.28);--m-shadow:0 30px 70px -20px rgba(0,0,0,.75);--m-glow:.5;
@@ -108,10 +128,10 @@ const SCRIPT = `
   function hm(iso){var d=new Date(iso);return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
   function usd(v){return v===0?'무료':'$'+(v<1?v.toFixed(3):v.toFixed(2))}
   function nameOf(u){var m=u.user_metadata||{};return (m.custom_claims&&m.custom_claims.global_name)||m.full_name||m.name||'디스코드 사용자'}
-  // 회사 로고 동그라미: 페이지에 로고 그림(AI 페이지의 #lg-회사)이 있으면 그것을, 없으면 회사 첫 글자를 넣는다
+  // 회사 로고 동그라미: 메신저가 함께 실어 온 로고 그림(#mlg-회사)이 있으면 그것을, 없으면 회사 첫 글자를 넣는다
   var LG={Anthropic:'anthropic',OpenAI:'openai',Google:'google',Meta:'meta',xAI:'xai',Mistral:'mistral',DeepSeek:'deepseek'};
   function avatar(company){
-    var id=LG[company]?'lg-'+LG[company]:'';
+    var id=LG[company]?'mlg-'+LG[company]:'';
     if(!id||!document.getElementById(id))return el('i','av',String(company||'?').slice(0,1));
     var box=el('i','av logo'),NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),use=document.createElementNS(NS,'use');
     use.setAttribute('href','#'+id);svg.setAttribute('aria-hidden','true');svg.appendChild(use);box.appendChild(svg);return box;
@@ -272,7 +292,7 @@ export function messenger() {
   const invite = (process.env.DISCORD_INVITE_URL || '').trim();
   const json = JSON.stringify({ url, key, cooldown: 90 }).split('<').join(String.fromCharCode(92) + 'u003c');
   return `<style>${CSS}</style>
-<div id="msgr">
+${logoSprite()}<div id="msgr">
   <div class="wrap" hidden><section class="panel" role="dialog" aria-label="브리핑 메신저">
     <div class="head"><div class="who"><b>브리핑 메신저</b><small></small></div><button type="button" class="x" aria-label="메신저 닫기">×</button></div>
     <div class="log" role="log" aria-live="polite"></div>
