@@ -4,7 +4,7 @@ name: morning-briefing
 
 on:
   schedule:
-    - cron: '5 0 * * *' # 한국 시각 오전 9시 5분 (GitHub 사정으로 조금 늦을 수 있음)
+    - cron: '15 23 * * *' # 한국 시각 오전 8시 15분에 출발. GitHub가 보통 50분쯤 늦게 돌려서(12-06, 12-07 실제 기록) 9시 무렵에 도착한다
   workflow_dispatch:
     inputs:
       mode:
