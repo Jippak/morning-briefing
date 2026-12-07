@@ -142,7 +142,7 @@ const SCRIPT = `
   $('.out').addEventListener('click',function(){if(sb)sb.auth.signOut().then(function(){user=null;greeted=false;bot('로그아웃했어요.');paint()})});
   bot('안녕하세요, 아침 브리핑이에요. 디스코드로 로그인하고 버튼을 누르면, 방금 확인한 AI 모델 소식을 이 창과 디스코드로 보내 드려요.');
   var saved=null;try{saved=sessionStorage.getItem('msgr-open')}catch(e){}
-  open(saved?saved==='1':window.innerWidth>=900);
+  open(saved?saved==='1':window.innerWidth>=900&&!window.MSGR_START_CLOSED);
   if(!window.supabase){bot('연결 도구를 불러오지 못했어요. 새로 고침해 주세요.');go.disabled=true;return}
   sb=window.supabase.createClient(C.url,C.key);
   sb.auth.onAuthStateChange(function(ev,session){setTimeout(function(){signed(session?session.user:null)},0)});

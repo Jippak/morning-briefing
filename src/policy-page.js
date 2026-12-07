@@ -198,7 +198,7 @@ ${d.fresh.length > CARD_MAX ? `<p class="more-note">나머지 ${d.fresh.length -
 
   const html = `<!DOCTYPE html><html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>지원 정책 브리핑 ${esc(day.date)}</title>${THEME_HEAD}<style>${CSS}</style></head><body>
-<nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="../index.html" style="text-decoration:none">아침 브리핑</a></b><span><a href="ai.html">AI 모델</a><a href="policy.html" class="on">지원 정책</a><a href="../index.html">지난 브리핑</a>${SIZE_BTN}${THEME_BTN}</span></div></nav>
+<nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="../index.html" style="text-decoration:none">아침 브리핑</a></b><span><a href="ai.html">AI 모델</a><a href="policy.html" class="on">지원 정책</a><a href="../find.html">지원금 찾기</a><a href="../index.html">지난 브리핑</a>${SIZE_BTN}${THEME_BTN}</span></div></nav>
 ${body}<script>${THEME_FIX}${SCRIPT}</script>${messenger()}</body></html>`;
   const file = path.join(DOCS, day.date, 'policy.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });

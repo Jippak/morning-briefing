@@ -18,6 +18,7 @@ import { getRecommendations } from './recommend.js';
 import { sendDiscord, embed } from './discord.js';
 import { sendToMe } from './kakao.js';
 import { renderAi, renderPolicy, renderIndex, DOCS, logoPng, logosPng } from './pages.js';
+import { buildFinder } from './finder.js';
 import { CARD_MAX } from './policy-page.js';
 
 loadEnv();
@@ -202,6 +203,8 @@ try {
   const policy = await policyBriefing();
   const ai = await aiBriefing();
   renderIndex();
+  // 누구나 자기 조건으로 찾는 '지원금 찾기' 페이지. 못 만들어도 브리핑은 계속한다
+  if (!args.has('--demo')) await buildFinder({ docs: DOCS, date: day.date, log: (m) => console.log(m) }).catch((e) => console.log('지원금 찾기를 만들지 못했어요: ' + e.message));
   publish();
   // --no-send: 화면만 만들어 보고 카톡은 보내지 않는다(시험용). 보낸 날짜도 적지 않는다.
   if (!args.has('--no-send')) {
