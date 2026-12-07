@@ -40,7 +40,8 @@ const PROMPT = (d) => `너는 AI 모델 소식을 알려 주는 도우미다. �
 규칙: 자료에 있는 사실만 쓴다. 숫자를 지어내지 않는다. 가격은 100만 토큰당 달러다.
 한국어로 정확히 세 줄을 쓴다. 한 줄은 70자 이내, "~요"로 끝나는 쉬운 문장으로 쓴다.
 1줄: 최근 24시간에 새 모델이 있었는지. 2줄: 가장 최근 모델이 무엇이고 값이 얼마인지. 3줄: 최근 소식 가운데 가장 눈에 띄는 것(없으면 최근 7일 흐름).
-답은 JSON 하나로만: {"lines":["...","...","..."]}
+그리고 자료의 news 에 있는 영어 제목을 순서대로 하나씩, 쉬운 한국어 한 줄(45자 이내, "~요"로 끝나지 않아도 됨, 제목에 없는 내용은 보태지 않음)로 옮겨 ko 에 담는다. news 가 비어 있으면 ko 는 빈 배열이다.
+답은 JSON 하나로만: {"lines":["...","...","..."],"ko":["..."]}
 
 자료: ${JSON.stringify(d)}`;
 
@@ -51,6 +52,19 @@ export function parseLines(raw) {
   try {
     const lines = (JSON.parse(s.slice(a, b + 1)).lines || []).map((l) => String(l).split(/\s+/).join(' ').trim().slice(0, 120)).filter(Boolean).slice(0, 3);
     return lines.length === 3 ? lines : null;
+  } catch {
+    return null;
+  }
+}
+
+// AI 답에서 소식 제목의 한국어 한 줄을 꺼낸다. 개수가 소식 수와 다르면 쓰지 않는다(다른 소식에 붙는 일을 막는다)
+export function parseKo(raw, n) {
+  const s = String(raw || '');
+  const a = s.indexOf('{'), b = s.lastIndexOf('}');
+  if (a < 0 || b <= a || !n) return null;
+  try {
+    const ko = (JSON.parse(s.slice(a, b + 1)).ko || []).map((l) => String(l).split(/\s+/).join(' ').trim().slice(0, 80));
+    return ko.length === n && ko.every(Boolean) ? ko : null;
   } catch {
     return null;
   }
@@ -71,6 +85,8 @@ async function main() {
     let got = null;
     try { got = await askLlmFull(PROMPT(d), { model, timeout: 120000 }); } catch (e) { console.log('AI 건너뜀:', e.message); }
     const lines = (got && parseLines(got.text)) || ruleLines(d);
+    const ko = got && parseKo(got.text, d.news.length);
+    if (ko) d.news = d.news.map((n, i) => ({ ...n, ko: ko[i] }));
     const usage = got ? { input: got.input, output: got.output, ms: got.ms, costUsd: got.costUsd, model: got.model || model } : null;
     const page = (process.env.PAGES_BASE_URL || '').replace(/[/]$/, '');
     let discord = false;

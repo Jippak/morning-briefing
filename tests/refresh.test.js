@@ -28,3 +28,11 @@ test('embed: 긴 글은 자르고 줄을 이어 붙인다', () => {
   assert.equal(e.description, '가\n나');
   assert.equal(e.fields[0].value, '-');
 });
+
+test('소식 제목의 한국어 한 줄은 개수가 맞을 때만 쓴다', async () => {
+  const { parseKo } = await import('../scripts/refresh-live.js');
+  assert.deepEqual(parseKo('{"lines":["a","b","c"],"ko":["첫 소식","둘째  소식"]}', 2), ['첫 소식', '둘째 소식']);
+  assert.equal(parseKo('{"lines":[],"ko":["하나"]}', 2), null);
+  assert.equal(parseKo('엉뚱한 답', 2), null);
+  assert.equal(parseKo('{"ko":[]}', 0), null);
+});
