@@ -1,55 +1,86 @@
-# 아침 브리핑 에이전트 (MVP)
+# 아침 브리핑 에이전트: AI 모델 소식과 맞춤 지원 정책
 
-매일 오전 9시에 두 가지 브리핑을 만들어 웹 페이지에 올리고, 디스코드 서버 채널로 알린다. 주인은 덤으로 카카오톡 "나에게 보내기"로도 받을 수 있다(`카카오 다시 로그인.bat`으로 한 번 연결했을 때만. 연결이 없거나 막혀도 브리핑은 그대로 나간다).
+매일 아침 두 가지 소식을 대신 찾아 정리해 웹 페이지에 올리고, 디스코드로 알려 주는 AI 에이전트다.
 
-1. **AI 모델 브리핑**: 새로 나온 대화형 AI 모델의 가격(달러 + 원화)과 성능 점수를 표로 정리한다. Claude, GPT, Gemini를 맨 앞에 둔다.
-2. **지원 정책 브리핑**: 전국, 경상북도, 구미시 정책 가운데 내 조건에 맞는 것을 모은다. 마감이 지난 공고는 빼고, 마감 3일 전에는 다시 알린다.
+- 웹 사이트: https://jippak.github.io/morning-briefing/now.html
+- 소스 코드: https://github.com/Jippak/morning-briefing
 
-디스코드에는 세 줄 요약과 링크만 간다. 전체 표는 GitHub Pages(`docs` 폴더)에서 본다. 지난 브리핑은 날짜별 목록에 모두 남는다.
+## 무엇을 하나
+
+1. **AI 모델 브리핑** (`docs/날짜/ai.html`)
+   - 가장 최근에 나온 모델, 가성비 좋은 모델, 가장 좋은 모델을 첫 화면에 보여 준다.
+   - "무슨 일에 어떤 AI를 쓸까": 일상 질문, 글쓰기, 요약·번역, 이미지 생성, 공부, 자료 조사, 코딩 가운데 하나를 누르면 쓸 모델과 이유가 나온다. 모델은 매일 아침 Claude가 그날의 표를 보고 고른다.
+   - 주요 모델의 가격(달러와 원화)과 성능 점수 표.
+2. **맞춤 지원 정책 브리핑** (`docs/날짜/policy.html`)
+   - 정부24(보조금24) 정책을 조건표로 먼저 거르고, Claude가 내 조건과 하나씩 비교해 "해당 / 확인 필요 / 해당 안 됨"으로 나눈다.
+   - 카드마다 "확인할 것" 한 줄이 붙는다.
+3. **지원금 찾기** (`docs/find.html`)
+   - 누구나 사는 곳, 나이, 결혼, 자녀, 하는 일을 고르면 맞는 지원금이 바로 걸러진다. 고른 조건은 방문자 기기에만 저장된다.
+4. **브리핑 메신저와 디스코드 로그인**
+   - 디스코드 계정으로 로그인한 뒤 "지금 소식 받기"를 누르면 그 순간의 AI 소식이 메신저와 디스코드 채널로 온다.
+5. **알림**
+   - 매일 아침 디스코드 채널에 요약과 링크가 간다. 주인은 카카오톡 "나에게 보내기"로도 받을 수 있다(선택).
+
+## 어떻게 돌아가나
+
+서버가 따로 없다.
+
+- 예약 실행: GitHub Actions (`.github/workflows/briefing.yml`, 매일 아침)
+- 웹 페이지: GitHub Pages (`docs` 폴더)
+- AI: Claude Code 구독을 명령줄(`claude -p`)로 부른다. 유료 API 키를 쓰지 않는다.
+- 로그인과 실시간 요청: Supabase (디스코드 로그인, 요청 기록 표, Edge Function)
+- 실시간 "지금 소식 받기": 브라우저 → Supabase 함수(로그인·횟수 확인) → GitHub Actions(`refresh.yml`) → Claude 요약 → Supabase 표 → 브라우저
+
+## 폴더 안내
+
+| 위치 | 내용 |
+| --- | --- |
+| `src/run.js` | 아침 브리핑 전체 흐름(자료 모으기 → AI 판단 → 페이지 만들기 → 알림) |
+| `src/sources/` | 자료 출처(모델 목록, 회사 소식, 성능 점수, 환율, 정책, 지역 게시판) |
+| `src/judge.js` | Claude가 정책을 내 조건과 비교해 판정 |
+| `src/recommend.js`, `src/ask-section.js` | 일마다 쓸 모델 고르기와 그 화면 |
+| `src/pages.js`, `src/policy-page.js` | AI 모델 페이지, 지원 정책 페이지 |
+| `src/finder.js`, `src/finder-client.js` | 지원금 찾기 페이지와 방문자 쪽에서 거르는 코드 |
+| `src/messenger.js` | 브리핑 메신저, 위쪽 메뉴의 로그인 |
+| `src/discord.js`, `src/kakao.js` | 알림 보내기 |
+| `scripts/refresh-live.js` | "지금 소식 받기"가 GitHub에서 실행하는 코드 |
+| `scripts/state.js` | GitHub에서 쓰는 상태 값을 암호화해 보관 |
+| `supabase/` | 요청 기록 표(행 단위 보안)와 Edge Function |
+| `tests/` | 자동 검사 42개 |
+| `docs/` | 만들어진 웹 페이지(제출 시점의 결과물) |
+| `*.bat` | 설정을 도와주는 더블클릭용 파일 |
 
 ## 바로 시험하기 (키 없이)
+
+Node.js 20 이상만 있으면 된다. 따로 설치할 패키지는 없다.
 
 ```
 npm run demo
 ```
 
-이렇게 돌리면 다음처럼 동작한다.
-- 디스코드로 보내는 대신 `outbox` 폴더에 메시지를 글로 남긴다.
-- 정책은 [예시] 가짜 자료를 쓴다.
-- 결과 페이지는 `docs\날짜\ai.html`, `docs\날짜\policy.html`에 생긴다.
+- 알림을 보내지 않고 `outbox` 폴더에 메시지를 글로 남긴다.
+- 정책은 [예시] 가짜 자료를 쓰고, AI 대신 규칙으로 정리한다.
+- 결과 페이지가 `docs\날짜\ai.html`, `docs\날짜\policy.html`에 생긴다.
 
-## 노트북에서 실제로 켜기
+자동 검사는 이렇게 돌린다.
 
-1. `.env.example`을 복사해 `.env`로 바꾸고 아래 값을 넣는다.
-   - `AI=claude` (이 PC에 Claude Code가 구독으로 로그인되어 있어야 한다. 따로 넣을 키는 없다)
-   - AI 모델은 기본이 Opus 5.5다. `모델 바꾸기.bat`을 더블클릭하면 Opus, Sonnet, Haiku 가운데 고를 수 있다.
-   - 디스코드 채널 웹후크 주소 (`DISCORD_WEBHOOK_URL`)
-   - 공공데이터포털 키
-   - GitHub Pages 주소
+```
+node --test tests/
+```
+
+## 실제로 켜기
+
+1. `.env.example`을 복사해 `.env`로 바꾸고 값을 넣는다(디스코드 웹후크 주소, 공공데이터포털 키, 성능 점수 키, GitHub Pages 주소 등). AI는 이 PC에 로그인된 Claude Code 구독을 쓴다.
 2. `profile.example.json`을 복사해 `profile.json`으로 바꾸고 내 조건을 적는다.
-3. 디스코드 서버의 채널 설정에서 웹후크를 만들고 그 주소를 `.env`에 넣는다. 누구나 쓰는 "지원금 찾기"(`docs/find.html`)와 메신저는 로그인 없이 또는 디스코드 로그인만으로 쓴다.
-4. GitHub 저장소를 연결하고 Pages를 `docs` 폴더로 켠 뒤, `.env`의 `PUBLISH`를 `1`로 바꾼다.
-5. PowerShell에서 `scripts\install-schedule-laptop.ps1`을 실행한다. 매일 9시와 노트북에 로그인할 때 실행되도록 등록된다.
+3. `노트북 없이 돌리기 준비.bat`을 더블클릭하면 GitHub 로그인, 키 옮기기, Claude 토큰 넣기를 차례로 한다. 키는 저장소의 Secrets에 들어가고 코드나 기록에는 남지 않는다.
+4. GitHub 저장소의 Actions 탭에서 `test`로 한 번 돌려 본다(알림은 보내지 않는다).
 
-`.env`, `profile.json`, `data` 폴더는 GitHub와 zip에 들어가지 않는다.
+`.env`, `profile.json`, `data` 폴더는 GitHub와 압축 파일에 들어가지 않는다.
 
-## 출처
+## 자료 출처
 
-- 모델 목록·가격: OpenRouter 공개 모델 목록 (키 필요 없음)
-- 공식 소식: OpenAI, Google, Google DeepMind RSS. Anthropic은 RSS가 없어서 모델 목록으로 대신 잡는다.
-- 환율: open.er-api.com (키 필요 없음)
-- 성능 점수: Artificial Analysis (무료 키, 아직 연결 전)
-- 정책: 공공데이터포털 보조금24 (키 필요), 구미시청·경상북도청 고시공고 게시판 (최근 14일, 사람이 신청하는 공고만 골라 "원문 확인 필요"로 표시)
-
-## 노트북 없이 돌리기 (GitHub Actions)
-
-노트북을 꺼 두어도 GitHub가 매일 아침 브리핑을 만들게 할 수 있다.
-
-1. `노트북 없이 돌리기 준비.bat`을 더블클릭한다. GitHub 로그인, 키 옮기기, Claude 토큰 넣기를 차례로 한다.
-   - 키는 저장소의 Secrets(비밀 칸)에 들어가고, 코드나 기록에는 남지 않는다.
-   - 보낸 기록, 내 조건(`profile.json`)은 암호로 잠근 `state.enc` 한 파일로 `state` 가지에 올라간다. 암호(`STATE_KEY`)는 `.env`와 Secrets에만 있다.
-2. GitHub 저장소의 Actions 탭에서 `morning-briefing`을 골라 `test`로 한 번 돌려 본다. 알림은 보내지 않는다.
-3. 잘 되면 `.github/workflows/briefing.yml`의 `schedule` 두 줄을 켜고, 노트북의 `아침 브리핑 켜기.bat` 창은 닫는다. 둘 다 켜 두면 알림이 두 번 간다.
-
-AI는 Claude 구독으로 만든 토큰(`claude setup-token`)을 쓴다. 토큰은 1년쯤 뒤에 끝나므로 그때 `Claude 토큰 넣기.bat`을 다시 돌린다.
-내 조건을 바꾼 뒤에는 `npm run cloud-push`로 보관함을 다시 올린다.
+- 모델 목록·가격: OpenRouter 공개 모델 목록
+- 성능 점수: Artificial Analysis(종합), Epoch AI(추론·코딩·지식), 회사 발표 점수(표시를 붙임)
+- 공식 소식: OpenAI, Google, Google DeepMind RSS
+- 환율: open.er-api.com
+- 정책: 공공데이터포털 "대한민국 공공서비스(혜택) 정보"(보조금24)의 정책 목록과 지원 조건표, 구미시청·경상북도청 고시공고 게시판
