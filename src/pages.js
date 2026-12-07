@@ -170,18 +170,37 @@ html[data-theme=light] .grad{background:linear-gradient(90deg,#C8643F,#D97757 30
 .news a{font-size:clamp(1.1rem,2.2vw,1.45rem);font-weight:700;letter-spacing:-.02em;text-decoration:none;line-height:1.35}
 .news a:hover{text-decoration:underline}
 .sheet{margin-top:44px;background:var(--card);border:1px solid var(--card-line);box-shadow:var(--shadow);border-radius:24px;overflow:hidden;text-align:left}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{border-collapse:separate;border-spacing:0;width:100%;min-width:880px;font-size:.92rem}
-th,td{padding:13px 16px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--card-line)}
-tbody tr:last-child td{border-bottom:0}
-th{font-weight:600;color:var(--alt-sub);font-size:.78rem;background:var(--card)}
-th:first-child,td:first-child{position:sticky;left:0;background:var(--card);z-index:1;padding-left:26px}
-td:first-child{font-weight:700}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.sheet table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:.92rem}
+.sheet th,.sheet td{padding:14px 10px;text-align:left;border-bottom:1px solid var(--card-line);vertical-align:middle;overflow-wrap:anywhere}
+.sheet tbody tr:last-child td{border-bottom:0}
+.sheet th{font-weight:600;color:var(--alt-sub);font-size:.78rem;line-height:1.35;vertical-align:bottom;letter-spacing:0}
+.sheet th:first-child,.sheet td:first-child{padding-left:26px;width:30%}
+.sheet th:last-child,.sheet td:last-child{padding-right:26px}
+.sheet td:first-child{font-weight:700;line-height:1.35}
+.sheet td:first-child .nm{display:flex;align-items:center;gap:0}
+.sheet .co{display:block;font-weight:500;font-size:.78rem;color:var(--sub);margin-top:2px}
+.sheet col.c-date{width:9%}.sheet col.c-price{width:13%}.sheet col.c-score{width:8.75%}
+.sheet td.num,.sheet th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sheet th .won2{font-weight:500;white-space:normal}
 .won2{display:block;color:var(--sub);font-size:.76rem}
 .pub{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:6px;font-size:.68rem;font-weight:700;text-decoration:none;background:rgba(255,159,10,.16);color:#C77700;vertical-align:1px}
 html[data-theme=dark] .pub{color:#FFB340}
-tr.group td{font-size:.8rem;font-weight:700;color:var(--alt-sub);padding-top:20px}
+.sheet tr.group td{font-size:.8rem;font-weight:700;color:var(--alt-sub);padding-top:20px;width:auto}
+@media (max-width:860px){
+  .sheet table,.sheet tbody,.sheet tr,.sheet td{display:block;width:auto}
+  .sheet colgroup,.sheet thead{display:none}
+  .sheet tbody tr{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;padding:16px 18px;border-bottom:1px solid var(--card-line)}
+  .sheet tbody tr:last-child{border-bottom:0}
+  .sheet td,.sheet th:first-child,.sheet td:first-child,.sheet td:last-child{padding:0;border:0;width:auto}
+  .sheet td:first-child{grid-column:1/-1;font-size:1.02rem}
+  .sheet td.num{text-align:left;white-space:normal}
+  .sheet td.c-date{grid-column:1/-1;order:9;font-size:.78rem;color:var(--sub)}
+  .sheet td.c-price{grid-column:span 2}
+  .sheet td[data-l]::before{content:attr(data-l);display:block;font-size:.72rem;font-weight:600;color:var(--alt-sub);margin-bottom:1px}
+  .sheet td.c-date::before{display:inline;margin-right:6px}
+  .sheet tr.group{display:block;padding:14px 18px 8px;background:transparent}
+  .sheet tr.group td{padding:0}
+}
 .empty{color:var(--alt-sub);margin-top:30px;font-size:1.1rem}
 
 footer{background:var(--alt);color:var(--alt-sub);font-size:.78rem;line-height:1.7;padding:24px 22px 60px;border-top:1px solid var(--line)}
@@ -262,14 +281,14 @@ function modelTable(models, rate, scores, { grouped = false } = {}) {
   const rows = models
     .map((m) => {
       const s = scores?.[modelKey(m.name)] || {};
-      const group = grouped && m.company !== last ? `<tr class="group"><td colspan="9">${mark(m.company)}${esc(m.company)}</td></tr>` : '';
+      const group = grouped && m.company !== last ? `<tr class="group"><td colspan="8">${mark(m.company)}${esc(m.company)}</td></tr>` : '';
       last = m.company;
-      return `${group}<tr><td>${mark(m.company)}${esc(m.name)}</td><td>${esc(m.company)}</td><td class="num">${m.released.slice(5).replace('-', '.')}</td>
-<td class="num">${usd(m.inputUsd)}<span class="won2">${wonText(m.inputUsd, rate)}</span></td><td class="num">${usd(m.outputUsd)}<span class="won2">${wonText(m.outputUsd, rate)}</span></td>
-<td class="num">${score(s.overall)}</td><td class="num">${cell(s, 'reasoning')}</td><td class="num">${cell(s, 'coding')}</td><td class="num">${cell(s, 'knowledge')}</td></tr>`;
+      return `${group}<tr><td><span class="nm">${mark(m.company)}${esc(m.name)}</span>${grouped ? '' : `<span class="co">${esc(m.company)}</span>`}</td><td class="num c-date" data-l="등록일">${m.released.slice(5).replace('-', '.')}</td>
+<td class="num c-price" data-l="입력 가격">${usd(m.inputUsd)}<span class="won2">${wonText(m.inputUsd, rate)}</span></td><td class="num c-price" data-l="출력 가격">${usd(m.outputUsd)}<span class="won2">${wonText(m.outputUsd, rate)}</span></td>
+<td class="num" data-l="종합">${score(s.overall)}</td><td class="num" data-l="추론">${cell(s, 'reasoning')}</td><td class="num" data-l="코딩">${cell(s, 'coding')}</td><td class="num" data-l="지식">${cell(s, 'knowledge')}</td></tr>`;
     })
     .join('');
-  return `<div class="sheet"><div class="scroll"><table><thead><tr><th>모델</th><th>회사</th><th class="num">등록일</th><th class="num">입력 (100만 토큰)</th><th class="num">출력 (100만 토큰)</th><th class="num">종합<span class="won2">AA 지수</span></th><th class="num">추론<span class="won2">GPQA Diamond</span></th><th class="num">코딩<span class="won2">SWE-bench</span></th><th class="num">지식<span class="won2">SimpleQA</span></th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  return `<div class="sheet"><table><colgroup><col><col class="c-date"><col class="c-price"><col class="c-price"><col class="c-score"><col class="c-score"><col class="c-score"><col class="c-score"></colgroup><thead><tr><th scope="col">모델</th><th scope="col" class="num">등록일</th><th scope="col" class="num">입력 가격<span class="won2">100만 토큰</span></th><th scope="col" class="num">출력 가격<span class="won2">100만 토큰</span></th><th scope="col" class="num">종합<span class="won2">AA 지수</span></th><th scope="col" class="num">추론<span class="won2">GPQA</span></th><th scope="col" class="num">코딩<span class="won2">SWE-bench</span></th><th scope="col" class="num">지식<span class="won2">SimpleQA</span></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 const ORBS = [
@@ -334,7 +353,7 @@ ${facts.length ? `<section class="stage facts" data-stage><div class="pin">${fac
   <div class="tiles">${['Anthropic', 'OpenAI', 'Google'].map((c, i) => { const m = latest(c); return m ? `<div class="tile t-${slug(c)} rv${i ? ' d' + i : ''}"><div><span class="badge">${logo(c, 'lg')}</span><h3>${esc(m.name)}</h3><p>${c}, ${md(m.released)} 등록</p></div><div class="p">${usd(m.outputUsd)}<small>출력</small><p style="font-size:.9rem;font-weight:500;letter-spacing:0">${wonText(m.outputUsd, d.rate)}</p></div></div>` : ''; }).join('')}</div>
 </div></section>
 
-${askSection(d.recommend, { rate: d.rate, usage: d.usage })}
+${askSection(d.recommend, { rate: d.rate, models: d.candidates || d.mainModels, logo })}
 
 <section class="stage bars" data-stage><div class="pin">
   <p class="eyebrow">출력 가격 비교, 100만 토큰 기준</p><h2 class="big">한눈에 보는 값.</h2>

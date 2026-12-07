@@ -14,7 +14,7 @@ import { getSelfReported } from './sources/selfreported.js';
 import { getPolicies } from './sources/policy.js';
 import { judgePolicies } from './judge.js';
 import { aiBriefLines, koreanNews, aiProblem, aiUsage } from './summarize.js';
-import { getRecommendations } from './recommend.js';
+import { getTaskPicks } from './recommend.js';
 import { sendDiscord, embed } from './discord.js';
 import { sendToMe, kakaoReady } from './kakao.js';
 import { renderAi, renderPolicy, renderIndex, DOCS, logoPng, logosPng } from './pages.js';
@@ -82,10 +82,11 @@ async function aiBriefing() {
   const recent = models.filter((m) => m.created > Date.now() / 1000 - 7 * 86400).sort((a, b) => b.created - a.created);
   const newest = [...models].sort((a, b) => b.created - a.created)[0] || null;
   const lines = await aiBriefLines(newModels, priceChanges, news);
-  // 용도별 추천: Claude 세 모델이 오늘 표를 보고 고른다. 못 만들어도 브리핑은 그대로 낸다
-  const recommend = await safe('용도별 추천', () => getRecommendations(mainModels, scores, { save: !args.has('--demo'), log: (m) => console.log(m) }), null, problems);
+  // 무슨 일에 어떤 AI: 회사마다 최근 모델(3사는 6개, 나머지는 1개)을 놓고 Claude가 일마다 고른다. 못 만들어도 브리핑은 그대로 낸다
+  const candidates = COMPANIES.flatMap((c) => models.filter((m) => m.company === c.name).slice(0, c.top ? 6 : 1));
+  const recommend = await safe('일마다 쓸 모델', () => getTaskPicks(candidates, scores, { save: !args.has('--demo'), log: (m) => console.log(m) }), null, problems);
   if (aiProblem()) problems.push('AI 요약: ' + aiProblem());
-  renderAi(day, { lines, newModels, mainModels, recent, newest, priceChanges, news, rate, scores, problems, firstRun, recommend, usage: aiUsage() });
+  renderAi(day, { lines, newModels, mainModels, recent, newest, priceChanges, news, rate, scores, problems, firstRun, recommend, candidates, usage: aiUsage() });
   if (models.length) {
     state.prices = prices;
     state.lastModelCheck = Math.floor(Date.now() / 1000);

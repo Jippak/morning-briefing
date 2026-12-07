@@ -1,118 +1,102 @@
-// AI 모델 페이지의 "어떤 모델을 쓸까" 구역: 답하는 모델과 용도를 누르면 추천과 쓴 양이 바뀐다.
-// 답은 아침에 미리 만들어 둔 것이라, 누를 때 AI를 새로 부르지 않는다(페이지에 그렇게 적는다).
+// AI 모델 페이지의 "무슨 일에 어떤 AI를 쓸까" 구역 (2026-12-07 다시 만듦)
+// 유료 AI를 처음 쓰는 사람용: 할 일을 누르면 쓸 모델 하나가 크게 보인다. 가격·점수는 접어 둔 부가 정보다.
+// 여섯 가지 답을 모두 미리 그려 두고 누른 것만 보여 준다(누를 때 AI를 부르지 않는다. 고른 것은 아침의 Claude).
 import { esc } from './util.js';
-import { ASK_MODELS, PURPOSES } from './recommend.js';
+import { TASKS } from './recommend.js';
 
 const CSS = `
-.ask{max-width:820px;margin:44px auto 0;text-align:left}
-.ask-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
-.ask-row .lab{flex:0 0 100%;font-size:.82rem;font-weight:600;color:var(--sub);margin-bottom:-2px}
-.ask-row button{font:inherit;font-weight:600;padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;min-height:44px}
-.ask-row button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.ask-row button:disabled{opacity:.35;cursor:default}
-.ask-row button:focus-visible,.ask-total button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.ask-out{background:var(--card);border:1px solid var(--card-line);border-radius:22px;padding:24px 24px 20px;margin-top:8px}
-.ask-who{font-size:.85rem;font-weight:600;color:var(--sub);margin:0 0 12px}
-.ask-picks{list-style:none;margin:0;padding:0;counter-reset:pick}
-.ask-picks li{counter-increment:pick;display:grid;grid-template-columns:34px 1fr;gap:4px 12px;padding:12px 0;border-top:1px solid var(--card-line)}
-.ask-picks li:first-child{border-top:0;padding-top:0}
-.ask-picks li::before{content:counter(pick);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--fg);color:var(--bg);font-weight:800;display:grid;place-items:center;font-size:.9rem}
-.ask-picks b{font-size:1.12rem;letter-spacing:-.02em}
-.ask-picks span{color:var(--sub);font-size:.95rem;line-height:1.5}
-.ask-note{margin:14px 0 0;font-size:.95rem;font-weight:600}
-.ask-use{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--card-line)}
-.ask-use div{min-width:0}
-.ask-use small{display:block;font-size:.74rem;color:var(--sub);font-weight:600}
-.ask-use b{font-size:1.15rem;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.ask-total{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:16px 24px;border-radius:22px;border:1px solid var(--card-line)}
-.ask-total .t{flex:1 1 220px;font-size:.9rem;color:var(--sub);font-weight:600}
-.ask-total .sum{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.ask-total .won{font-size:.85rem;color:var(--sub);font-weight:600}
-.ask-total button{font:inherit;font-size:.85rem;font-weight:600;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;min-height:40px}
+.ask{max-width:860px;margin:40px auto 0;text-align:left}
+.ask-tasks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ask-tasks button{font:inherit;text-align:left;padding:16px 18px;border-radius:18px;border:1px solid var(--card-line);background:var(--card);color:var(--fg);cursor:pointer;min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:2px;transition:transform .15s ease}
+.ask-tasks button:hover{transform:translateY(-2px)}
+.ask-tasks button b{font-size:1.12rem;letter-spacing:-.02em}
+.ask-tasks button span{font-size:.82rem;color:var(--sub)}
+.ask-tasks button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.ask-tasks button[aria-pressed=true] span{color:inherit;opacity:.75}
+.ask-tasks button:focus-visible,.ask summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.ask-panel{margin-top:14px}
+.ask-top{background:var(--card);border:1px solid var(--card-line);border-radius:26px;padding:28px 28px 24px}
+.ask-top .k{margin:0;font-size:.9rem;font-weight:600;color:var(--sub)}
+.ask-top .name{display:flex;align-items:center;gap:14px;margin:10px 0 4px;font-size:clamp(1.9rem,6vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.ask-top .name svg,.ask-top .name .dot{width:1em;height:1em;flex:none}
+.ask-top .maker{margin:0;font-size:.95rem;color:var(--sub);font-weight:600}
+.ask-top .why{margin:16px 0 0;font-size:clamp(1.1rem,2.6vw,1.35rem);line-height:1.5;font-weight:600;letter-spacing:-.01em}
+.ask-tag{display:inline-block;margin-top:14px;font-size:.82rem;font-weight:700;padding:5px 12px;border-radius:99px;border:1px solid var(--card-line);color:var(--sub)}
+.ask-also{margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ask-also>div{background:var(--card);border:1px solid var(--card-line);border-radius:18px;padding:14px 16px}
+.ask-also small{display:block;font-size:.76rem;font-weight:700;color:var(--sub);margin-bottom:4px}
+.ask-also b{display:flex;align-items:center;gap:8px;font-size:1.05rem;letter-spacing:-.02em}
+.ask-also b svg,.ask-also b .dot{width:1.1em;height:1.1em;flex:none}
+.ask-also span{display:block;font-size:.88rem;color:var(--sub);margin-top:4px;line-height:1.45}
+.ask details{margin-top:12px;border:1px solid var(--card-line);border-radius:18px;padding:0 16px}
+.ask summary{cursor:pointer;padding:13px 0;font-size:.9rem;font-weight:600;color:var(--sub)}
+.ask table{width:100%;border-collapse:collapse;font-size:.88rem;margin-bottom:12px}
+.ask th,.ask td{text-align:left;padding:8px 6px;border-top:1px solid var(--card-line);font-variant-numeric:tabular-nums}
+.ask th{color:var(--sub);font-weight:600;font-size:.78rem}
 .ask-fine{font-size:.8rem;color:var(--sub);line-height:1.7;margin:14px 4px 0}
-@media (max-width:640px){.ask-use{grid-template-columns:repeat(2,1fr)}.ask-out{padding:20px 18px 16px}}
+.ask [hidden]{display:none!important}
+@media (max-width:640px){.ask-tasks{grid-template-columns:repeat(2,1fr)}.ask-also{grid-template-columns:1fr}.ask-top{padding:22px 20px 20px}}
+@media (prefers-reduced-motion:reduce){.ask-tasks button{transition:none}}
 `;
 
-// 누르면 바뀌는 부분. 글자는 모두 textContent 로 넣는다(AI가 쓴 글을 HTML 로 풀지 않는다)
 const SCRIPT = `
 (function(){
   var root=document.getElementById('ask');if(!root)return;
-  var D=JSON.parse(document.getElementById('ask-data').textContent);
-  var m=D.first[0],p=D.first[1],seen={};
-  var $=function(s){return root.querySelector(s)};
-  var usd=function(v){return '$'+v.toFixed(4)};
-  var won=function(v){return D.rate?'약 '+(Math.round(v*D.rate*10)/10).toLocaleString('ko-KR')+'원':''};
-  function total(){
-    var n=0,c=0;for(var k in seen){n++;c+=seen[k]}
-    $('.ask-total .n').textContent=n;$('.ask-total .sum').textContent=usd(c);$('.ask-total .won').textContent=won(c);
+  var btns=[].slice.call(root.querySelectorAll('[data-task]')),panels=[].slice.call(root.querySelectorAll('[data-panel]'));
+  function show(key){
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-task')===key))});
+    panels.forEach(function(p){p.hidden=p.getAttribute('data-panel')!==key});
+    try{sessionStorage.setItem('ask-task',key)}catch(e){}
   }
-  function show(){
-    var a=(D.items[m]||{})[p];
-    [].forEach.call(root.querySelectorAll('[data-m]'),function(b){b.setAttribute('aria-pressed',b.dataset.m===m)});
-    [].forEach.call(root.querySelectorAll('[data-p]'),function(b){b.setAttribute('aria-pressed',b.dataset.p===p);b.disabled=!(D.items[m]||{})[b.dataset.p]});
-    var ol=$('.ask-picks');ol.textContent='';
-    $('.ask-who').textContent=D.models[m]+'의 답, '+D.purposes[p];
-    if(!a){$('.ask-note').textContent='이 답은 오늘 만들지 못했어요.';return}
-    a.picks.forEach(function(x){var li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');b.textContent=x.name;s.textContent=x.reason;li.appendChild(b);li.appendChild(s);ol.appendChild(li)});
-    $('.ask-note').textContent=a.note||'';
-    $('.u-in').textContent=a.input.toLocaleString('ko-KR');$('.u-out').textContent=a.output.toLocaleString('ko-KR');
-    $('.u-ms').textContent=(a.ms/1000).toFixed(1)+'초';$('.u-usd').textContent=usd(a.costUsd);
-    seen[m+'/'+p]=a.costUsd;total();
-  }
-  root.addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;
-    if(b.dataset.m){m=b.dataset.m;if(!(D.items[m]||{})[p]){for(var k in D.items[m]||{}){p=k;break}}show()}
-    else if(b.dataset.p){p=b.dataset.p;show()}
-    else if(b.dataset.reset!==undefined){seen={};show()}
-  });
-  show();
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-task'))})});
+  var first=btns[0].getAttribute('data-task');
+  try{var s=sessionStorage.getItem('ask-task');if(s&&btns.some(function(b){return b.getAttribute('data-task')===s}))first=s}catch(e){}
+  show(first);
 })();
 `;
 
-// rec: getRecommendations 의 결과. usage: 오늘 브리핑 전체에 쓴 양. 추천이 없으면 빈 글자(구역을 그리지 않는다)
-export function askSection(rec, { rate = null, usage = null } = {}) {
-  if (!rec) return '';
-  const models = ASK_MODELS.filter((m) => rec[m.key] && Object.keys(rec[m.key]).length);
-  if (!models.length) return '';
-  const firstM = models[0].key;
-  const firstP = PURPOSES.find((p) => rec[firstM][p.key]).key;
-  const count = models.reduce((n, m) => n + Object.keys(rec[m.key]).length, 0);
-  const data = {
-    items: Object.fromEntries(models.map((m) => [m.key, rec[m.key]])),
-    models: Object.fromEntries(ASK_MODELS.map((m) => [m.key, m.name])),
-    purposes: Object.fromEntries(PURPOSES.map((p) => [p.key, p.label])),
-    first: [firstM, firstP],
-    rate,
-  };
-  // </script> 로 끊기지 않게 < 를 유니코드 표기로 바꿔 싣는다
-  const json = JSON.stringify(data).split('<').join(String.fromCharCode(92) + 'u003c');
-  const day = usage && usage.calls
-    ? ` 오늘 브리핑 전체(정책 판정, 소식 정리, 이 추천 포함)를 만드는 데는 Claude에게 ${usage.calls}번 물었고, 입력 ${usage.input.toLocaleString('ko-KR')} 토큰, 출력 ${usage.output.toLocaleString('ko-KR')} 토큰을 썼어요. API 가격으로는 $${usage.costUsd.toFixed(2)}예요.`
-    : '';
-  return `<section id="ask"><style>${CSS}</style><div class="sec center">
-  <p class="eyebrow rv">Claude에게 물어보기</p><h2 class="big rv d1">어떤 모델을 쓸까.</h2>
-  <p class="lead rv">오늘의 주요 모델 표를 Claude 세 모델에게 똑같이 보여 주고 추천을 받았어요. 답하는 모델과 용도를 눌러 보세요.</p>
-  <div class="ask rv">
-    <div class="ask-row" role="group" aria-label="답하는 모델"><span class="lab">답하는 모델</span>${models.map((m) => `<button type="button" data-m="${m.key}" aria-pressed="false">${esc(m.name)}</button>`).join('')}</div>
-    <div class="ask-row" role="group" aria-label="용도"><span class="lab">용도</span>${PURPOSES.map((p) => `<button type="button" data-p="${p.key}" aria-pressed="false">${esc(p.label)}</button>`).join('')}</div>
-    <div class="ask-out" aria-live="polite">
-      <p class="ask-who"></p>
-      <ol class="ask-picks"></ol>
-      <p class="ask-note"></p>
-      <div class="ask-use">
-        <div><small>입력 토큰</small><b class="u-in">–</b></div>
-        <div><small>출력 토큰</small><b class="u-out">–</b></div>
-        <div><small>걸린 시간</small><b class="u-ms">–</b></div>
-        <div><small>API 가격 환산</small><b class="u-usd">–</b></div>
+const MAKER = { Anthropic: 'Anthropic · Claude를 만든 회사', OpenAI: 'OpenAI · ChatGPT를 만든 회사', Google: 'Google · Gemini를 만든 회사' };
+
+// 하루 20번 묻고, 한 번에 입력 1,000 · 출력 500 토큰쯤 쓴다고 칠 때 한 달(30일) 값(달러)
+export const monthUsd = (m) => (m.inputUsd * 20 * 30 * 1000 + m.outputUsd * 20 * 30 * 500) / 1e6;
+// 처음 쓰는 사람에게는 숫자 대신 세 단계로만 알려 준다
+export const priceLevel = (usd) => (usd < 2 ? '값이 싼 편' : usd < 10 ? '값은 보통' : '값이 비싼 편');
+
+export function askSection(rec, { rate = null, models = [], logo = () => '' } = {}) {
+  if (!rec?.picks) return '';
+  const find = (name) => models.find((m) => m.name === name);
+  const tasks = TASKS.filter((t) => (rec.picks[t.key] || []).some((p) => find(p.name)));
+  if (!tasks.length) return '';
+  const won = (usd) => (rate ? `약 ${(Math.round((usd * rate) / 100) * 100).toLocaleString('ko-KR')}원` : `약 $${usd.toFixed(2)}`);
+  const usd = (v) => (v === 0 ? '무료' : `$${v < 1 ? v.toFixed(3) : v.toFixed(2)}`);
+
+  const panel = (t) => {
+    const picks = rec.picks[t.key].map((p) => ({ ...p, m: find(p.name) })).filter((p) => p.m);
+    const [top, ...rest] = picks;
+    return `<div class="ask-panel" data-panel="${t.key}" hidden>
+      <div class="ask-top">
+        <p class="k">${esc(t.label)}에는 이 모델을 쓰세요</p>
+        <div class="name">${logo(top.m.company, 'mk')}<span>${esc(top.m.name)}</span></div>
+        <p class="maker">${esc(MAKER[top.m.company] || top.m.company)}</p>
+        <p class="why">${esc(top.why)}</p>
+        <span class="ask-tag">${priceLevel(monthUsd(top.m))}</span>
       </div>
-    </div>
-    <div class="ask-total">
-      <span class="t">지금까지 본 답 <b class="n">0</b>개(전체 ${count}개)를 만드는 데 든 양</span>
-      <span><b class="sum">$0.0000</b> <span class="won"></span></span>
-      <button type="button" data-reset>처음부터</button>
-    </div>
-    <p class="ask-fine">이 답들은 오늘 아침 브리핑을 만들 때 Claude가 미리 써 둔 것이에요. 버튼을 누를 때 AI를 새로 부르지는 않아요. 숫자는 그 답을 만들 때 실제로 쓴 양이에요. 금액은 Claude 구독으로 만들어서 실제로 낸 돈이 아니고, 같은 양을 API로 썼다면 드는 값으로 바꾼 것이에요. 추천은 AI의 판단이라 틀릴 수 있어요.${esc(day)}</p>
+      ${rest.length ? `<div class="ask-also">${rest.map((p, i) => `<div><small>${i ? '세 번째로 좋아요' : '이것도 좋아요'}</small><b>${logo(p.m.company, 'mk')}<span>${esc(p.m.name)}</span></b><span>${esc(p.why)} · ${priceLevel(monthUsd(p.m))}</span></div>`).join('')}</div>` : ''}
+      <details><summary>값이 얼마나 드는지 자세히 보기</summary>
+        <table><thead><tr><th scope="col">모델</th><th scope="col">한 달 어림값</th><th scope="col">입력 · 출력 가격 (100만 토큰)</th></tr></thead>
+        <tbody>${picks.map((p) => `<tr><td>${esc(p.m.name)}</td><td>${won(monthUsd(p.m))}</td><td>${usd(p.m.inputUsd)} · ${usd(p.m.outputUsd)}</td></tr>`).join('')}</tbody></table>
+      </details>
+    </div>`;
+  };
+
+  return `<section id="ask"><style>${CSS}</style><div class="sec center">
+  <p class="eyebrow rv">처음 쓰는 사람을 위한 안내</p><h2 class="big rv d1">무슨 일에 어떤 AI를 쓸까.</h2>
+  <p class="lead rv">하려는 일을 누르면, 오늘 기준으로 가장 잘 맞는 모델을 바로 알려 드려요.</p>
+  <div class="ask rv">
+    <div class="ask-tasks" role="group" aria-label="하려는 일">${tasks.map((t) => `<button type="button" data-task="${t.key}" aria-pressed="false"><b>${esc(t.label)}</b><span>${esc(t.sub)}</span></button>`).join('')}</div>
+    <div aria-live="polite">${tasks.map(panel).join('')}</div>
+    <p class="ask-fine">${rec.by === 'ai' ? '오늘의 모델 표(가격, 출시일, 성능 점수)를 Claude에게 보여 주고 일마다 3개씩 고르게 했어요. 매일 아침 표가 바뀌면 다시 골라요.' : '오늘은 AI가 답하지 못해서, 종합 점수와 가격만으로 골랐어요.'} 한 달 어림값은 하루 20번 묻는다고 칠 때, 쓴 만큼 내는 방식(API)의 값이에요. 매달 정해진 돈을 내는 구독 요금은 회사마다 달라요. 추천은 참고용이에요.</p>
   </div>
-  <script type="application/json" id="ask-data">${json}</script><script>${SCRIPT}</script>
+  <script>${SCRIPT}</script>
 </div></section>`;
 }
