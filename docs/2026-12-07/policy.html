@@ -26,6 +26,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .date{color:var(--mute);font-size:.95rem;font-weight:600;margin:0}
 h1{font-size:clamp(1.75rem,4.6vw,2.35rem);line-height:1.3;letter-spacing:-.03em;margin:8px 0 0;font-weight:700}
 h1 em{font-style:normal;color:var(--blue)}
+.mine{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;margin:18px 0 0;padding:16px 20px;border-radius:18px;background:var(--blue-l);color:var(--blue-d);text-decoration:none}
+html[data-theme=dark] .mine{color:var(--blue)}
+.mine b{font-size:1.05rem}.mine span{grid-column:1;font-size:.86rem;color:var(--sub);line-height:1.5}.mine i{grid-row:1/3;grid-column:2;font-style:normal;font-size:1.4rem;font-weight:700}
 .demo{margin:18px 0 0;padding:12px 16px;border-radius:14px;background:var(--demo-bg);color:var(--demo-fg);font-size:.88rem}
 
 /* 핵심 한 장: 애플카드처럼 색 카드에 크게 */
@@ -114,36 +117,20 @@ footer{max-width:760px;margin:40px auto 0;padding:20px 20px 64px;color:var(--mut
 </style></head><body>
 <nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="../index.html" style="text-decoration:none">아침 브리핑</a></b><span><a href="ai.html">AI 모델</a><a href="policy.html" class="on">지원 정책</a><a href="../find.html">지원금 찾기</a><a href="../index.html">지난 브리핑</a><button class="size" type="button" onclick="var h=document.documentElement;h.classList.toggle('big');this.textContent=h.classList.contains('big')?'글자 작게':'글자 크게'">글자 크게</button><button class="theme" type="button" aria-label="화면 밝기 바꾸기" onclick="var h=document.documentElement,t=h.dataset.theme==='light'?'dark':'light';h.dataset.theme=t;try{localStorage.setItem('brief-theme',t)}catch(e){}this.querySelector('.tx').textContent=t==='light'?'다크 모드':'라이트 모드';this.querySelector('.ic').textContent=t==='light'?'☾':'☀'"><span class="ic">☀</span><span class="tx">라이트 모드</span></button></span></div></nav>
 <main class="col">
-<div class="top"><p class="date">2026년 12월 7일 아침, 지원 정책</p><h1>새 소식은 없어요.<br>신청할 수 있는 정책은 <em>26건</em>이에요</h1>
+<div class="top"><p class="date">2026년 12월 7일 아침, 지원 정책</p><h1>새 소식은 없어요.<br>신청할 수 있는 정책은 <em>19건</em>이에요</h1>
+<a class="mine" href="../find.html"><b>내 조건으로 직접 찾아보기</b><span>이 페이지는 사이트 주인의 조건으로 고른 결과예요. 사는 곳, 나이, 결혼, 자녀, 하는 일을 넣으면 나에게 맞는 지원을 바로 나눠 드려요.</span><i aria-hidden="true">→</i></a>
 </div>
-<section class="hero calm"><div class="lab">가장 가까운 마감</div><div class="dd">D-24</div>
-<div class="t">구미시 청년근로자 결혼장려금 지원</div><div class="m">경상북도 구미시, 12월 31일까지</div><a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2137716&amp;bnefType=all&amp;svcId=508000000705">신청하러 가기</a></section>
-<div class="stats"><div class="stat"><div class="k">새로 올라옴</div><div class="v">0<small>건</small></div></div><div class="stat"><div class="k">30일 안 마감</div><div class="v">1<small>건</small></div></div><div class="stat"><div class="k">신청 가능</div><div class="v">26<small>건</small></div></div></div>
-<section class="box"><h2>마감까지 남은 날</h2><p class="hint">막대가 짧을수록 마감이 가까워요. 누르면 신청 안내로 가요.</p><a class="lane" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2137716&amp;bnefType=all&amp;svcId=508000000705"><div class="bar"><div class="fillb" style="--w:80%"></div><div class="row"><span class="nm">구미시 청년근로자 결혼장려금 지원</span><span class="d">D-24</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2116314&amp;bnefType=all&amp;svcId=149200005023"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">청년 국가기술자격시험 응시료 지원</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999056&amp;bnefType=all&amp;svcId=134200000014"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">대학입학전형료 면제·감액</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=762701&amp;bnefType=all&amp;svcId=134200000045"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">평생교육이용권 지원</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=900008&amp;bnefType=all&amp;svcId=135200005001"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">긴급복지 주거지원</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=900010&amp;bnefType=all&amp;svcId=135200005003"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">긴급복지 생계지원</span><span class="d">상시</span></div></div></a></section>
+
+<div class="stats"><div class="stat"><div class="k">새로 올라옴</div><div class="v">0<small>건</small></div></div><div class="stat"><div class="k">30일 안 마감</div><div class="v">0<small>건</small></div></div><div class="stat"><div class="k">신청 가능</div><div class="v">19<small>건</small></div></div></div>
+<section class="box"><h2>마감까지 남은 날</h2><p class="hint">막대가 짧을수록 마감이 가까워요. 누르면 신청 안내로 가요.</p><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2116314&amp;bnefType=all&amp;svcId=149200005023"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">청년 국가기술자격시험 응시료 지원</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=762701&amp;bnefType=all&amp;svcId=134200000045"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">평생교육이용권 지원</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=557989&amp;bnefType=all&amp;svcId=143000000006"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">생활발명 발굴 지원(생활발명 코리아)</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2102313&amp;bnefType=all&amp;svcId=145000000107"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">저소득층 에너지효율개선(냉방지원)</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=744475&amp;bnefType=all&amp;svcId=149200000135"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">한국폴리텍대학 훈련생 훈련장려금등 지원</span><span class="d">상시</span></div></div></a><a class="lane always" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797786&amp;bnefType=all&amp;svcId=149200005007"><div class="bar"><div class="fillb" style="--w:100%"></div><div class="row"><span class="nm">국민취업지원제도</span><span class="d">상시</span></div></div></a></section>
 
 <section class="sect"><h2>새로 올라온 정책<small>0</small></h2>
 <div class="empty">어제 이후 새로 올라온 정책이 없어요.</div>
 </section>
 
-<section class="sect"><h2>지역별로 보기</h2><div class="grp rv"><h3><span class="chip c-gumi">구미시</span>1건</h3><a id="r-gov24-508000000705" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2137716&amp;bnefType=all&amp;svcId=508000000705"><span class="dd">D-24</span><span class="tx"><b>구미시 청년근로자 결혼장려금 지원</b><small>&lt;아래 요건을 모두 만족하는 자&gt;
-- 대상 : 구미시 거주하는 30~45세(부부 모두 45세 이하만 가능)
-- 2025. 1. 1. 이후 혼인신고를 한자
-- 혼인신고자 중 1명 이상이 신청일 6개월 전부터 지급시까지 계속하여 주민등록상 구미시 거주자
-* 부부 중 1명만 주민등록상 구미시 거주인 경우 50만원 지급
-- 혼인신고자가 신처일 전 6개월 간 48일 이상 근로 또는 90일 이상 개인사업을 유지한 자
-* 생애 최초 1회에 한하여 지급</small></span><span class="ar">›</span></a></div><div class="grp rv"><h3><span class="chip c-gb">경상북도</span>3건</h3><a id="r-gov24-647000000102" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000381&amp;bnefType=all&amp;svcId=647000000102"><span class="dd">상시</span><span class="tx"><b>대학생 학자금 대출이자 지원</b><small>○ 대학생 본인 또는 직계존속이 경상북도 내에 1년 이상 거주자(주민등록상)
+<section class="sect"><h2>지역별로 보기</h2><div class="grp rv"><h3><span class="chip c-gb">경상북도</span>2건</h3><a id="r-gov24-647000000102" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000381&amp;bnefType=all&amp;svcId=647000000102"><span class="dd">상시</span><span class="tx"><b>대학생 학자금 대출이자 지원</b><small>○ 대학생 본인 또는 직계존속이 경상북도 내에 1년 이상 거주자(주민등록상)
 
-○ 경북 또는 대구 소재 대학의 재학생(휴학생) 또는 졸업생(졸업 후 2년 이내 미취업자)</small></span><span class="ar">›</span></a><a id="r-gov24-647000000126" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1001982&amp;bnefType=all&amp;svcId=647000000126"><span class="dd">상시</span><span class="tx"><b>경상북도 신혼부부 임차보증금 이자지원</b><small>○ 신청대상
- - 신청시 부부가 도내 주민등록이 되어 있거나 본 사업 대출실행 후 1개월 이내 도내로 전입예정인 신혼부부           
- - 혼인신고일 기준 7년 이내 신혼부부 혹은 추천서 신청일로부터 3개월 이내 결혼예정인 예비신혼부부
- - 부부합산 연소득 8천만원 이하인 자
- ※ 정부, 공공기관 주거(비)지원(대출포함)을 받는 자 제외
- - 본인, 배우자,  직계비속 무주택자
-
-○ 대상주택
- - 경북도 관내 임차보증금 5억원 이하 주택   
- - 건축물 대장상 불법건축물이거나 근린생활시설등 주택이 아닌곳은 지원불가                                      
- - 공공주택특별법에 의한 공공주택사업자가 공급 및 지원하는 공공주택은 지원불가</small></span><span class="ar">›</span></a><a id="r-gov24-647000000180" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128536&amp;bnefType=all&amp;svcId=647000000180"><span class="dd">상시</span><span class="tx"><b>2026년 경북 청년애꿈 수당</b><small>○ 면접수당
+○ 경북 또는 대구 소재 대학의 재학생(휴학생) 또는 졸업생(졸업 후 2년 이내 미취업자)</small></span><span class="ar">›</span></a><a id="r-gov24-647000000180" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128536&amp;bnefType=all&amp;svcId=647000000180"><span class="dd">상시</span><span class="tx"><b>2026년 경북 청년애꿈 수당</b><small>○ 면접수당
   - 2025. 12. 31.까지 경상북도 내 주민등록 되어 있는 미취업 청년
   - 2026. 1. 1. 이후 공식적인 채용 공고를 통해 도내 중소·중견기업에 면접을 응시한 자
  ※ 워크넷, 경북일자리종합센터, 지역신문 등- 면접일 기준 미취업, 미창업자
@@ -159,52 +146,13 @@ footer{max-width:760px;margin:40px auto 0;padding:20px 20px 64px;color:var(--mut
 ○ 근속장려수당
   - 2024. 12. 31.까지 도내 중소·중견기업에 취업하여 현재 재직 중이며 계속 도내 주민등록을 유지한 청년
   - 근로계약 체결 및 4대 보험 가입
-  - 월소득 2026년 최저임금 이상 ~ 기준중위소득 150%(3,846,357원) 이하인 자</small></span><span class="ar">›</span></a></div><div class="grp rv"><h3><span class="chip c-nat">전국</span>22건</h3><a id="r-gov24-149200005023" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2116314&amp;bnefType=all&amp;svcId=149200005023"><span class="dd">상시</span><span class="tx"><b>청년 국가기술자격시험 응시료 지원<span class="vk c-ok">해당</span></b><small>만 34세이하 청년
-한국산업인력공단이 시행하는 국가기술자격 시험(&#39;26년 기준 491 종목)의 응시료의 50%를 선 지원</small></span><span class="ar">›</span></a><a id="r-gov24-134200000014" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999056&amp;bnefType=all&amp;svcId=134200000014"><span class="dd">상시</span><span class="tx"><b>대학입학전형료 면제·감액</b><small>○ 「국가보훈 기본법」 제3조제2호에 따른 국가보훈대상자
-○ 「국민기초생활 보장법」 제2조제2호에 따른 수급자
-○  그 밖에 경제적 사정이 곤란한 사람 등 대학의 장이 입학전형료를 면제하거나 감액할 필요가 있다고 인정하는 사람</small></span><span class="ar">›</span></a><a id="r-gov24-134200000045" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=762701&amp;bnefType=all&amp;svcId=134200000045"><span class="dd">상시</span><span class="tx"><b>평생교육이용권 지원</b><small>○ 19세 이상 성인 중 기초생활보장 수급자, 차상위계층, 지역특화 대상자 등</small></span><span class="ar">›</span></a><a id="r-gov24-135200005001" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=900008&amp;bnefType=all&amp;svcId=135200005001"><span class="dd">상시</span><span class="tx"><b>긴급복지 주거지원</b><small>○ 긴급복지지원법 제2조 각 호의 어느 하나에 해당하는 사유로 생계유지가 곤란한 사람
+  - 월소득 2026년 최저임금 이상 ~ 기준중위소득 150%(3,846,357원) 이하인 자</small></span><span class="ar">›</span></a></div><div class="grp rv"><h3><span class="chip c-nat">전국</span>17건</h3><a id="r-gov24-149200005023" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2116314&amp;bnefType=all&amp;svcId=149200005023"><span class="dd">상시</span><span class="tx"><b>청년 국가기술자격시험 응시료 지원<span class="vk c-ok">해당</span></b><small>만 34세이하 청년
+한국산업인력공단이 시행하는 국가기술자격 시험(&#39;26년 기준 491 종목)의 응시료의 50%를 선 지원</small></span><span class="ar">›</span></a><a id="r-gov24-134200000045" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=762701&amp;bnefType=all&amp;svcId=134200000045"><span class="dd">상시</span><span class="tx"><b>평생교육이용권 지원</b><small>○ 19세 이상 성인 중 기초생활보장 수급자, 차상위계층, 지역특화 대상자 등</small></span><span class="ar">›</span></a><a id="r-gov24-143000000006" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=557989&amp;bnefType=all&amp;svcId=143000000006"><span class="dd">상시</span><span class="tx"><b>생활발명 발굴 지원(생활발명 코리아)</b><small>○ 대한민국 여성</small></span><span class="ar">›</span></a><a id="r-gov24-145000000107" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2102313&amp;bnefType=all&amp;svcId=145000000107"><span class="dd">상시</span><span class="tx"><b>저소득층 에너지효율개선(냉방지원)</b><small>○ 국민기초생활 보장법 제2조 제1호에 따른 국민기초생활수급자 및 같은 법 제2조 제10호에 따른 차상위계층
 
-&lt;위기사유&gt;
-1. 주소득자(主所得者)가 사망, 가출, 행방불명, 구금시설에 수용되는 등의 사유로 소득을 상실한 경우
-2. 중한 질병 또는 부상을 당한 경우
-3. 가구구성원으로부터 방임(放任) 또는 유기(遺棄)되거나 학대 등을 당한 경우
-4. 가정폭력 또는 가구구성원으로부터 성폭력을 당한 경우
-5. 화재 또는 자연재해 등으로 인하여 거주하는 주택 또는 건물에서 생활하기 곤란한 경우
-6. 주소득자 또는 부소득자의 휴업, 폐업 또는 사업장의 화재 등으로 인하여 실질적인 영업이 곤란하게 된 경우
-7. 주소득자 또는 부소득자의 실직으로 소득을 상실한 경우
-8. 보건복지부령으로 정하는 기준에 따라 지방자치단체의 조례로 정한 사유가 발생한 경우
-9. 그 밖에 보건복지부 장관이 정하여 고시하는 경우
-  ① 이혼으로 소득이 현저히 감소한 경우 
-  ② 단전된 때 
-  ③ 교정시설에서 출소한 자가 생계가 곤란한 경우
-  ④ 가족으로부터 방임(放任)･유기(遺棄) 또는 생계 곤란 등으로 노숙을 하는 경우 
-  ⑤ 복지사각지대 발굴대상자, 통합사례관리 대상자 또는 자살고위험군으로서 관련 부서(기관)로부터 생계가 어렵다고 추천을 받은 경우
-  ⑥  타인의 범죄로 인하여 피해자가 거주하는 주택 또는 건물에서 생활하기 곤란하여 거주지를 이전하는 경우
-10. 타법률 
-  ① &#39;전세사기피해자 지원 및 주거안정에 관한 특별법&#39; 제 28조를 적용받는 경우 
-  ② &#39;10.29 이태원 참사 피해자 권리보장과 진상규명 및 재발방지를 위한 특별법&#39; 제62조를 적용받는 경우</small></span><span class="ar">›</span></a><a id="r-gov24-135200005003" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=900010&amp;bnefType=all&amp;svcId=135200005003"><span class="dd">상시</span><span class="tx"><b>긴급복지 생계지원</b><small>○ 긴급복지지원법 제2조 각 호의 어느 하나에 해당하는 사유로 생계유지가 곤란한 사람
-
-&lt;위기사유&gt;
-1. 주소득자(主所得者)가 사망, 가출, 행방불명, 구금시설에 수용되는 등의 사유로 소득을 상실한 경우
-2. 중한 질병 또는 부상을 당한 경우
-3. 가구구성원으로부터 방임(放任) 또는 유기(遺棄)되거나 학대 등을 당한 경우
-4. 가정폭력 또는 가구구성원으로부터 성폭력을 당한 경우
-5. 화재 또는 자연재해 등으로 인하여 거주하는 주택 또는 건물에서 생활하기 곤란한 경우
-6. 주소득자 또는 부소득자의 휴업, 폐업 또는 사업장의 화재 등으로 인하여 실질적인 영업이 곤란하게 된 경우
-7. 주소득자 또는 부소득자의 실직으로 소득을 상실한 경우
-8. 보건복지부령으로 정하는 기준에 따라 지방자치단체의 조례로 정한 사유가 발생한 경우
-9. 그 밖에 보건복지부 장관이 정하여 고시하는 경우
-  ① 이혼으로  소득이 현저히 감소한 경우 
-  ② 단전된 때 
-  ③ 교정시설에서 출소한 자가 생계가 곤란한 경우
-  ④ 가족으로부터 방임(放任)･유기(遺棄) 또는 생계 곤란 등으로 노숙을 하는 경우 
-  ⑤ 복지사각지대 발굴대상자, 통합사례관리 대상자 또는 자살고위험군으로서 관련 부서(기관)로부터 생계가 어렵다고 추천을 받은 경우
-  ⑥  타인의 범죄로 인하여 피해자가 거주하는 주택 또는 건물에서 생활하기 곤란하여 거주지를 이전하는 경우
-10. 타법률 
-  ① &#39;전세사기피해자 지원 및 주거안정에 관한 특별법&#39; 제28조를 적용받는 경우 
-  ② &#39;10.29 이태원 참사 피해자 권리보장과 진상규명 및 재발방지를 위한 특별법&#39; 제 62조를 적용받는 경우
-  ③ &#39;12·29여객기참사 피해구제 및 지원 등을 위한 특별법&#39; 제17조를 적용받는 경우
-  ④ &#39;경북·경남·울산 초대형산불 피해구제 및 지원 등을 위한 특별법&#39; 제19조를 받는 경우</small></span><span class="ar">›</span></a><a id="r-gov24-149200000135" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=744475&amp;bnefType=all&amp;svcId=149200000135"><span class="dd">상시</span><span class="tx"><b>한국폴리텍대학 훈련생 훈련장려금등 지원</b><small>○ 15세 이상 미취업자로 폴리텍대학 직업훈련과정을 수강 중인 훈련생으로 매월 80% 이상 출석한 자</small></span><span class="ar">›</span></a><a id="r-gov24-149200005007" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797786&amp;bnefType=all&amp;svcId=149200005007"><span class="dd">상시</span><span class="tx"><b>국민취업지원제도</b><small>∙ I유형
+○ 복지 사각지대 일반 저소득 가구(지자체 추천)
+ 
+ ※ 수급가구 중 주거급여 “자가” 집수리 대상 가구는 지원제외
+ ※ 차상위계층 가구는 “자가”, “임차” 구분 없이 모두 지원 가능</small></span><span class="ar">›</span></a><a id="r-gov24-149200000135" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=744475&amp;bnefType=all&amp;svcId=149200000135"><span class="dd">상시</span><span class="tx"><b>한국폴리텍대학 훈련생 훈련장려금등 지원</b><small>○ 15세 이상 미취업자로 폴리텍대학 직업훈련과정을 수강 중인 훈련생으로 매월 80% 이상 출석한 자</small></span><span class="ar">›</span></a><a id="r-gov24-149200005007" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797786&amp;bnefType=all&amp;svcId=149200005007"><span class="dd">상시</span><span class="tx"><b>국민취업지원제도</b><small>∙ I유형
   -(요건심사형) 15세~69세 구직자 중 중위소득 60% 이하, 재산 4억 이하(15~34세 청년은 재산 5억원 이하)이면서, 최근 2년 이내 100일 또는 800시간 이상의 취업경험이 있는 분
   -(선발형) 15세~69세 구직자 중 요건심사형 중 취업경험 요건을 충족하지 못한 분( 15~34세 청년은 중위소득 120% 이하, 재산 5억원 이하, 취업경험은 선발시 고려)
 
@@ -233,9 +181,7 @@ footer{max-width:760px;margin:40px auto 0;padding:20px 20px 64px;color:var(--mut
  - K-패스 사업에 참여하고 있는 지자체에 주민등록이 되어있는 자
  - 만 19세 이상의 국민
  - 청년층 : 청년기본법에 따른 만19~34세 국민
- - 저소득층 : 기초생활보장법에 따른 기초생활수급자 및 차상위계층</small></span><span class="ar">›</span></a><a id="r-gov24-161300000106" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2147862&amp;bnefType=all&amp;svcId=161300000106"><span class="dd">상시</span><span class="tx"><b>주거취약계층 주거상향 지원</b><small>○ 쪽방 고시원 등 주택이외의거처 및 침수우려 반지하 등 3개월 이상 거주자, 아동이 있는 최저주거기준 미달 가구 등
-  * 근거규정 : 주거취약계층 주거지원 업무처리지침(국토부 훈령)
-** 관련규정 : 주거기본법 제18조(최저주거기준 미달가구에 대한 우선 지원)</small></span><span class="ar">›</span></a><details><summary>10건 더 보기</summary><a id="r-gov24-336000000096" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999076&amp;bnefType=all&amp;svcId=336000000096"><span class="dd">상시</span><span class="tx"><b>주거급여 (맞춤형 급여)</b><small>소득인정액이 기준 중위소득 48% 이내의 가구
+ - 저소득층 : 기초생활보장법에 따른 기초생활수급자 및 차상위계층</small></span><span class="ar">›</span></a><a id="r-gov24-336000000096" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999076&amp;bnefType=all&amp;svcId=336000000096"><span class="dd">상시</span><span class="tx"><b>주거급여 (맞춤형 급여)</b><small>소득인정액이 기준 중위소득 48% 이내의 가구
 
 ※ 지원형태: 서비스(임차급여, 수선유지급여)</small></span><span class="ar">›</span></a><a id="r-gov24-424000000006" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=663171&amp;bnefType=all&amp;svcId=424000000006"><span class="dd">상시</span><span class="tx"><b>저소득층 에너지효율개선(난방지원)</b><small>1. 국민기초생활 보장법 제2조 제2호에 따른 수급자 같은 법 제2조 제10호에 따른 차상위계층 
 2. 특별자치시장ㆍ특별자치도지사ㆍ시장ㆍ군수ㆍ구청장의 추천을 받은 복지 사각지대 저소득가구 
@@ -243,16 +189,12 @@ footer{max-width:760px;margin:40px auto 0;padding:20px 20px 64px;color:var(--mut
 지원대상 제외 기준
 ※ 「주거급여법」 제8조에 따른 수선유지비 지급 대상가구 
 ※ 「공공주택 특별법」 제2조제1호가목에 따른 공공임대주택 가구(단, 기존전세임대는 가능 ) 
-※ 동 사업을 지원받은지 2년이 경과되지 않은 가구</small></span><span class="ar">›</span></a><a id="r-gov24-999000000002" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999008&amp;bnefType=all&amp;svcId=999000000002"><span class="dd">상시</span><span class="tx"><b>개별연장급여</b><small>○  취업이 특히 곤란하고 생활이 어려운 수급자로서 대통령령으로 정하는 요건(시행령 제 73조 제1항 각 호)을 모두 충족하는 수급자</small></span><span class="ar">›</span></a><a id="r-gov24-999000000012" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999044&amp;bnefType=all&amp;svcId=999000000012"><span class="dd">상시</span><span class="tx"><b>훈련연장급여</b><small>○ 다음의 요건을 모두 갖춘 경우에 훈련을 받도록 지시할 수 있고, 지시 받은 훈련을 받는 사람
- - 직업능력개발훈련을 받으면 재취업이 쉽다고 인정될 것
- - 국가기술자격증이 없거나 있는 경우에도 그 기술에 대한 노동시장의 수요가 급격히 감소하였을 것
- - 최근 1년간 직업능력개발훈련을 받은 사실이 없어야 함
- - 고용센터의 직업소개 또는 집단, 심층상담에 3회 이상 응하였으나 취업하지 못한 경우</small></span><span class="ar">›</span></a><a id="r-gov24-B55201400002" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002237&amp;bnefType=all&amp;svcId=B55201400002"><span class="dd">상시</span><span class="tx"><b>구직자 직업훈련(취업지원) 및 훈련장려금 지급(한국폴리텍대학)</b><small>취업을 희망하는 만15세 이상 구직자 등
+※ 동 사업을 지원받은지 2년이 경과되지 않은 가구</small></span><span class="ar">›</span></a><details><summary>5건 더 보기</summary><a id="r-gov24-B55201400002" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002237&amp;bnefType=all&amp;svcId=B55201400002"><span class="dd">상시</span><span class="tx"><b>구직자 직업훈련(취업지원) 및 훈련장려금 지급(한국폴리텍대학)</b><small>취업을 희망하는 만15세 이상 구직자 등
 ※ 과정별 지원자격이 상이하므로, 홈페이지 모집요강 참고</small></span><span class="ar">›</span></a><a id="r-gov24-B55370100044" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2182516&amp;bnefType=all&amp;svcId=B55370100044"><span class="dd">상시</span><span class="tx"><b>청년미래적금</b><small>○ 가입대상 : 개인소득 및 가구소득 기준을 모두 충족하는 19~34세 청년
 - (개인소득) 총급여 7,500만원(종합소득 6,300만원) 이하 또는 연매출 3억원 이하
 - (가구소득) 기준중위소득 200% 이하</small></span><span class="ar">›</span></a><a id="r-gov24-PTR000051505" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999053&amp;bnefType=all&amp;svcId=PTR000051505"><span class="dd">상시</span><span class="tx"><b>국비유학생 선발 파견</b><small>○ 국내 4년제 대학 및 이와 동등한 자격을 가진 자로서 해외 석박사 유학을 희망하는 자
   - 꿈나래 전형(구 저소득층 특별전형)은 기초생활보장 수급자, 차상위계층, 기준중위소득 일정범위 이하의 자, 한부모가족 지원 대상자, 장애인등록자
-  - 기술기능인 전형은 특성화고 또는 마이스터고 졸업자로서 중소기업 1년 이상 재직 경력이 있는 자</small></span><span class="ar">›</span></a><a id="r-gov24-SD0000003474" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=549102&amp;bnefType=all&amp;svcId=SD0000003474"><span class="dd">상시</span><span class="tx"><b>온가족보듬사업</b><small>지원대상 : 다문화가족, 1인가구, 맞벌이가족, 한부모, 조손가족 등 다양한 모든 가족</small></span><span class="ar">›</span></a><a id="r-gov24-SD0000015536" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=516503&amp;bnefType=all&amp;svcId=SD0000015536"><span class="dd">상시</span><span class="tx"><b>구직급여</b><small>○ 구직급여: 고용보험 적용 사업장에서 경영상 해고 등 비자발적으로 이직한 피보험자로서, 이직일 이전 18개월간 피보험 단위기간 180일 이상* 근무하고, 근로의 의사와 능력이 있음에도 불구하고 실업한 상태에서 적극적으로 재취업 활동을 하는 사람(일용근로자의 경우 수급자격 인정신청일이 속한 달의 직전 달 초일부터 수급자격 인정신청일까지의 근로일 수의 합이 같은 기간 동안의 총 일수의 3분의 1 미만일 것)
+  - 기술기능인 전형은 특성화고 또는 마이스터고 졸업자로서 중소기업 1년 이상 재직 경력이 있는 자</small></span><span class="ar">›</span></a><a id="r-gov24-SD0000015536" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=516503&amp;bnefType=all&amp;svcId=SD0000015536"><span class="dd">상시</span><span class="tx"><b>구직급여</b><small>○ 구직급여: 고용보험 적용 사업장에서 경영상 해고 등 비자발적으로 이직한 피보험자로서, 이직일 이전 18개월간 피보험 단위기간 180일 이상* 근무하고, 근로의 의사와 능력이 있음에도 불구하고 실업한 상태에서 적극적으로 재취업 활동을 하는 사람(일용근로자의 경우 수급자격 인정신청일이 속한 달의 직전 달 초일부터 수급자격 인정신청일까지의 근로일 수의 합이 같은 기간 동안의 총 일수의 3분의 1 미만일 것)
 
  * (예술인) 이직일 이전 24개월간 피보험단위기간 9개월 이상(예술인으로서 3개월 이상)
     (노무제공자) 이직일 이전 24개월간 피보험단위기간 12개월 이상(노무제공자로서 3개월 이상)
@@ -367,10 +309,10 @@ html[data-theme=light] #msgr{--m-fg:#191F28;--m-sub:rgba(25,31,40,.66);--m-line:
   var C=JSON.parse(document.getElementById('msgr-data').textContent);
   var $=function(s){return root.querySelector(s)};
   var panel=$('.wrap'),fab=$('.fab'),log=$('.log'),go=$('.go'),sub=$('.head small'),dot=$('.fab .dot');
-  var sb=null,user=null,busy=false,coolUntil=0,unread=0,greeted=false;
+  var sb=null,user=null,busy=false,coolUntil=0,unread=0,greeted=false,counting=false;
   var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-  function push(node){log.appendChild(node);log.scrollTop=log.scrollHeight;if(panel.hidden&&node.classList.contains('bot')){unread++;dot.textContent=unread;dot.hidden=false}return node}
+  function push(node){log.appendChild(node);log.scrollTop=log.scrollHeight;if(panel.hidden&&counting&&node.classList.contains('bot')){unread++;dot.textContent=unread;dot.hidden=false}return node}
   function bot(text){return push(el('div','msg bot',text))}
   function me(text){return push(el('div','msg me',text))}
   function open(v){panel.hidden=!v;fab.setAttribute('aria-expanded',v);if(v){unread=0;dot.hidden=true;log.scrollTop=log.scrollHeight}try{sessionStorage.setItem('msgr-open',v?'1':'0')}catch(e){}}
@@ -418,12 +360,12 @@ html[data-theme=light] #msgr{--m-fg:#191F28;--m-sub:rgba(25,31,40,.66);--m-line:
   async function signed(u){
     if(user&&u&&user.id===u.id)return;
     user=u;paint();
-    if(u&&!greeted){greeted=true;await history();bot(nameOf(u)+' 님, 연결됐어요. "지금 소식 받기"를 누르면 방금 확인한 AI 모델 소식을 여기로 보내 드려요.');open(true)}
+    if(u&&!greeted){greeted=true;await history();bot(nameOf(u)+' 님, 연결됐어요. "지금 소식 받기"를 누르면 방금 확인한 AI 모델 소식을 여기로 보내 드려요.');var j=null;try{j=sessionStorage.getItem('msgr-login');sessionStorage.removeItem('msgr-login')}catch(e){}if(j)open(true)}
     paint();
   }
   async function ask(){
     if(busy||!user)return;
-    busy=true;paint();me('지금 소식 알려 줘');
+    busy=true;counting=true;paint();me('지금 소식 알려 줘');
     var t=el('div','msg bot typing');t.appendChild(el('i'));t.appendChild(el('i'));t.appendChild(el('i'));var st=el('span','','');t.appendChild(st);push(t);
     var t0=Date.now(),done=null,fail='';
     var tick=setInterval(function(){var s=Math.round((Date.now()-t0)/1000);st.textContent=(s<6?'GitHub에 실행을 부탁했어요':s<16?'Claude를 깨우는 중이에요':'최신 모델 목록을 확인하고 정리하는 중이에요')+' · '+s+'초'},500);
@@ -453,13 +395,15 @@ html[data-theme=light] #msgr{--m-fg:#191F28;--m-sub:rgba(25,31,40,.66);--m-line:
   $('.head .x').addEventListener('click',function(){open(false);fab.focus()});
   go.addEventListener('click',function(){
     if(!sb)return;
+    if(!user){try{sessionStorage.setItem('msgr-login','1')}catch(e){}}
     if(!user)sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}});
     else ask();
   });
   $('.out').addEventListener('click',function(){if(sb)sb.auth.signOut().then(function(){user=null;greeted=false;bot('로그아웃했어요.');paint()})});
   bot('안녕하세요, 아침 브리핑이에요. 디스코드로 로그인하고 버튼을 누르면, 방금 확인한 AI 모델 소식을 이 창과 디스코드로 보내 드려요.');
   var saved=null;try{saved=sessionStorage.getItem('msgr-open')}catch(e){}
-  open(saved?saved==='1':window.innerWidth>=900&&!window.MSGR_START_CLOSED);
+  // 스스로 열리지 않는다: 사용자가 열어 둔 채 페이지를 옮겼을 때와, 방금 로그인하고 돌아왔을 때만 연다
+  open(saved==='1');
   if(!window.supabase){bot('연결 도구를 불러오지 못했어요. 새로 고침해 주세요.');go.disabled=true;return}
   sb=window.supabase.createClient(C.url,C.key);
   sb.auth.onAuthStateChange(function(ev,session){setTimeout(function(){signed(session?session.user:null)},0)});

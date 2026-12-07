@@ -119,6 +119,15 @@ html[data-theme=light] .grad{background:linear-gradient(90deg,#C8643F,#D97757 30
 .news a{font-size:clamp(1.1rem,2.2vw,1.45rem);font-weight:700;letter-spacing:-.02em;text-decoration:none;line-height:1.35}
 .news a:hover{text-decoration:underline}
 .sheet{margin-top:44px;background:var(--card);border:1px solid var(--card-line);box-shadow:var(--shadow);border-radius:24px;overflow:hidden;text-align:left}
+.g-tasks{margin:22px 0 4px}
+.g-tasks p{margin:0 0 10px;font-size:.95rem;font-weight:600;color:var(--sub)}
+.g-tasks div{display:flex;flex-wrap:wrap;gap:8px}
+.g-tasks a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:600;font-size:.95rem}
+.g-tasks a:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.g-calm{margin:14px 0 0;font-size:clamp(1rem,2vw,1.2rem);color:var(--sum);max-width:34em;line-height:1.6}
+.glance .card .s{white-space:normal;overflow:visible;line-height:1.45}
+@media (max-width:640px){.glance .cards{grid-template-columns:1fr}.glance .card .v{font-size:1.25rem}.glance .card .s{font-size:.85rem}.nav .size{display:none}.nav span{gap:10px;font-size:.76rem;white-space:nowrap}.nav b{font-size:.92rem;white-space:nowrap}}
+.glance .card .v{display:flex;align-items:center;gap:0;font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.3;overflow-wrap:anywhere}
 .sheet table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:.92rem}
 .sheet th,.sheet td{padding:14px 10px;text-align:left;border-bottom:1px solid var(--card-line);vertical-align:middle;overflow-wrap:anywhere}
 .sheet tbody tr:last-child td{border-bottom:0}
@@ -179,14 +188,16 @@ footer .in{max-width:1000px;margin:0 auto}
 <section class="glance"><div class="wrap">
   <div class="g-head"><div><p class="eyebrow" style="margin-bottom:6px">2026년 12월 7일 아침, AI 모델</p><h1><span class="grad">오늘은 새 모델이 없어요.</span></h1></div>
   <p style="margin:0;color:var(--sub);font-size:.9rem">어제 브리핑 이후</p></div>
-  <ul class="g-sum"><li>새 모델: 주어진 자료에 신규 모델 소식이 없습니다.</li><li>가격 변동: 주어진 자료에 가격 변동 내용이 없습니다.</li><li>소식: 주어진 자료에 소식 제목이 없어 요약할 내용이 없습니다.</li></ul>
+  <p class="g-calm">어제 이후 새로 나온 모델도, 값이 바뀐 모델도 없어요. 지금 쓰기 좋은 모델은 아래에서 바로 골라 보세요.</p>
+  <div class="g-tasks"><p>무슨 일에 쓰려고 하나요? 누르면 맞는 AI를 바로 알려 드려요.</p><div><a href="#ask" data-go-task="coding">코딩</a><a href="#ask" data-go-task="writing">글쓰기</a><a href="#ask" data-go-task="study">공부·어려운 질문</a><a href="#ask" data-go-task="research">자료 조사</a><a href="#ask" data-go-task="summary">요약·번역</a><a href="#ask" data-go-task="daily">가벼운 질문</a></div></div>
   <div class="cards">
-    <div class="card"><div class="k">새 모델</div><div class="v">0개</div><div class="s">가장 최근: Pixtral Large 2502, 11월 20일</div></div>
-    <div class="card"><div class="k">가장 싼 주요 모델</div><div class="v">$0.180</div><div class="s"><svg class="mk" aria-hidden="true"><use href="#lg-meta"/></svg>Llama Guard 4 12B, 약 237원</div></div>
-    <div class="card"><div class="k">가장 비싼 주요 모델</div><div class="v">$50.00</div><div class="s"><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Claude Mythos 5, 약 65,882원</div></div>
+    <div class="card"><div class="k">가장 좋은 모델</div><div class="v"><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Claude Fable 5.2</div><div class="s">성능 종합 점수가 가장 높아요</div></div>
+    <div class="card"><div class="k">가장 최근에 나온 모델</div><div class="v"><svg class="mk" aria-hidden="true"><use href="#lg-mistral"/></svg>Pixtral Large 2502</div><div class="s">11월 20일 등록</div></div>
+    <div class="card"><div class="k">가성비 좋은 모델</div><div class="v"><svg class="mk" aria-hidden="true"><use href="#lg-google"/></svg>Gemini 4 Hydrogen</div><div class="s">성능은 1위의 83%인데 값은 약 5분의 1이에요</div></div>
   </div>
-  <div class="trio"><a class="t-anthropic" href="#tiles"><span class="badge"><svg class="lg" aria-hidden="true"><use href="#lg-anthropic"/></svg></span><span style="min-width:0"><b>Claude Fable 5.2</b><small>11월 9일 등록, 출력 $40.00</small></span></a><a class="t-openai" href="#tiles"><span class="badge"><svg class="lg" aria-hidden="true"><use href="#lg-openai"/></svg></span><span style="min-width:0"><b>GPT-6.2 Astra Pro</b><small>11월 17일 등록, 출력 $40.00</small></span></a><a class="t-google" href="#tiles"><span class="badge"><svg class="lg" aria-hidden="true"><use href="#lg-google"/></svg></span><span style="min-width:0"><b>Gemini 4 Neon</b><small>11월 18일 등록, 출력 $15.00</small></span></a></div>
+  <div class="trio"><a class="t-anthropic" href="#tiles"><span class="badge"><svg class="lg" aria-hidden="true"><use href="#lg-anthropic"/></svg></span><span style="min-width:0"><b>Claude Fable 5.2</b><small>11월 9일 등록</small></span></a><a class="t-openai" href="#tiles"><span class="badge"><svg class="lg" aria-hidden="true"><use href="#lg-openai"/></svg></span><span style="min-width:0"><b>GPT-6.2 Astra Pro</b><small>11월 17일 등록</small></span></a><a class="t-google" href="#tiles"><span class="badge"><svg class="lg" aria-hidden="true"><use href="#lg-google"/></svg></span><span style="min-width:0"><b>Gemini 4 Neon</b><small>11월 18일 등록</small></span></a></div>
   <a class="more" href="#more">자세히 보기 ↓</a>
+  <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-go-task]');if(!a)return;var b=document.querySelector('#ask [data-task="'+a.getAttribute('data-go-task')+'"]');if(b)b.click()})</script>
 </div></section>
 <div id="more"></div>
 <section class="stage hero" data-stage style="height:150vh"><div class="pin"><div class="orbs" aria-hidden="true"><svg class="orb" style="left:26%;top:34%;--dx:-18;--dy:-22;--glow:rgba(217,119,87,.55)"><use href="#lg-anthropic"/></svg><svg class="orb" style="left:74%;top:30%;--dx:20;--dy:-18;--glow:rgba(16,163,127,.5)"><use href="#lg-openai"/></svg><svg class="orb" style="left:50%;top:80%;--dx:0;--dy:26;--glow:rgba(155,114,203,.6)"><use href="#lg-google"/></svg></div>
@@ -194,7 +205,7 @@ footer .in{max-width:1000px;margin:0 auto}
   <p class="lead">어제 브리핑 이후 새로 등록된 모델은 없어요. 아래에서 최근 7일 동안 나온 모델과 주요 모델의 오늘 가격을 볼 수 있어요.</p></div>
   <div class="scroll-hint">아래로 내려 보세요</div></div></section>
 
-<section class="stage facts" data-stage><div class="pin"><div class="fact"><p class="eyebrow">가장 싼 주요 모델</p><div class="who"><svg class="mk" aria-hidden="true"><use href="#lg-meta"/></svg>Llama Guard 4 12B</div><div class="price" data-to="0.18" data-pre="$" data-dec="2">$0.18</div><div class="won">출력 100만 토큰, 약 237원</div></div><div class="fact"><p class="eyebrow">가장 비싼 주요 모델</p><div class="who"><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Claude Mythos 5</div><div class="price" data-to="50" data-pre="$" data-dec="2">$50.00</div><div class="won">출력 100만 토큰, 약 65,882원</div></div><div class="fact"><p class="eyebrow">가장 최근에 등록된 모델</p><div class="who"><svg class="mk" aria-hidden="true"><use href="#lg-mistral"/></svg>Pixtral Large 2502</div><div class="price">11월 20일</div><div class="won">Mistral, 출력 $6.00</div></div><div class="dots"><i></i><i></i><i></i></div></div></section>
+<section class="stage facts" data-stage><div class="pin"><div class="fact"><p class="eyebrow">가장 좋은 모델</p><div class="who"><svg class="mk" aria-hidden="true"><use href="#lg-anthropic"/></svg>Claude Fable 5.2</div><div class="price">성능 1위</div><div class="won">성능 종합 점수가 가장 높아요</div></div><div class="fact"><p class="eyebrow">가장 최근에 등록된 모델</p><div class="who"><svg class="mk" aria-hidden="true"><use href="#lg-mistral"/></svg>Pixtral Large 2502</div><div class="price">11월 20일</div><div class="won">Mistral가 새로 내놓았어요</div></div><div class="fact"><p class="eyebrow">가성비 좋은 모델</p><div class="who"><svg class="mk" aria-hidden="true"><use href="#lg-google"/></svg>Gemini 4 Hydrogen</div><div class="price">가성비 1위</div><div class="won">성능은 1위의 83%인데 값은 약 5분의 1이에요</div></div><div class="dots"><i></i><i></i><i></i></div></div></section>
 
 <section class="light" id="tiles"><div class="sec center">
   <p class="eyebrow rv">Claude, GPT, Gemini</p><h2 class="big rv d1">3사의 가장 새로운 모델.</h2>
@@ -485,10 +496,10 @@ html[data-theme=light] #msgr{--m-fg:#191F28;--m-sub:rgba(25,31,40,.66);--m-line:
   var C=JSON.parse(document.getElementById('msgr-data').textContent);
   var $=function(s){return root.querySelector(s)};
   var panel=$('.wrap'),fab=$('.fab'),log=$('.log'),go=$('.go'),sub=$('.head small'),dot=$('.fab .dot');
-  var sb=null,user=null,busy=false,coolUntil=0,unread=0,greeted=false;
+  var sb=null,user=null,busy=false,coolUntil=0,unread=0,greeted=false,counting=false;
   var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
-  function push(node){log.appendChild(node);log.scrollTop=log.scrollHeight;if(panel.hidden&&node.classList.contains('bot')){unread++;dot.textContent=unread;dot.hidden=false}return node}
+  function push(node){log.appendChild(node);log.scrollTop=log.scrollHeight;if(panel.hidden&&counting&&node.classList.contains('bot')){unread++;dot.textContent=unread;dot.hidden=false}return node}
   function bot(text){return push(el('div','msg bot',text))}
   function me(text){return push(el('div','msg me',text))}
   function open(v){panel.hidden=!v;fab.setAttribute('aria-expanded',v);if(v){unread=0;dot.hidden=true;log.scrollTop=log.scrollHeight}try{sessionStorage.setItem('msgr-open',v?'1':'0')}catch(e){}}
@@ -536,12 +547,12 @@ html[data-theme=light] #msgr{--m-fg:#191F28;--m-sub:rgba(25,31,40,.66);--m-line:
   async function signed(u){
     if(user&&u&&user.id===u.id)return;
     user=u;paint();
-    if(u&&!greeted){greeted=true;await history();bot(nameOf(u)+' 님, 연결됐어요. "지금 소식 받기"를 누르면 방금 확인한 AI 모델 소식을 여기로 보내 드려요.');open(true)}
+    if(u&&!greeted){greeted=true;await history();bot(nameOf(u)+' 님, 연결됐어요. "지금 소식 받기"를 누르면 방금 확인한 AI 모델 소식을 여기로 보내 드려요.');var j=null;try{j=sessionStorage.getItem('msgr-login');sessionStorage.removeItem('msgr-login')}catch(e){}if(j)open(true)}
     paint();
   }
   async function ask(){
     if(busy||!user)return;
-    busy=true;paint();me('지금 소식 알려 줘');
+    busy=true;counting=true;paint();me('지금 소식 알려 줘');
     var t=el('div','msg bot typing');t.appendChild(el('i'));t.appendChild(el('i'));t.appendChild(el('i'));var st=el('span','','');t.appendChild(st);push(t);
     var t0=Date.now(),done=null,fail='';
     var tick=setInterval(function(){var s=Math.round((Date.now()-t0)/1000);st.textContent=(s<6?'GitHub에 실행을 부탁했어요':s<16?'Claude를 깨우는 중이에요':'최신 모델 목록을 확인하고 정리하는 중이에요')+' · '+s+'초'},500);
@@ -571,13 +582,15 @@ html[data-theme=light] #msgr{--m-fg:#191F28;--m-sub:rgba(25,31,40,.66);--m-line:
   $('.head .x').addEventListener('click',function(){open(false);fab.focus()});
   go.addEventListener('click',function(){
     if(!sb)return;
+    if(!user){try{sessionStorage.setItem('msgr-login','1')}catch(e){}}
     if(!user)sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}});
     else ask();
   });
   $('.out').addEventListener('click',function(){if(sb)sb.auth.signOut().then(function(){user=null;greeted=false;bot('로그아웃했어요.');paint()})});
   bot('안녕하세요, 아침 브리핑이에요. 디스코드로 로그인하고 버튼을 누르면, 방금 확인한 AI 모델 소식을 이 창과 디스코드로 보내 드려요.');
   var saved=null;try{saved=sessionStorage.getItem('msgr-open')}catch(e){}
-  open(saved?saved==='1':window.innerWidth>=900&&!window.MSGR_START_CLOSED);
+  // 스스로 열리지 않는다: 사용자가 열어 둔 채 페이지를 옮겼을 때와, 방금 로그인하고 돌아왔을 때만 연다
+  open(saved==='1');
   if(!window.supabase){bot('연결 도구를 불러오지 못했어요. 새로 고침해 주세요.');go.disabled=true;return}
   sb=window.supabase.createClient(C.url,C.key);
   sb.auth.onAuthStateChange(function(ev,session){setTimeout(function(){signed(session?session.user:null)},0)});
