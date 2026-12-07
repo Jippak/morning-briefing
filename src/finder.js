@@ -67,7 +67,12 @@ async function fetchAllNow(name) {
   const key = process.env.DATA_GO_KR_KEY;
   const rows = [];
   for (let page = 1; page <= 30; page++) {
-    const d = await fetchJson(`https://api.odcloud.kr/api/gov24/v3/${name}?page=${page}&perPage=1000&returnType=JSON&serviceKey=${encodeURIComponent(key)}`, { timeout: 60000 });
+    // 서버가 가끔 500을 낸다(2026-12-07). 잠깐 쉬고 두 번 더 해 본다
+    let d = null;
+    for (let tryNo = 0; ; tryNo++) {
+      try { d = await fetchJson(`https://api.odcloud.kr/api/gov24/v3/${name}?page=${page}&perPage=1000&returnType=JSON&serviceKey=${encodeURIComponent(key)}`, { timeout: 60000 }); break; }
+      catch (e) { if (tryNo >= 2) throw e; await new Promise((r) => setTimeout(r, 4000 * (tryNo + 1))); }
+    }
     const got = d.data || [];
     rows.push(...got);
     if (!got.length || rows.length >= (d.totalCount || d.matchCount || 0)) break;

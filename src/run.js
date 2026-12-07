@@ -100,7 +100,7 @@ let ownerPicks = null; // AI가 주인 조건에 맞다고 본 정책. 지원금
 async function policyBriefing() {
   const problems = [];
   const profile = loadProfile();
-  const got = await safe('정책 자료', () => getPolicies(profile, { demo: args.has('--demo') }), { isDemo: true, items: [] }, problems);
+  const got = await safe('정책 자료', () => getPolicies(profile, { demo: args.has('--demo') }), { isDemo: true, items: [], failed: true }, problems);
   const { isDemo } = got;
   problems.push(...(got.problems || []));
   let items = got.items;
@@ -124,7 +124,9 @@ async function policyBriefing() {
   // D-3: 전에 알려 준 정책 중 마감이 3일 이내로 남은 것 (같은 정책은 한 번만 다시 알림)
   const soon = items.filter((p) => p.dLeft !== null && p.dLeft <= 3 && (seen.has(p.id) || isDemo) && !reminded.has(p.id));
   if (aiProblem()) problems.push('AI 판정: ' + aiProblem());
-  renderPolicy(day, { isDemo, fresh, soon, all: items, problems });
+  // 자료를 못 받은 날에 이미 만들어 둔 오늘 페이지가 있으면, 빈 페이지로 덮어쓰지 않는다
+  const keep = got.failed && process.env.DATA_GO_KR_KEY && fs.existsSync(path.join(DOCS, day.date, 'policy.html'));
+  if (!keep) renderPolicy(day, { isDemo, fresh, soon, all: items, problems });
 
   if (!isDemo) {
     state.seenPolicies = [...new Set([...seen, ...items.map((p) => p.id)])];

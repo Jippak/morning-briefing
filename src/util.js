@@ -22,6 +22,10 @@ export function loadProfile() {
   return { ...JSON.parse(fs.readFileSync(file, 'utf8')), _isExample: file === example };
 }
 
+// 오류 글에 주소를 실을 때는 물음표 뒤(열쇠가 들어 있을 수 있다)를 뗀다.
+// 2026-12-07: 정부 자료 서버가 500을 내자 serviceKey 가 든 주소가 오류 글에 실려 공개 페이지에 올라간 적이 있다.
+export const safeUrl = (url) => String(url).split('?')[0];
+
 export async function fetchText(url, opts = {}) {
   const res = await fetch(url, {
     ...opts,
@@ -29,7 +33,7 @@ export async function fetchText(url, opts = {}) {
     signal: AbortSignal.timeout(opts.timeout || 20000),
   });
   if (!res.ok) {
-    const err = new Error(`${url} → HTTP ${res.status}`);
+    const err = new Error(`${safeUrl(url)} → HTTP ${res.status}`);
     err.status = res.status;
     throw err;
   }
@@ -67,7 +71,7 @@ export async function safe(name, fn, fallback, problems) {
   try {
     return await fn();
   } catch (e) {
-    problems.push(`${name}: ${e.message}`);
+    problems.push(`${name}: ${String(e.message).replace(/\?\S*/g, '')}`); // 주소의 물음표 뒤(열쇠)는 싣지 않는다
     return fallback;
   }
 }
