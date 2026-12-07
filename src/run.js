@@ -126,7 +126,10 @@ async function policyBriefing() {
   if (aiProblem()) problems.push('AI 판정: ' + aiProblem());
   // 자료를 못 받은 날에 이미 만들어 둔 오늘 페이지가 있으면, 빈 페이지로 덮어쓰지 않는다
   const keep = got.failed && process.env.DATA_GO_KR_KEY && fs.existsSync(path.join(DOCS, day.date, 'policy.html'));
-  if (!keep) renderPolicy(day, { isDemo, fresh, soon, all: items, problems });
+  // 페이지 위에 보여 줄 '지금 보고 있는 조건' 꼬리표(지원금 찾기의 처음 조건과 같은 것. 소득은 싣지 않는다)
+  const fd = profile.finder || {};
+  const cond = fd.sido ? [[fd.sido, fd.sgg].filter(Boolean).join(' '), profile.birthYear ? '만 ' + (Number(day.date.slice(0, 4)) - profile.birthYear) + '세' : '', fd.marry === 1 ? '미혼' : fd.marry === 2 ? '기혼' : '', ...(fd.person || []), ...(fd.home || [])] : [];
+  if (!keep) renderPolicy(day, { isDemo, fresh, soon, all: items, problems, cond });
 
   if (!isDemo) {
     state.seenPolicies = [...new Set([...seen, ...items.map((p) => p.id)])];
