@@ -379,6 +379,9 @@ html[data-theme=light] #msgr{--m-fg:#191F28;--m-sub:rgba(25,31,40,.66);--m-line:
 #msgr .mod{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;margin-top:6px;background:var(--m-num)}
 #msgr .mod.first{padding:12px;background:linear-gradient(135deg,rgba(110,123,255,.28),rgba(0,194,168,.18));border:1px solid var(--m-edge)}
 #msgr .mod .av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;color:#fff;background:var(--m-grad)}
+#msgr .mod .av.logo{background:#fff;color:#111;box-shadow:0 0 0 1px var(--m-line)}
+#msgr .mod .av.logo svg{width:58%;height:58%}
+#msgr .mod.first .av.logo{box-shadow:0 0 14px rgba(123,92,255,.55)}
 #msgr .mod.first .av{width:38px;height:38px;font-size:16px;box-shadow:0 0 14px rgba(123,92,255,.55)}
 #msgr .mod .tx{flex:1;min-width:0}
 #msgr .mod strong{display:block;font-size:14px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -445,6 +448,14 @@ html[data-theme=light] #msgr{--m-fg:#191F28;--m-sub:rgba(25,31,40,.66);--m-line:
   function hm(iso){var d=new Date(iso);return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
   function usd(v){return v===0?'무료':'$'+(v<1?v.toFixed(3):v.toFixed(2))}
   function nameOf(u){var m=u.user_metadata||{};return (m.custom_claims&&m.custom_claims.global_name)||m.full_name||m.name||'디스코드 사용자'}
+  // 회사 로고 동그라미: 페이지에 로고 그림(AI 페이지의 #lg-회사)이 있으면 그것을, 없으면 회사 첫 글자를 넣는다
+  var LG={Anthropic:'anthropic',OpenAI:'openai',Google:'google',Meta:'meta',xAI:'xai',Mistral:'mistral',DeepSeek:'deepseek'};
+  function avatar(company){
+    var id=LG[company]?'lg-'+LG[company]:'';
+    if(!id||!document.getElementById(id))return el('i','av',String(company||'?').slice(0,1));
+    var box=el('i','av logo'),NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),use=document.createElementNS(NS,'use');
+    use.setAttribute('href','#'+id);svg.setAttribute('aria-hidden','true');svg.appendChild(use);box.appendChild(svg);return box;
+  }
   function render(p,when){
     push(el('div','day',hm(p.checkedAt||when)+' 확인'));
     var card=el('div','msg bot card');card.appendChild(el('h4','','방금 확인한 AI 소식'));var pts=el('ul','pts');
@@ -456,7 +467,7 @@ html[data-theme=light] #msgr{--m-fg:#191F28;--m-sub:rgba(25,31,40,.66);--m-line:
     if((p.newest||[]).length){
       var box=el('div','msg bot card mods');var hd=el('div','hd');hd.appendChild(el('h4','','가장 최근에 등록된 모델'));hd.appendChild(el('em','','NEW'));box.appendChild(hd);
       p.newest.forEach(function(x,i){
-        var row=el('div','mod'+(i?'':' first'));row.appendChild(el('i','av',String(x.company||'?').slice(0,1)));
+        var row=el('div','mod'+(i?'':' first'));row.appendChild(avatar(x.company));
         var tx=el('div','tx');tx.appendChild(el('strong','',x.name));tx.appendChild(el('span','',x.company+' · '+x.released+' 등록'));row.appendChild(tx);
         row.appendChild(el('u','pr','출력 '+usd(x.outputUsd)));box.appendChild(row);
       });
