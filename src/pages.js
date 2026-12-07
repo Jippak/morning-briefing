@@ -350,7 +350,7 @@ export function renderAi(day, d) {
   const body = `
 <section class="glance"><div class="wrap">
   <div class="g-head"><div><p class="eyebrow" style="margin-bottom:6px">${esc(day.label)} 아침, AI 모델</p><h1><span class="grad">${esc(headline)}</span></h1></div>
-  <p style="margin:0;color:var(--sub);font-size:.9rem">${d.firstRun ? '첫 실행: 최근 30일치' : '어제 브리핑 이후'}</p></div>
+  ${d.firstRun ? '<p style="margin:0;color:var(--sub);font-size:.9rem">첫 실행: 최근 30일치</p>' : ''}</div>
   ${d.newModels.length || d.news?.length || d.priceChanges?.length ? `<ul class="g-sum">${sum.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : '<p class="g-calm">어제 이후 새로 나온 모델도, 값이 바뀐 모델도 없어요. 지금 쓰기 좋은 모델은 아래에서 바로 골라 보세요.</p>'}
   ${d.recommend?.picks ? `<div class="g-tasks"><p>무슨 일에 쓰려고 하나요? 누르면 맞는 AI를 바로 알려 드려요.</p><div>${TASKS.map((t) => `<a href="#ask" data-go-task="${t.key}">${esc(t.label)}</a>`).join('')}</div></div>` : ''}
   <div class="cards">
