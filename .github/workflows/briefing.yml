@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'test = 카톡을 보내지 않고 만들어만 본다 / send = 실제로 보낸다'
+        description: 'test = 알림을 보내지 않고 만들어만 본다 / send = 디스코드로 실제로 보낸다'
         type: choice
         options: [test, send]
         default: test
@@ -32,9 +32,6 @@ jobs:
       CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL || 'opus' }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       STATE_KEY: ${{ secrets.STATE_KEY }}
-      KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
-      KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
-      KAKAO_REDIRECT_URI: ${{ secrets.KAKAO_REDIRECT_URI }}
       DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
       AA_API_KEY: ${{ secrets.AA_API_KEY }}
       PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
@@ -65,7 +62,7 @@ jobs:
           case "$T" in *[[:space:]]*) echo "빈칸·줄바꿈: 있음";; *) echo "빈칸·줄바꿈: 없음";; esac
           echo "한 단어로 답해: 안녕" | claude -p --model haiku --output-format json 2>&1 | head -c 700 || true
           echo
-      - name: 보관함 풀기 (보낸 기록, 카카오 토큰, 내 조건)
+      - name: 보관함 풀기 (보낸 기록, 내 조건)
         id: pull
         run: |
           if [ "$MODE" = "send" ]; then

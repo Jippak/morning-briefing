@@ -40,7 +40,7 @@ function buildSprite() {
 }
 const logo = (c, cls = 'mk') => (BRAND[c] ? `<svg class="${cls}" aria-hidden="true"><use href="#lg-${slug(c)}"/></svg>` : `<span class="${cls} dot" aria-hidden="true">•</span>`);
 export const mark = (c) => logo(c);
-// 카톡 목록에 쓸 회사 로고 그림(docs/img, GitHub Pages 에 함께 올라감)
+// 알림 목록에 쓸 회사 로고 그림(docs/img, GitHub Pages 에 함께 올라감)
 export const logoPng = (c) => (BRAND[c] ? `img/${BRAND[c][1]}.png` : null);
 export const BRAND_LIST = Object.values(BRAND).map(([s, file]) => [s, file]);
 // 회사 여러 곳이면 묶음 그림(scripts/make-logo-combos.mjs 로 만든 것), 한 곳이면 그 회사 로고. 최대 3곳
@@ -376,7 +376,7 @@ export function renderIndex() {
   <p class="eyebrow rv">쌓인 기록</p><h2 class="big rv d1">지난 브리핑 ${days.length}일.</h2>
   <ul class="news">${days.map((x) => `<li class="rv"><span class="d">${x.slice(0, 4)}년</span><span><a href="${x}/ai.html">${md(x)} AI 모델 브리핑</a><br><a href="${x}/policy.html" style="font-size:1rem;color:var(--link)">지원 정책 브리핑</a></span></li>`).join('')}</ul>
 </div></section>
-<footer><div class="in">카카오톡으로는 매일 아침 요약 세 줄과 이 페이지 링크가 와요.</div></footer>`;
+<footer><div class="in">디스코드 서버에는 매일 아침 요약 세 줄과 이 페이지 링크가 올라와요.</div></footer>`;
   // now.html: 늘 가장 새 AI 모델 페이지로 넘겨 준다(주소 끝의 # 뒤 글자도 그대로 넘긴다). 시연 링크가 날마다 바뀌지 않게
   if (latest) write('now.html', `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>아침 브리핑</title><meta name="robots" content="noindex"></head><body><p><a href="${latest}/ai.html">오늘의 AI 모델 브리핑으로 가기</a></p><script>location.replace('${latest}/ai.html'+location.hash)</script></body></html>`);
   return write('index.html', layout({ title: '아침 브리핑', page: 'index', body, depth: 0 }));

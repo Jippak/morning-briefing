@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { ROOT, loadEnv } from '../src/util.js';
 
-const SECRETS = ['STATE_KEY', 'KAKAO_REST_API_KEY', 'KAKAO_CLIENT_SECRET', 'KAKAO_REDIRECT_URI', 'DATA_GO_KR_KEY', 'AA_API_KEY'];
+const SECRETS = ['STATE_KEY', 'DATA_GO_KR_KEY', 'AA_API_KEY'];
 const VARS = ['PAGES_BASE_URL', 'CLAUDE_MODEL'];
 
 const GH = fs.existsSync('C:/Program Files/GitHub CLI/gh.exe') ? 'C:/Program Files/GitHub CLI/gh.exe' : 'gh';

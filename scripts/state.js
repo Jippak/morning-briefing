@@ -1,5 +1,5 @@
 // 노트북 없이(GitHub에서) 돌릴 때 쓰는 보관함.
-// data 폴더(보낸 기록, 카카오 토큰, AI 판정 기록)와 profile.json(내 조건)을 한 덩어리로 묶어 암호로 잠근 뒤
+// data 폴더(보낸 기록, AI 판정 기록)와 profile.json(내 조건)을 한 덩어리로 묶어 암호로 잠근 뒤
 // 저장소의 state 가지에 state.enc 한 파일로 올린다. 저장소가 공개여도 암호(STATE_KEY) 없이는 읽을 수 없다.
 // 쓰는 법: node scripts/state.js push   (지금 PC의 것을 잠가서 올리기)
 //          node scripts/state.js pull   (내려받아 풀기)

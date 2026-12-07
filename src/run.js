@@ -1,5 +1,5 @@
 // 아침 브리핑 실행기. 노트북에서는 "9시 + 켤 때" 이 파일이 불린다.
-//   9시가 지났고 오늘 아직 안 보냈으면 → 두 브리핑을 만들어 카톡 두 통을 보낸다.
+//   9시가 지났고 오늘 아직 안 보냈으면 → 두 브리핑을 만들어 디스코드 채널에 올린다.
 //   --force : 시각·보냈는지와 상관없이 지금 만든다 (시험용)
 //   --demo  : 정책을 [예시] 가짜 자료로 돌린다
 import fs from 'node:fs';
@@ -13,10 +13,9 @@ import { getEpochScores } from './sources/epoch.js';
 import { getSelfReported } from './sources/selfreported.js';
 import { getPolicies } from './sources/policy.js';
 import { judgePolicies } from './judge.js';
-import { aiKakaoLines, koreanNews, aiProblem, aiUsage } from './summarize.js';
+import { aiBriefLines, koreanNews, aiProblem, aiUsage } from './summarize.js';
 import { getRecommendations } from './recommend.js';
 import { sendDiscord, embed } from './discord.js';
-import { sendToMe } from './kakao.js';
 import { renderAi, renderPolicy, renderIndex, DOCS, logoPng, logosPng } from './pages.js';
 import { buildFinder } from './finder.js';
 import { CARD_MAX } from './policy-page.js';
@@ -81,7 +80,7 @@ async function aiBriefing() {
   // 새 모델이 없는 날 보여 줄 것: 최근 7일 안에 나온 모델, 전체에서 가장 최근 모델
   const recent = models.filter((m) => m.created > Date.now() / 1000 - 7 * 86400).sort((a, b) => b.created - a.created);
   const newest = [...models].sort((a, b) => b.created - a.created)[0] || null;
-  const lines = await aiKakaoLines(newModels, priceChanges, news);
+  const lines = await aiBriefLines(newModels, priceChanges, news);
   // 용도별 추천: Claude 세 모델이 오늘 표를 보고 고른다. 못 만들어도 브리핑은 그대로 낸다
   const recommend = await safe('용도별 추천', () => getRecommendations(mainModels, scores, { save: !args.has('--demo'), log: (m) => console.log(m) }), null, problems);
   if (aiProblem()) problems.push('AI 요약: ' + aiProblem());
@@ -134,7 +133,7 @@ async function policyBriefing() {
   return { title: `[지원 정책 브리핑] ${day.label}`, body: lines.join('\n'), url: polUrl, problems, list: policyList({ soon, fresh, items, polUrl }) };
 }
 
-// ── 카톡 목록형 메시지 (2026-12-03): 제목 + 항목 3개 + 버튼 2개 ──
+// ── 알림에 실을 목록: 제목 + 항목 3개 + 버튼 2개 (디스코드에서는 항목이 칸으로 들어간다) ──
 const usd = (v) => (v === 0 ? '무료' : `$${v < 1 ? v.toFixed(3) : v.toFixed(2)}`);
 const daysAgo = (sec) => Math.max(0, Math.floor((Date.now() / 1000 - sec) / 86400));
 const img = (c) => (logoPng(c) ? pageUrl(logoPng(c)) : undefined);
@@ -187,7 +186,7 @@ function policyList({ soon, fresh, items: all, polUrl }) {
 }
 
 function publish() {
-  if (process.env.PUBLISH !== '1') return console.log('\n(PUBLISH=0 이라 GitHub에 올리지 않음)');
+  if (process.env.PUBLISH !== '1' || args.has('--demo')) return console.log('\n(시험이거나 PUBLISH=0 이라 GitHub에 올리지 않음)');
   const git = (...a) => execFileSync('git', a, { cwd: ROOT, stdio: 'inherit' });
   git('add', 'docs');
   try {
@@ -198,6 +197,20 @@ function publish() {
   git('push');
 }
 
+// 브리핑 한 개 → 디스코드 카드. 세 줄 요약이 본문, 목록 항목이 칸으로 들어간다
+const card = (b) => embed({ title: b.title, url: b.url, lines: String(b.body).split('\n'), fields: (b.list?.items || []).map((i) => ({ name: i.title, value: [i.desc, i.url && `[열어 보기](${i.url})`].filter(Boolean).join('\n') })) });
+
+// 디스코드로 보낸다. 웹후크가 없거나 시험(--demo)이면 outbox 폴더에 글로 남긴다
+async function deliver(message) {
+  if (process.env.DISCORD_WEBHOOK_URL && !args.has('--demo')) return sendDiscord(message);
+  const text = [message.content, ...(message.embeds || []).map((e) => [`■ ${e.title}`, e.description, ...(e.fields || []).map((f) => `- ${f.name}: ${f.value.split('\n')[0]}`), e.url].join('\n'))].join('\n\n');
+  const file = path.join(ROOT, 'outbox', `${day.date}-${Date.now()}.txt`);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, text);
+  console.log(`\n[디스코드 대신 저장] ${path.relative(ROOT, file)}\n${text}`);
+  return { sent: false };
+}
+
 try {
   // 정책을 먼저 만든다: AI 모델 페이지에 '오늘 브리핑 전체에 쓴 양'을 적으려면 정책 판정이 끝나 있어야 한다
   const policy = await policyBriefing();
@@ -206,25 +219,11 @@ try {
   // 누구나 자기 조건으로 찾는 '지원금 찾기' 페이지. 못 만들어도 브리핑은 계속한다
   if (!args.has('--demo')) await buildFinder({ docs: DOCS, date: day.date, log: (m) => console.log(m) }).catch((e) => console.log('지원금 찾기를 만들지 못했어요: ' + e.message));
   publish();
-  // --no-send: 화면만 만들어 보고 카톡은 보내지 않는다(시험용). 보낸 날짜도 적지 않는다.
+  // --no-send: 화면만 만들어 보고 알림은 보내지 않는다(시험용). 보낸 날짜도 적지 않는다.
   if (!args.has('--no-send')) {
-    // 카톡이 막혀도(연결 만료 등) 디스코드에는 보낸다. 카톡 문제는 디스코드로 알리고, 맨 끝에서 실패로 남긴다
-    let kakaoError = null;
-    try {
-      await sendToMe(ai);
-      await sendToMe(policy);
-    } catch (e) {
-      kakaoError = e;
-      console.log(e.message);
-    }
-    // 디스코드 서버에도 올린다. 디스코드가 막혀도 카톡 발송 기록은 그대로 남긴다
-    await sendDiscord({ content: `${day.label} 아침 브리핑이에요.`, embeds: [ai, policy].map((b) => embed({ title: b.title, url: b.url, lines: String(b.body).split('\n') })) }).catch((e) => console.log(e.message));
+    await deliver({ content: `${day.label} 아침 브리핑이에요.`, embeds: [ai, policy].map(card) });
     // Claude가 막힌 날은 규칙 요약으로 보낸 뒤, 이유를 따로 한 번 알린다
-    if (aiProblem()) await sendToMe({ title: '[아침 브리핑] AI가 답하지 못했어요', body: aiProblem() + ' 오늘 브리핑은 AI 없이 만들었어요.', url: pageUrl('index.html') }).catch(() => {});
-    if (kakaoError) {
-      await sendDiscord({ content: `카카오톡으로는 보내지 못했어요: ${kakaoError.message}` }).catch(() => {});
-      throw kakaoError;
-    }
+    if (aiProblem()) await deliver({ content: `AI가 답하지 못했어요: ${aiProblem()} 오늘 브리핑은 AI 없이 만들었어요.` }).catch(() => {});
     state.lastSent = day.date;
     saveState();
   }
@@ -234,6 +233,6 @@ try {
   saveState();
   const msg = `브리핑을 만들다 멈췄어요: ${e.message}`;
   console.error(msg);
-  await sendToMe({ title: '[아침 브리핑] 문제가 생겼어요', body: msg, url: pageUrl('index.html') }).catch(() => {});
+  if (!args.has('--no-send')) await deliver({ content: msg }).catch(() => {});
   process.exitCode = 1;
 }

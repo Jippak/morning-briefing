@@ -104,8 +104,8 @@ async function tryLlm(prompt) {
 
 const RULE = `규칙: 주어진 자료에 있는 사실만 쓴다. 숫자를 지어내지 않는다. 확인되지 않은 것은 "예상"이라고 표시한다.`;
 
-// 카톡에 들어갈 세 줄 요약 (약 150자)
-export async function aiKakaoLines(newModels, priceChanges, news) {
+// 알림에 들어갈 세 줄 요약 (약 150자)
+export async function aiBriefLines(newModels, priceChanges, news) {
   const llm = await tryLlm(
     `${RULE}\n다음 AI 모델 소식을 한국어 세 줄(전체 150자 이내)로 요약해. 줄마다 "• "로 시작.\n새 모델(회사, 이름, 100만 토큰당 입력 달러, 출력 달러): ${JSON.stringify(newModels.slice(0, 8).map((m) => [m.company, m.name, m.inputUsd, m.outputUsd]))}\n가격 변동: ${JSON.stringify(priceChanges)}\n소식 제목: ${JSON.stringify(news.map((n) => n.title).slice(0, 5))}`
   );
