@@ -32,7 +32,8 @@ test('embed: 긴 글은 자르고 줄을 이어 붙인다', () => {
   // 그림은 https 주소일 때만 붙는다
   const p = blocks(embed({ title: 't', fields: [{ name: 'a', value: 'b', image: 'https://example.com/a.png' }, { name: 'c', value: 'd', image: 'C:/x.png' }] }));
   assert.equal(p[1].accessory.image_url, 'https://example.com/a.png');
-  assert.equal(p[2].accessory, undefined);
+  assert.equal(p[2].type, 'divider');
+  assert.equal(p[3].accessory, undefined);
   assert.equal(esc('<!here> & <@U1>'), '&lt;!here&gt; &amp; &lt;@U1&gt;');
 });
 

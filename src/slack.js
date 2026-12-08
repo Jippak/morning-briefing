@@ -18,10 +18,12 @@ export function embed({ title, lines = [], url, fields = [], footer, icon }) {
 export function blocks(card) {
   const out = [{ type: 'context', elements: [...(card.icon ? [{ type: 'image', image_url: card.icon, alt_text: '아침 브리핑' }] : []), { type: 'mrkdwn', text: `*${link(card.url, card.title)}*` }] }];
   if (card.lines.length) out.push({ type: 'context', elements: [{ type: 'mrkdwn', text: cut(card.lines.map(esc).join('\n'), 1900) }] });
-  for (const f of card.fields) {
+  // 항목과 항목 사이에도 가는 선을 긋는다(사용자 2026-12-08: 다음 소식으로 넘어가는 곳이 구분되게)
+  card.fields.forEach((f, i) => {
     const text = cut(`*${esc(f.name)}*\n${[esc(f.value), f.url && link(f.url, '열어 보기')].filter(Boolean).join('  ·  ') || '-'}`, 1900);
+    if (i) out.push({ type: 'divider' });
     out.push({ type: 'section', text: { type: 'mrkdwn', text }, ...(f.image ? { accessory: { type: 'image', image_url: f.image, alt_text: cut(f.name, 80) } } : {}) });
-  }
+  });
   if (card.footer) out.push({ type: 'context', elements: [{ type: 'mrkdwn', text: esc(card.footer) }] });
   return out;
 }
@@ -34,7 +36,7 @@ export async function sendSlack({ content = '', embeds = [], mention = null, hea
   // header 가 있으면 큰 제목 한 줄로 시작한다. 알림 미리 보기 글(text)은 그대로 둔다
   const top = header ? [{ type: 'header', text: { type: 'plain_text', text: cut(header, 140), emoji: true } }, ...(who ? [{ type: 'context', elements: [{ type: 'mrkdwn', text: who.trim() }] }] : [])] : (text ? [{ type: 'section', text: { type: 'mrkdwn', text } }] : []);
   const body = { text: text || cut(header, 300), blocks: [...top, ...embeds.flatMap((c) => [{ type: 'divider' }, ...blocks(c)]), ...(embeds.length ? [{ type: 'divider' }] : [])].slice(0, 49) };
-  // 가로 선은 묶음 사이와 맨 끝에만 긋는다(사용자: 아래 글과 구분되게, 다만 표처럼 딱딱하지 않게). 항목 사이에는 긋지 않는다
+  // 가로 선: 묶음 사이, 항목 사이, 맨 끝(사용자: 아래 글과 구분되게, 다만 표처럼 딱딱하지 않게)
   const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`슬랙 전송 실패 HTTP ${res.status}`);
   return { sent: true };
