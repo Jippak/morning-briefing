@@ -33,7 +33,8 @@ export async function sendSlack({ content = '', embeds = [], mention = null, hea
   const text = who + esc(cut(content, 1900));
   // header 가 있으면 큰 제목 한 줄로 시작한다. 알림 미리 보기 글(text)은 그대로 둔다
   const top = header ? [{ type: 'header', text: { type: 'plain_text', text: cut(header, 140), emoji: true } }, ...(who ? [{ type: 'context', elements: [{ type: 'mrkdwn', text: who.trim() }] }] : [])] : (text ? [{ type: 'section', text: { type: 'mrkdwn', text } }] : []);
-  const body = { text: text || cut(header, 300), blocks: [...top, ...embeds.flatMap((c) => [{ type: 'divider' }, ...blocks(c)])].slice(0, 48) };
+  const body = { text: text || cut(header, 300), blocks: [...top, ...embeds.flatMap((c) => [{ type: 'divider' }, ...blocks(c)]), ...(embeds.length ? [{ type: 'divider' }] : [])].slice(0, 49) };
+  // 가로 선은 묶음 사이와 맨 끝에만 긋는다(사용자: 아래 글과 구분되게, 다만 표처럼 딱딱하지 않게). 항목 사이에는 긋지 않는다
   const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`슬랙 전송 실패 HTTP ${res.status}`);
   return { sent: true };
