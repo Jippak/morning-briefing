@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'test = 알림을 보내지 않고 만들어만 본다 / send = 실제로 보낸다 / kakao = 카카오톡 시험 한 통만 보낸다'
+        description: 'test = 알림을 보내지 않고 만들어만 본다 / send = 실제로 보낸다 / kakao = 카카오톡 시험 한 통만 보낸다 / kakaobrief = 오늘 브리핑을 카카오톡으로만 보낸다'
         type: choice
-        options: [test, send, kakao]
+        options: [test, send, kakao, kakaobrief]
         default: test
       key:
         description: '손으로 돌릴 때 넣는 열쇠 (DISPATCH_KEY). 틀리면 돌지 않는다'
@@ -79,6 +79,8 @@ jobs:
           git config user.email "358983604+Jippak@users.noreply.github.com"
           if [ "$MODE" = "kakao" ]; then
             node scripts/kakao-test.js
+          elif [ "$MODE" = "kakaobrief" ]; then
+            PUBLISH=0 node src/run.js --force --kakao-only
           elif [ "$MODE" = "send" ]; then
             PUBLISH=1 node src/run.js
           else

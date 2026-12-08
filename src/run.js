@@ -170,10 +170,12 @@ function aiList({ newModels, priceChanges, news, mainModels, firstRun, aiUrl }) 
     items.push({ title: '새 모델 없음', desc: main3[0] ? `가장 최근: ${[...main3].sort((x, y) => String(y.released).localeCompare(String(x.released)))[0].name}` : '어제 이후 새로 등록된 모델이 없어요', image: icon('spark'), url: `${aiUrl}#tiles` });
   }
   if (priceChanges.length) {
-    const c = priceChanges[0], p = pct(c.before[1], c.after[1]);
+    // 출력 가격이 바뀐 것을 먼저 보여 주고, 출력이 그대로면 입력 가격을 보여 준다
+    const c = priceChanges.find((x) => x.before[1] !== x.after[1]) || priceChanges[0];
+    const k = c.before[1] !== c.after[1] ? 1 : 0, p = pct(c.before[k], c.after[k]);
     items.push({
       title: `가격 변동 ${priceChanges.length}건: ${c.name}`,
-      desc: `출력 ${usd(c.before[1])} → ${usd(c.after[1])}${p ? ` (${Math.abs(p)}% ${p > 0 ? '인상' : '인하'})` : ''}`,
+      desc: `${k ? '출력' : '입력'} ${usd(c.before[k])} → ${usd(c.after[k])}${p ? ` (${Math.abs(p)}% ${p > 0 ? '인상' : '인하'})` : ''}`,
       image: icon('won'),
       url: aiUrl,
     });
@@ -242,7 +244,13 @@ try {
   if (!args.has('--demo')) await buildFinder({ docs: DOCS, date: day.date, profile: loadProfile(), picks: ownerPicks, log: (m) => console.log(m) }).catch((e) => console.log('지원금 찾기를 만들지 못했어요: ' + e.message));
   publish();
   // --no-send: 화면만 만들어 보고 알림은 보내지 않는다(시험용). 보낸 날짜도 적지 않는다.
-  if (!args.has('--no-send')) {
+  // --kakao-only: 카카오톡으로만 한 번 보낸다(새 양식을 눈으로 확인하는 용도). 보낸 날짜는 적지 않는다
+  if (args.has('--kakao-only')) {
+    if (!kakaoReady()) throw new Error('카카오톡 연결이 없어요');
+    await sendToMe(ai);
+    await sendToMe(policy);
+    console.log('카카오톡으로만 보냈어요');
+  } else if (!args.has('--no-send')) {
     await deliver({ content: `${day.label} 아침 브리핑이에요.`, embeds: [ai, policy].map(card) });
     // Claude가 막힌 날은 규칙 요약으로 보낸 뒤, 이유를 따로 한 번 알린다
     if (aiProblem()) await deliver({ content: `AI가 답하지 못했어요: ${aiProblem()} 오늘 브리핑은 AI 없이 만들었어요.` }).catch(() => {});
