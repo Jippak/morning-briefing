@@ -1,9 +1,9 @@
 // "지금 소식 받기" 버튼이 눌리면 GitHub에서 이 파일이 한 번 돈다.
-// 방금의 모델 목록과 소식을 가져오고, Claude가 세 줄로 정리하고, 결과를 수파베이스의 그 요청 줄에 적고, 디스코드로도 보낸다.
+// 방금의 모델 목록과 소식을 가져오고, Claude가 세 줄로 정리하고, 결과를 수파베이스의 그 요청 줄에 적고, 슬랙으로도 보낸다.
 import { getModels } from '../src/sources/openrouter.js';
 import { getNews, FEEDS } from '../src/sources/news.js';
 import { askLlmFull } from '../src/summarize.js';
-import { sendDiscord, embed } from '../src/discord.js';
+import { sendSlack, embed } from '../src/slack.js';
 
 const id = process.env.BRIEF_ID || '';
 const base = (process.env.SUPABASE_URL || '').replace(/[/]$/, '');
@@ -72,7 +72,7 @@ export function parseKo(raw, n) {
 
 async function main() {
   if (bad()) { console.error('받은 값이 올바르지 않아요.'); process.exitCode = 1; return; }
-  const rows = await (await rest(`id=eq.${id}&select=id,status,discord_id,name`)).json();
+  const rows = await (await rest(`id=eq.${id}&select=id,status,slack_id,name`)).json();
   const row = Array.isArray(rows) ? rows[0] : null;
   if (!row || row.status !== 'pending') { console.log('처리할 요청이 없어요.'); return; }
   try {
@@ -89,11 +89,11 @@ async function main() {
     if (ko) d.news = d.news.map((n, i) => ({ ...n, ko: ko[i] }));
     const usage = got ? { input: got.input, output: got.output, ms: got.ms, costUsd: got.costUsd, model: got.model || model } : null;
     const page = (process.env.PAGES_BASE_URL || '').replace(/[/]$/, '');
-    let discord = false;
+    let slack = false;
     try {
-      const sent = await sendDiscord({
-        content: `${row.discord_id ? `<@${row.discord_id}> ` : ''}방금 확인한 AI 모델 소식이에요.`,
-        mention: row.discord_id,
+      const sent = await sendSlack({
+        content: '방금 확인한 AI 모델 소식이에요.',
+        mention: row.slack_id,
         embeds: [embed({
           title: 'AI 모델 지금 소식',
           url: page ? page + '/now.html' : undefined,
@@ -102,10 +102,10 @@ async function main() {
           footer: usage ? `Claude가 정리 · 입력 ${usage.input.toLocaleString('ko-KR')} · 출력 ${usage.output.toLocaleString('ko-KR')} 토큰 · API 환산 $${usage.costUsd.toFixed(4)}` : 'AI 없이 규칙으로 정리',
         })],
       });
-      discord = sent.sent;
+      slack = sent.sent;
     } catch (e) { console.log(e.message); }
-    await finish('done', { checkedAt: new Date().toISOString(), lines, ...d, usage, discord });
-    console.log(`완료: AI ${usage ? '사용' : '미사용'}, 디스코드 ${discord ? '보냄' : '안 보냄'}`);
+    await finish('done', { checkedAt: new Date().toISOString(), lines, ...d, usage, slack });
+    console.log(`완료: AI ${usage ? '사용' : '미사용'}, 슬랙 ${slack ? '보냄' : '안 보냄'}`);
   } catch (e) {
     await finish('error', { error: '소식을 가져오다 멈췄어요.' });
     console.error('실패:', e.message);

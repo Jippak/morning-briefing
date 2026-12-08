@@ -5,10 +5,14 @@ project_id = "isymqxgrspdypgjwqzum"
 site_url = "https://jippak.github.io/morning-briefing/"
 additional_redirect_urls = ["https://jippak.github.io/morning-briefing/**", "http://127.0.0.1:8787/**"]
 
-[auth.external.discord]
+[auth.external.slack_oidc]
 enabled = true
-client_id = "env(DISCORD_CLIENT_ID)"
-secret = "env(DISCORD_CLIENT_SECRET)"
+client_id = "env(SLACK_CLIENT_ID)"
+secret = "env(SLACK_CLIENT_SECRET)"
+
+# 예전 로그인 방식은 꺼 둔다
+[auth.external.discord]
+enabled = false
 
 [functions.refresh]
 verify_jwt = false

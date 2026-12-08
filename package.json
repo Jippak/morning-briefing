@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "매일 아침 AI 모델 브리핑과 지원 정책 브리핑을 디스코드와 웹 페이지로 알려 주는 에이전트 두 개",
+  "description": "매일 아침 AI 모델 브리핑과 지원 정책 브리핑을 슬랙와 웹 페이지로 알려 주는 에이전트 두 개",
   "scripts": {
     "demo": "node src/run.js --force --demo",
     "brief": "node src/run.js",

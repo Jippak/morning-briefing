@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { digest, ruleLines, parseLines } from '../scripts/refresh-live.js';
-import { embed } from '../src/discord.js';
+import { embed, blocks, esc } from '../src/slack.js';
 
 const now = Date.parse('2026-12-06T03:00:00Z');
 const m = (name, hoursAgo, out) => ({ name, company: 'OpenAI', released: '2026-12-05', created: now / 1000 - hoursAgo * 3600, inputUsd: 1, outputUsd: out });
@@ -25,8 +25,10 @@ test('parseLines: 세 줄이 아니면 쓰지 않는다', () => {
 
 test('embed: 긴 글은 자르고 줄을 이어 붙인다', () => {
   const e = embed({ title: '제목', lines: ['가', '나'], fields: [{ name: 'n', value: '' }] });
-  assert.equal(e.description, '가\n나');
-  assert.equal(e.fields[0].value, '-');
+  assert.deepEqual(e.lines, ['가', '나']);
+  assert.ok(blocks(e)[0].text.text.includes('*제목*\n가\n나'));
+  assert.ok(blocks(e)[1].fields[0].text.endsWith('-'));
+  assert.equal(esc('<!here> & <@U1>'), '&lt;!here&gt; &amp; &lt;@U1&gt;');
 });
 
 test('소식 제목의 한국어 한 줄은 개수가 맞을 때만 쓴다', async () => {

@@ -5,11 +5,11 @@ import { ITEMS, valid, setLine } from '../scripts/connect-setup.js';
 const item = (k) => ITEMS.find((i) => i.key === k);
 
 test('valid: 준비물 모양 확인', () => {
-  assert.ok(valid(item('DISCORD_WEBHOOK_URL'), ' https://discord.com/api/webhooks/123456789012345678/abc_DEF-123\r\n'));
-  assert.equal(valid(item('DISCORD_WEBHOOK_URL'), 'https://example.com/api/webhooks/1/abc'), null);
-  assert.ok(valid(item('DISCORD_INVITE_URL'), 'https://discord.gg/AbCd123'));
-  assert.ok(valid(item('DISCORD_CLIENT_ID'), '123456789012345678'));
-  assert.equal(valid(item('DISCORD_CLIENT_ID'), 'abc'), null);
+  assert.ok(valid(item('SLACK_WEBHOOK_URL'), ' https://hooks.slack.com/' + ['services', 'T000TEST0', 'B000TEST0', 'abcDEF123abcDEF123abcDEF'].join('/') + '\r\n'));
+  assert.equal(valid(item('SLACK_WEBHOOK_URL'), 'https://example.com/services/T0/B0/abc'), null);
+  assert.ok(valid(item('SLACK_INVITE_URL'), 'https://join.slack.com/t/example/shared_invite/zt-abc123'));
+  assert.ok(valid(item('SLACK_CLIENT_ID'), '123456789012.123456789012'));
+  assert.equal(valid(item('SLACK_CLIENT_ID'), 'abc'), null);
   assert.ok(valid(item('GH_DISPATCH_PAT'), 'github_pat_' + 'aB3_'.repeat(15)));
 });
 

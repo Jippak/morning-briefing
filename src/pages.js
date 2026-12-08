@@ -418,7 +418,7 @@ export function renderIndex() {
   <p class="eyebrow rv">쌓인 기록</p><h2 class="big rv d1">지난 브리핑 ${days.length}일.</h2>
   <ul class="news">${days.map((x) => `<li class="rv"><span class="d">${x.slice(0, 4)}년</span><span><a href="${x}/ai.html">${md(x)} AI 모델 브리핑</a><br><a href="${x}/policy.html" style="font-size:1rem;color:var(--link)">지원 정책 브리핑</a></span></li>`).join('')}</ul>
 </div></section>
-<footer><div class="in">디스코드 서버에는 매일 아침 요약 세 줄과 이 페이지 링크가 올라와요.</div></footer>`;
+<footer><div class="in">슬랙 채널에는 매일 아침 요약 세 줄과 이 페이지 링크가 올라와요.</div></footer>`;
   // 링크 미리 보기 그림
   try { fs.mkdirSync(path.join(DOCS, 'img'), { recursive: true }); fs.copyFileSync(path.join(ROOT, 'src', 'og.png'), path.join(DOCS, 'img', 'og.png')); } catch { /* 그림이 없어도 페이지는 만든다 */ }
   // 알림 목록에 붙는 아이콘 그림

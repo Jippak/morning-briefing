@@ -1,4 +1,4 @@
-// 디스코드·수파베이스 연결 준비물 받기: 값을 복사하면 알아채서 .env 에 적는다.
+// 슬랙·수파베이스 연결 준비물 받기: 값을 복사하면 알아채서 .env 에 적는다.
 // 값은 화면에 찍지 않는다. 이미 받은 값은 건너뛰므로, 빠진 것만 다시 받을 때도 이 파일을 돌리면 된다.
 // 쓰는 법: node scripts/connect-setup.js        (빠진 것만)
 //          node scripts/connect-setup.js 다시   (전부 다시)
@@ -11,10 +11,10 @@ import { ROOT } from '../src/util.js';
 
 // 정규식에는 역슬래시를 쓰지 않는다([.] [/] 로 적는다)
 export const ITEMS = [
-  { key: 'DISCORD_WEBHOOK_URL', name: '디스코드 웹후크 주소', hint: 'https://discord.com/api/webhooks/ 로 시작해요', re: /^https:[/][/](discord|discordapp|canary[.]discord|ptb[.]discord)[.]com[/]api[/]webhooks[/][0-9]+[/][A-Za-z0-9_-]+$/ },
-  { key: 'DISCORD_INVITE_URL', name: '디스코드 서버 초대 링크', hint: 'https://discord.gg/ 로 시작해요', re: /^https:[/][/]discord[.](gg|com[/]invite)[/][A-Za-z0-9-]+$/ },
-  { key: 'DISCORD_CLIENT_ID', name: '디스코드 앱의 Client ID', hint: '숫자만 17~20자리예요', re: /^[0-9]{17,20}$/ },
-  { key: 'DISCORD_CLIENT_SECRET', name: '디스코드 앱의 Client Secret', hint: '영문과 숫자가 섞인 32자쯤이에요', re: /^[A-Za-z0-9_-]{24,48}$/ },
+  { key: 'SLACK_WEBHOOK_URL', name: '슬랙 웹후크 주소', hint: 'https://hooks.slack.com/services/ 로 시작해요', re: /^https:[/][/]hooks[.]slack[.]com[/]services[/][A-Za-z0-9]+[/][A-Za-z0-9]+[/][A-Za-z0-9]+$/ },
+  { key: 'SLACK_INVITE_URL', name: '슬랙 워크스페이스 초대 링크', hint: 'https://join.slack.com/ 로 시작해요', re: /^https:[/][/]join[.]slack[.]com[/][A-Za-z0-9/_~-]+$/ },
+  { key: 'SLACK_CLIENT_ID', name: '슬랙 앱의 Client ID', hint: '숫자.숫자 꼴이에요', re: /^[0-9]{8,16}[.][0-9]{8,16}$/ },
+  { key: 'SLACK_CLIENT_SECRET', name: '슬랙 앱의 Client Secret', hint: '영문과 숫자가 섞인 32자예요', re: /^[a-f0-9]{32}$/ },
   { key: 'GH_DISPATCH_PAT', name: 'GitHub 토큰', hint: 'github_pat_ 로 시작해요', re: /^github_pat_[A-Za-z0-9_]{40,}$/ },
 ];
 

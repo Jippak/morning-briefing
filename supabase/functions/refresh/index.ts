@@ -24,11 +24,11 @@ Deno.serve(async (req) => {
   const user = got?.user;
   if (authError || !user) return json({ error: 'login' }, 401);
 
-  const ident = (user.identities || []).find((i) => i.provider === 'discord');
+  const ident = (user.identities || []).find((i) => i.provider === 'slack_oidc');
   const meta = (user.user_metadata || {}) as Record<string, unknown>;
   const idData = (ident?.identity_data || {}) as Record<string, unknown>;
-  const discordId = String(idData.provider_id || idData.sub || meta.provider_id || meta.sub || '');
-  const name = String((meta.custom_claims as Record<string, unknown> | undefined)?.global_name || meta.full_name || meta.name || '').slice(0, 60);
+  const slackId = String(idData.provider_id || idData.sub || meta.provider_id || meta.sub || '');
+  const name = String(meta.name || meta.full_name || '').slice(0, 60);
 
   const now = Date.now();
   const dayAgo = new Date(now - 86400 * 1000).toISOString();
@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
   const all = await admin.from('briefs').select('id', { count: 'exact', head: true }).gte('created_at', dayAgo);
   if ((mine.count || 0) >= USER_DAY || (all.count || 0) >= ALL_DAY) return json({ error: 'daily' }, 429);
 
-  const { data: row, error: insertError } = await admin.from('briefs').insert({ user_id: user.id, discord_id: /^[0-9]{5,25}$/.test(discordId) ? discordId : null, name }).select('id').single();
+  const { data: row, error: insertError } = await admin.from('briefs').insert({ user_id: user.id, slack_id: /^[UW][A-Z0-9]{6,14}$/.test(slackId) ? slackId : null, name }).select('id').single();
   if (insertError || !row) return json({ error: 'save' }, 500);
 
   const res = await fetch(`https://api.github.com/repos/${Deno.env.get('GH_REPO')}/actions/workflows/refresh.yml/dispatches`, {

@@ -1,5 +1,5 @@
 // 아침 브리핑 실행기. 노트북에서는 "9시 + 켤 때" 이 파일이 불린다.
-//   9시가 지났고 오늘 아직 안 보냈으면 → 두 브리핑을 만들어 디스코드 채널에 올린다.
+//   9시가 지났고 오늘 아직 안 보냈으면 → 두 브리핑을 만들어 슬랙 채널에 올린다.
 //   --force : 시각·보냈는지와 상관없이 지금 만든다 (시험용)
 //   --demo  : 정책을 [예시] 가짜 자료로 돌린다
 import fs from 'node:fs';
@@ -15,7 +15,7 @@ import { getPolicies } from './sources/policy.js';
 import { judgePolicies } from './judge.js';
 import { aiBriefLines, koreanNews, aiProblem, aiUsage } from './summarize.js';
 import { getTaskPicks } from './recommend.js';
-import { sendDiscord, embed } from './discord.js';
+import { sendSlack, embed } from './slack.js';
 import { sendToMe, kakaoReady } from './kakao.js';
 import { renderAi, renderPolicy, renderIndex, DOCS, logoPng, logosPng } from './pages.js';
 import { buildFinder } from './finder.js';
@@ -143,7 +143,7 @@ async function policyBriefing() {
   return { title: `[지원 정책 브리핑] ${day.label}`, body: lines.join('\n'), url: polUrl, problems, list: policyList({ soon, fresh, items, polUrl }) };
 }
 
-// ── 알림에 실을 목록: 제목 + 항목 3개 + 버튼 2개 (디스코드에서는 항목이 칸으로 들어간다) ──
+// ── 알림에 실을 목록: 제목 + 항목 3개 + 버튼 2개 (슬랙에서는 항목이 칸으로 들어간다) ──
 const usd = (v) => (v === 0 ? '무료' : `$${v < 1 ? v.toFixed(3) : v.toFixed(2)}`);
 const daysAgo = (sec) => Math.max(0, Math.floor((Date.now() / 1000 - sec) / 86400));
 const img = (c) => (logoPng(c) ? pageUrl(logoPng(c)) : undefined);
@@ -167,7 +167,7 @@ function aiList({ newModels, priceChanges, news, mainModels, firstRun, aiUrl }) 
       url: aiUrl,
     });
   } else {
-    items.push({ title: '새 모델 없음', desc: main3[0] ? `가장 최근: ${[...main3].sort((x, y) => String(y.released).localeCompare(String(x.released)))[0].name}` : '어제 이후 새로 등록된 모델이 없어요', image: icon('spark'), url: `${aiUrl}#tiles` });
+    items.push({ title: '오늘은 새 모델이 없어요', desc: main3[0] ? `가장 최근: ${[...main3].sort((x, y) => String(y.released).localeCompare(String(x.released)))[0].name}` : '어제 이후 새로 등록된 모델이 없어요', image: logosPng(['Anthropic', 'OpenAI', 'Google']) ? pageUrl(logosPng(['Anthropic', 'OpenAI', 'Google'])) : icon('spark'), url: `${aiUrl}#tiles` });
   }
   if (priceChanges.length) {
     // 출력 가격이 바뀐 것을 먼저 보여 주고, 출력이 그대로면 입력 가격을 보여 준다
@@ -176,12 +176,12 @@ function aiList({ newModels, priceChanges, news, mainModels, firstRun, aiUrl }) 
     items.push({
       title: `가격 변동 ${priceChanges.length}건: ${c.name}`,
       desc: `${k ? '출력' : '입력'} ${usd(c.before[k])} → ${usd(c.after[k])}${p ? ` (${Math.abs(p)}% ${p > 0 ? '인상' : '인하'})` : ''}`,
-      image: icon('won'),
+      image: img(c.company) || icon('won'),
       url: aiUrl,
     });
   } else items.push({ title: '가격 변동 없음', desc: '주요 모델 가격이 어제와 같아요', image: icon('won'), url: aiUrl });
   if (news.length) {
-    items.push({ title: news[0].ko || news[0].title, desc: `${news[0].source} 공식 소식${news.length > 1 ? ` · 외 ${news.length - 1}건` : ''}`, image: icon('news'), url: aiUrl });
+    items.push({ title: news[0].ko || news[0].title, desc: `${news[0].source} 공식 소식${news.length > 1 ? ` · 외 ${news.length - 1}건` : ''}`, image: img(news[0].source.startsWith('Google') ? 'Google' : news[0].source) || icon('news'), url: aiUrl });
   } else items.push({ title: '새 공식 소식 없음', desc: 'OpenAI·Google의 새 글이 없어요', image: icon('news'), url: aiUrl });
   return { header: `AI 모델 브리핑 · ${day.label}`, items, buttons: [{ title: 'AI 모델 보기', url: aiUrl }, { title: '지원 정책', url: aiUrl.replace('ai.html', 'policy.html') }] };
 }
@@ -219,17 +219,17 @@ function publish() {
   git('push');
 }
 
-// 브리핑 한 개 → 디스코드 카드. 세 줄 요약이 본문, 목록 항목이 칸으로 들어간다
-const card = (b) => embed({ title: b.title, url: b.url, lines: String(b.body).split('\n'), fields: (b.list?.items || []).map((i) => ({ name: i.title, value: [i.desc, i.url && `[열어 보기](${i.url})`].filter(Boolean).join('\n') })) });
+// 브리핑 한 개 → 슬랙 카드. 세 줄 요약이 본문, 목록 항목이 칸으로 들어간다
+const card = (b) => embed({ title: b.title, url: b.url, lines: String(b.body).split('\n'), fields: (b.list?.items || []).map((i) => ({ name: i.title, value: i.desc || '', url: i.url })) });
 
-// 디스코드로 보낸다. 웹후크가 없거나 시험(--demo)이면 outbox 폴더에 글로 남긴다
+// 슬랙로 보낸다. 웹후크가 없거나 시험(--demo)이면 outbox 폴더에 글로 남긴다
 async function deliver(message) {
-  if (process.env.DISCORD_WEBHOOK_URL && !args.has('--demo')) return sendDiscord(message);
+  if (process.env.SLACK_WEBHOOK_URL && !args.has('--demo')) return sendSlack(message);
   const text = [message.content, ...(message.embeds || []).map((e) => [`■ ${e.title}`, e.description, ...(e.fields || []).map((f) => `- ${f.name}: ${f.value.split('\n')[0]}`), e.url].join('\n'))].join('\n\n');
   const file = path.join(ROOT, 'outbox', `${day.date}-${Date.now()}.txt`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, text);
-  console.log(`\n[디스코드 대신 저장] ${path.relative(ROOT, file)}\n${text}`);
+  console.log(`\n[슬랙 대신 저장] ${path.relative(ROOT, file)}\n${text}`);
   return { sent: false };
 }
 

@@ -1,6 +1,6 @@
 // 화면 오른쪽 아래의 "브리핑 메신저" (2026-12-06)
-// 디스코드로 로그인(수파베이스)한 뒤 "지금 소식 받기"를 누르면, 방금 확인한 AI 모델 소식이 이 창에 메시지로 도착한다.
-// 같은 소식이 디스코드 서버에도 간다. 누르는 간격과 하루 횟수는 수파베이스 함수가 제한한다.
+// 슬랙으로 로그인(수파베이스)한 뒤 "지금 소식 받기"를 누르면, 방금 확인한 AI 모델 소식이 이 창에 메시지로 도착한다.
+// 같은 소식이 슬랙 서버에도 간다. 누르는 간격과 하루 횟수는 수파베이스 함수가 제한한다.
 // 설정(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)이 없으면 아무것도 그리지 않는다. 두 값은 공개되어도 되는 값이다.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -103,7 +103,7 @@ html[data-theme=light] #msgr{--m-fg:#191F28;--m-sub:rgba(25,31,40,.66);--m-line:
 @media (prefers-reduced-motion:reduce){#msgr .typing i,#msgr .panel,#msgr .log>*{animation:none}#msgr .fab{transition:none}}
 #msgr .foot{padding:10px 16px 16px;display:flex;flex-direction:column;gap:8px}
 #msgr .go{min-height:52px;border-radius:18px;border:0;background:var(--m-grad);color:#fff;font-weight:700;font-size:15.5px;padding:0 14px;box-shadow:0 10px 24px -10px rgba(123,92,255,.9),inset 0 1px 0 rgba(255,255,255,.35)}
-#msgr .go.dc{background:linear-gradient(135deg,#5865F2,#7B5CFF)}
+#msgr .go.dc{background:linear-gradient(135deg,#4A154B,#7B5CFF)}
 #msgr .go:disabled{opacity:.55;cursor:default;box-shadow:none}
 #msgr .links{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:0 4px}
 #msgr .links a,#msgr .links button{color:var(--m-sub);background:none;border:0;padding:4px 0;text-decoration:underline}
@@ -127,7 +127,7 @@ const SCRIPT = `
   function open(v){panel.hidden=!v;fab.setAttribute('aria-expanded',v);if(v){unread=0;dot.hidden=true;log.scrollTop=log.scrollHeight}try{sessionStorage.setItem('msgr-open',v?'1':'0')}catch(e){}}
   function hm(iso){var d=new Date(iso);return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
   function usd(v){return v===0?'무료':'$'+(v<1?v.toFixed(3):v.toFixed(2))}
-  function nameOf(u){var m=u.user_metadata||{};return (m.custom_claims&&m.custom_claims.global_name)||m.full_name||m.name||'디스코드 사용자'}
+  function nameOf(u){var m=u.user_metadata||{};return m.name||m.full_name||(m.custom_claims&&m.custom_claims.global_name)||'슬랙 사용자'}
   // 회사 로고 동그라미: 메신저가 함께 실어 온 로고 그림(#mlg-회사)이 있으면 그것을, 없으면 회사 첫 글자를 넣는다
   var LG={Anthropic:'anthropic',OpenAI:'openai',Google:'google',Meta:'meta',xAI:'xai',Mistral:'mistral',DeepSeek:'deepseek'};
   function avatar(company){
@@ -166,11 +166,11 @@ const SCRIPT = `
     }
     var u=p.usage;
     push(el('div','msg bot use',u?'Claude가 정리했어요 · 입력 '+u.input.toLocaleString('ko-KR')+' · 출력 '+u.output.toLocaleString('ko-KR')+' 토큰 · '+(u.ms/1000).toFixed(1)+'초 · API 환산 $'+u.costUsd.toFixed(4)+' (구독이라 실제 결제는 없어요)':'이번에는 AI 없이 규칙으로 정리했어요.'));
-    if(p.discord)bot('디스코드 서버에도 같은 소식을 보냈어요.');
+    if(p.slack)bot('슬랙 채널에도 같은 소식을 보냈어요.');
   }
   function paint(){
     var left=Math.ceil((coolUntil-Date.now())/1000);
-    if(!user){go.textContent='디스코드로 로그인';go.className='go dc';go.disabled=false;sub.textContent='로그인하면 지금 소식을 받아 볼 수 있어요';sub.className='';$('.out').hidden=true}
+    if(!user){go.textContent='슬랙으로 로그인';go.className='go dc';go.disabled=false;sub.textContent='로그인하면 지금 소식을 받아 볼 수 있어요';sub.className='';$('.out').hidden=true}
     else{
       go.className='go';$('.out').hidden=false;sub.textContent='연결됨 · '+nameOf(user)+' 님';sub.className='on';
       if(busy){go.textContent='소식을 가져오는 중…';go.disabled=true}
@@ -194,11 +194,11 @@ const SCRIPT = `
     if(!user){menu.hidden=true;m.setAttribute('aria-expanded','false');return}
     var md=user.user_metadata||{},n=nameOf(user),img=A.querySelector('img'),av=A.querySelector('.av');
     A.querySelector('.nm').textContent=n;av.textContent=n.slice(0,1);
-    var pic=String(md.avatar_url||''),ok=pic.indexOf('https://cdn.discordapp.com/')===0;
+    var pic=String(md.avatar_url||''),ok=pic.indexOf('https://avatars.slack-edge.com/')===0||pic.indexOf('https://secure.gravatar.com/')===0||pic.indexOf('https://a.slack-edge.com/')===0;
     if(ok)img.src=pic;img.hidden=!ok;av.hidden=ok;
   }
   if(A){
-    A.querySelector('.dc').addEventListener('click',function(){if(sb)sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}})});
+    A.querySelector('.dc').addEventListener('click',function(){if(sb)sb.auth.signInWithOAuth({provider:'slack_oidc',options:{redirectTo:location.origin+location.pathname}})});
     A.querySelector('.me').addEventListener('click',function(e){e.stopPropagation();var menu=A.querySelector('.menu');menu.hidden=!menu.hidden;this.setAttribute('aria-expanded',String(!menu.hidden))});
     document.addEventListener('click',function(e){if(!A.contains(e.target)){A.querySelector('.menu').hidden=true;A.querySelector('.me').setAttribute('aria-expanded','false')}});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'){A.querySelector('.menu').hidden=true;A.querySelector('.me').setAttribute('aria-expanded','false')}});
@@ -243,11 +243,11 @@ const SCRIPT = `
   go.addEventListener('click',function(){
     if(!sb)return;
     if(!user){try{sessionStorage.setItem('msgr-login','1')}catch(e){}}
-    if(!user)sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}});
+    if(!user)sb.auth.signInWithOAuth({provider:'slack_oidc',options:{redirectTo:location.origin+location.pathname}});
     else ask();
   });
   $('.out').addEventListener('click',function(){if(sb)sb.auth.signOut().then(function(){user=null;greeted=false;acct();bot('로그아웃했어요.');paint()})});
-  bot('안녕하세요, 아침 브리핑이에요. 디스코드로 로그인하고 버튼을 누르면, 방금 확인한 AI 모델 소식을 이 창과 디스코드로 보내 드려요.');
+  bot('안녕하세요, 아침 브리핑이에요. 슬랙으로 로그인하고 버튼을 누르면, 방금 확인한 AI 모델 소식을 이 창과 슬랙로 보내 드려요.');
   var saved=null;try{saved=sessionStorage.getItem('msgr-open')}catch(e){}
   // 스스로 열리지 않는다: 사용자가 열어 둔 채 페이지를 옮겼을 때와, 방금 로그인하고 돌아왔을 때만 연다
   open(saved==='1');
@@ -262,11 +262,11 @@ const SCRIPT = `
 const ACCT_CSS = `.acct{position:relative;display:inline-flex}
 .acct[hidden],.acct [hidden]{display:none!important}
 .acct button{font:inherit;cursor:pointer}
-.acct .dc{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;letter-spacing:-.01em;border-radius:99px;border:0;background:#5865F2;color:#fff;font-weight:600}
+.acct .dc{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;letter-spacing:-.01em;border-radius:99px;border:0;background:#4A154B;color:#fff;font-weight:600}
 .acct .dc i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9}
 .acct .me{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 10px 0 4px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg,var(--ink));font-weight:600}
 .acct .me img,.acct .av{width:22px;height:22px;border-radius:50%;flex:none}
-.acct .av{background:linear-gradient(135deg,#5865F2,#9B84EE);color:#fff;font-size:.7rem;font-style:normal;display:grid;place-items:center}
+.acct .av{background:linear-gradient(135deg,#4A154B,#9B84EE);color:#fff;font-size:.7rem;font-style:normal;display:grid;place-items:center}
 .acct .nm{text-decoration:none;max-width:9em;overflow:hidden;text-overflow:ellipsis}
 .acct .lg{text-decoration:none}
 .acct .dn{font-style:normal;font-size:.6rem;color:var(--navfg,var(--sub))}
@@ -280,8 +280,8 @@ const ready = () => /^https:[/][/][a-z0-9]+[.]supabase[.]co$/.test((process.env.
 // 페이지 위쪽 메뉴에 넣는 로그인 칸. 로그인 전에는 버튼, 로그인하면 프로필(누르면 서버 들어가기·로그아웃). 설정이 없으면 빈 글자
 export function accountMenu() {
   if (!ready()) return '';
-  const invite = (process.env.DISCORD_INVITE_URL || '').trim();
-  return `<style>${ACCT_CSS}</style><div class="acct" id="acct" hidden><button type="button" class="dc"><i aria-hidden="true"></i><u class="lg">Discord</u>Login</button><button type="button" class="me" hidden aria-haspopup="true" aria-expanded="false" aria-label="내 계정"><img alt="" hidden><i class="av" aria-hidden="true"></i><u class="nm"></u><i class="dn" aria-hidden="true">▾</i></button><div class="menu" hidden><small>Discord 로그인됨</small>${/^https:[/][/]discord[.](gg|com)[/]/.test(invite) ? `<a href="${esc(invite)}" target="_blank" rel="noopener">디스코드 서버 들어가기</a>` : ''}<button type="button" class="out">로그아웃</button></div></div>`;
+  const invite = (process.env.SLACK_INVITE_URL || '').trim();
+  return `<style>${ACCT_CSS}</style><div class="acct" id="acct" hidden><button type="button" class="dc"><i aria-hidden="true"></i><u class="lg">Slack</u>Login</button><button type="button" class="me" hidden aria-haspopup="true" aria-expanded="false" aria-label="내 계정"><img alt="" hidden><i class="av" aria-hidden="true"></i><u class="nm"></u><i class="dn" aria-hidden="true">▾</i></button><div class="menu" hidden><small>Slack 로그인됨</small>${/^https:[/][/]join[.]slack[.]com[/]/.test(invite) ? `<a href="${esc(invite)}" target="_blank" rel="noopener">슬랙 워크스페이스 들어가기</a>` : ''}<button type="button" class="out">로그아웃</button></div></div>`;
 }
 
 // 설정이 없으면 빈 글자. cooldown 은 함수의 제한(초)과 같은 값을 보여 주기용으로 싣는다
@@ -289,7 +289,7 @@ export function messenger() {
   const url = (process.env.SUPABASE_URL || '').trim();
   const key = (process.env.SUPABASE_PUBLISHABLE_KEY || '').trim();
   if (!/^https:[/][/][a-z0-9]+[.]supabase[.]co$/.test(url) || !key) return '';
-  const invite = (process.env.DISCORD_INVITE_URL || '').trim();
+  const invite = (process.env.SLACK_INVITE_URL || '').trim();
   const json = JSON.stringify({ url, key, cooldown: 90 }).split('<').join(String.fromCharCode(92) + 'u003c');
   return `<style>${CSS}</style>
 ${logoSprite()}<div id="msgr">
@@ -297,8 +297,8 @@ ${logoSprite()}<div id="msgr">
     <div class="head"><div class="who"><b>브리핑 메신저</b><small></small></div><button type="button" class="x" aria-label="메신저 닫기">×</button></div>
     <div class="log" role="log" aria-live="polite"></div>
     <div class="foot">
-      <button type="button" class="go dc">디스코드로 로그인</button>
-      <div class="links">${/^https:[/][/]discord[.](gg|com)[/]/.test(invite) ? `<a href="${esc(invite)}" target="_blank" rel="noopener">디스코드 서버 들어가기</a>` : '<span></span>'}<button type="button" class="out" hidden>로그아웃</button></div>
+      <button type="button" class="go dc">슬랙으로 로그인</button>
+      <div class="links">${/^https:[/][/]join[.]slack[.]com[/]/.test(invite) ? `<a href="${esc(invite)}" target="_blank" rel="noopener">슬랙 워크스페이스 들어가기</a>` : '<span></span>'}<button type="button" class="out" hidden>로그아웃</button></div>
     </div>
   </section></div>
   <button type="button" class="fab" aria-label="브리핑 메신저 열기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.5 4.800 3.800 6.300L5 21l4.300-2.300c.9.200 1.800.300 2.700.300 5.500 0 10-3.600 10-8s-4.500-8-10-8z"/></svg><span class="dot" hidden>0</span></button>
