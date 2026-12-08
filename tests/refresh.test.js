@@ -26,8 +26,13 @@ test('parseLines: 세 줄이 아니면 쓰지 않는다', () => {
 test('embed: 긴 글은 자르고 줄을 이어 붙인다', () => {
   const e = embed({ title: '제목', lines: ['가', '나'], fields: [{ name: 'n', value: '' }] });
   assert.deepEqual(e.lines, ['가', '나']);
-  assert.ok(blocks(e)[0].text.text.includes('*제목*\n가\n나'));
-  assert.ok(blocks(e)[1].fields[0].text.endsWith('-'));
+  assert.ok(blocks(e)[0].elements[0].text.includes('*제목*'));
+  assert.equal(blocks(e)[1].elements[0].text, '가\n나');
+  assert.ok(blocks(e)[2].text.text.endsWith('-'));
+  // 그림은 https 주소일 때만 붙는다
+  const p = blocks(embed({ title: 't', fields: [{ name: 'a', value: 'b', image: 'https://example.com/a.png' }, { name: 'c', value: 'd', image: 'C:/x.png' }] }));
+  assert.equal(p[1].accessory.image_url, 'https://example.com/a.png');
+  assert.equal(p[2].accessory, undefined);
   assert.equal(esc('<!here> & <@U1>'), '&lt;!here&gt; &amp; &lt;@U1&gt;');
 });
 

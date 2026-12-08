@@ -4,6 +4,7 @@ import { getModels } from '../src/sources/openrouter.js';
 import { getNews, FEEDS } from '../src/sources/news.js';
 import { askLlmFull } from '../src/summarize.js';
 import { sendSlack, embed } from '../src/slack.js';
+import { logoPng } from '../src/pages.js';
 
 const id = process.env.BRIEF_ID || '';
 const base = (process.env.SUPABASE_URL || '').replace(/[/]$/, '');
@@ -93,12 +94,17 @@ async function main() {
     try {
       const sent = await sendSlack({
         content: '방금 확인한 AI 모델 소식이에요.',
+        header: '⚡ 방금 확인한 AI 모델 소식',
         mention: row.slack_id,
         embeds: [embed({
           title: 'AI 모델 지금 소식',
           url: page ? page + '/now.html' : undefined,
           lines: lines.map((l) => '• ' + l),
-          fields: d.newest.map((m) => ({ name: m.name, value: `${m.company} · ${m.released} 등록 · 출력 ${usd(m.outputUsd)}`, inline: false })),
+          icon: page ? page + '/img/og.png' : undefined,
+          fields: [
+            ...d.newest.map((m) => ({ name: m.name, value: `${m.company} · ${m.released} 등록 · 출력 ${usd(m.outputUsd)}`, image: page && logoPng(m.company) ? `${page}/${logoPng(m.company)}` : undefined })),
+            ...d.news.slice(0, 1).map((n) => ({ name: n.ko || n.title, value: `${n.source} 공식 소식`, url: n.link, image: page && logoPng(n.source.startsWith('Google') ? 'Google' : n.source) ? `${page}/${logoPng(n.source.startsWith('Google') ? 'Google' : n.source)}` : undefined })),
+          ],
           footer: usage ? `Claude가 정리 · 입력 ${usage.input.toLocaleString('ko-KR')} · 출력 ${usage.output.toLocaleString('ko-KR')} 토큰 · API 환산 $${usage.costUsd.toFixed(4)}` : 'AI 없이 규칙으로 정리',
         })],
       });

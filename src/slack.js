@@ -6,26 +6,34 @@ export const esc = (t) => String(t || '').split('&').join('&amp;').split('<').jo
 const link = (url, text) => (/^https:[/][/]/.test(String(url || '')) ? `<${String(url).split('|').join('%7C').split('>').join('%3E')}|${esc(text)}>` : esc(text));
 
 // 브리핑 한 개를 카드 재료로 묶는다. fields: [{ name, value, url }]
-export function embed({ title, lines = [], url, fields = [], footer }) {
-  return { title: cut(title, 250), url: url || null, lines: lines.map((l) => cut(l, 500)), fields: fields.slice(0, 10).map((f) => ({ name: cut(f.name, 250), value: cut(f.value, 500), url: f.url || null })), footer: footer ? cut(footer, 1000) : null };
+// 그림은 누구나 열 수 있는 https 주소일 때만 붙인다(슬랙이 직접 가져가서 보여 준다)
+const pic = (u) => (/^https:[/][/]/.test(String(u || '')) ? String(u) : null);
+export function embed({ title, lines = [], url, fields = [], footer, icon }) {
+  return { title: cut(title, 250), url: url || null, icon: pic(icon), lines: lines.map((l) => cut(l, 500)), fields: fields.slice(0, 10).map((f) => ({ name: cut(f.name, 250), value: cut(f.value, 500), url: f.url || null, image: pic(f.image) })), footer: footer ? cut(footer, 1000) : null };
 }
 
 // 카드 재료 → 슬랙 블록
+// 모양(2026-12-08 다시 짬. 사용자: "깔끔하게, 작은 로고 아이콘으로 시인성 좋게"):
+// 제목 줄(작은 로고 + 제목) → 요약은 작은 회색 글 → 항목마다 한 줄씩, 오른쪽에 그림
 export function blocks(card) {
-  const out = [{ type: 'section', text: { type: 'mrkdwn', text: `*${link(card.url, card.title)}*${card.lines.length ? '\n' + card.lines.map(esc).join('\n') : ''}` } }];
-  if (card.fields.length) {
-    out.push({ type: 'section', fields: card.fields.map((f) => ({ type: 'mrkdwn', text: cut(`*${esc(f.name)}*\n${[esc(f.value), f.url && link(f.url, '열어 보기')].filter(Boolean).join(' · ') || '-'}`, 1900) })) });
+  const out = [{ type: 'context', elements: [...(card.icon ? [{ type: 'image', image_url: card.icon, alt_text: '아침 브리핑' }] : []), { type: 'mrkdwn', text: `*${link(card.url, card.title)}*` }] }];
+  if (card.lines.length) out.push({ type: 'context', elements: [{ type: 'mrkdwn', text: cut(card.lines.map(esc).join('\n'), 1900) }] });
+  for (const f of card.fields) {
+    const text = cut(`*${esc(f.name)}*\n${[esc(f.value), f.url && link(f.url, '열어 보기')].filter(Boolean).join('  ·  ') || '-'}`, 1900);
+    out.push({ type: 'section', text: { type: 'mrkdwn', text }, ...(f.image ? { accessory: { type: 'image', image_url: f.image, alt_text: cut(f.name, 80) } } : {}) });
   }
   if (card.footer) out.push({ type: 'context', elements: [{ type: 'mrkdwn', text: esc(card.footer) }] });
   return out;
 }
 
-export async function sendSlack({ content = '', embeds = [], mention = null }) {
+export async function sendSlack({ content = '', embeds = [], mention = null, header = '' }) {
   const url = process.env.SLACK_WEBHOOK_URL;
   if (!url) return { sent: false };
   const who = /^[UW][A-Z0-9]{6,14}$/.test(String(mention || '')) ? `<@${mention}> ` : '';
   const text = who + esc(cut(content, 1900));
-  const body = { text, blocks: [{ type: 'section', text: { type: 'mrkdwn', text } }, ...embeds.flatMap((c, i) => [...(i || text ? [{ type: 'divider' }] : []), ...blocks(c)])].slice(0, 48) };
+  // header 가 있으면 큰 제목 한 줄로 시작한다. 알림 미리 보기 글(text)은 그대로 둔다
+  const top = header ? [{ type: 'header', text: { type: 'plain_text', text: cut(header, 140), emoji: true } }, ...(who ? [{ type: 'context', elements: [{ type: 'mrkdwn', text: who.trim() }] }] : [])] : (text ? [{ type: 'section', text: { type: 'mrkdwn', text } }] : []);
+  const body = { text: text || cut(header, 300), blocks: [...top, ...embeds.flatMap((c) => [{ type: 'divider' }, ...blocks(c)])].slice(0, 48) };
   const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`슬랙 전송 실패 HTTP ${res.status}`);
   return { sent: true };

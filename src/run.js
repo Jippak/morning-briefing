@@ -151,7 +151,10 @@ const fill = (items, extra) => { for (const x of extra) if (items.length < 3) it
 
 // 알림 목록(2026-12-08 다시 짬. 사용자: "간략하게, 시인성 있게", "지원 정책은 더 와닿게").
 // 줄마다 뜻이 정해진 아이콘이 붙는다(src/kakao-icons → docs/img/k-*.png).
-const icon = (k) => pageUrl(`img/k-${k}.png`);
+// 그림을 바꾸면 뒤의 v 숫자를 올린다(카카오톡이 예전 그림을 기억해 두기 때문)
+const icon = (k) => pageUrl(`img/k-${k}.png`) + '?v=3';
+// 정책 줄에는 관련 공식 사이트의 로고를 붙인다(사용자 요청 2026-12-08). 일자리 쪽은 고용24, 그 밖의 보조금24 정책은 정부24
+const site = (p) => (p && /취업|구직|고용|일자리|훈련|자격|근로|실업|채용|직업/.test(`${p.title} ${p.agency || ''}`) ? 'work24' : 'gov24');
 const pct = (before, after) => (before > 0 ? Math.round(((after - before) / before) * 100) : 0);
 
 // AI 모델: 늘 세 줄. 1 새 모델, 2 가격 변동, 3 한국어로 옮긴 최신 공식 소식. 없는 날에는 "없음"이라고 분명히 적는다.
@@ -199,11 +202,11 @@ function policyList({ soon, fresh, items: all, polUrl }) {
   const maybe = byNear(all.filter((p) => p.verdict && p.verdict !== '해당'));
   const news = byNear(fresh.filter((p) => !soon.includes(p)));
   const items = [];
-  if (soon.length) items.push({ title: `곧 마감 ${dd(soon[0])}: ${soon[0].title}`, desc: soon.length > 1 ? `마감 임박 ${soon.length}건 · 서둘러 확인하세요` : soon[0].agency, image: icon('clock'), url: anchor(soon[0]) });
-  if (ok.length) items.push({ title: `바로 받을 수 있어요: ${ok[0].title}`, desc: ok[0].reason || `${dd(ok[0])} · ${ok[0].agency}`, image: icon('check'), url: anchor(ok[0]) });
-  if (news.length && items.length < 3) items.push({ title: `새로 올라옴 ${news.length}건: ${news[0].title}`, desc: news.length > 1 ? names(news.slice(1)) : `${dd(news[0])} · ${news[0].agency}`, image: icon('fresh'), url: freshTop.has(news[0].id) ? anchor(news[0]) : polUrl });
-  if (maybe.length && items.length < 3) items.push({ title: `확인하면 받을 수 있는 것 ${maybe.length}건`, desc: names(maybe), image: icon('search'), url: polUrl });
-  if (!items.length) items.push({ title: all.length ? `신청해 볼 지원금 ${all.length}건` : '오늘은 조건에 맞는 지원금이 없어요', desc: all.length ? names(all) : '내일 아침에 다시 확인해요', image: icon('search'), url: polUrl });
+  if (soon.length) items.push({ title: `곧 마감 ${dd(soon[0])}: ${soon[0].title}`, desc: soon.length > 1 ? `마감 임박 ${soon.length}건 · 서둘러 확인하세요` : soon[0].agency, image: icon(site(soon[0])), url: anchor(soon[0]) });
+  if (ok.length) items.push({ title: `바로 받을 수 있어요: ${ok[0].title}`, desc: ok[0].reason || `${dd(ok[0])} · ${ok[0].agency}`, image: icon(site(ok[0])), url: anchor(ok[0]) });
+  if (news.length && items.length < 3) items.push({ title: `새로 올라옴 ${news.length}건: ${news[0].title}`, desc: news.length > 1 ? names(news.slice(1)) : `${dd(news[0])} · ${news[0].agency}`, image: icon(site(news[0])), url: freshTop.has(news[0].id) ? anchor(news[0]) : polUrl });
+  if (maybe.length && items.length < 3) items.push({ title: `확인하면 받을 수 있는 것 ${maybe.length}건`, desc: names(maybe), image: icon(items.length && site(maybe[0]) === 'work24' && items[0].image === icon('work24') ? 'gov24' : site(maybe[0])), url: polUrl });
+  if (!items.length) items.push({ title: all.length ? `신청해 볼 지원금 ${all.length}건` : '오늘은 조건에 맞는 지원금이 없어요', desc: all.length ? names(all) : '내일 아침에 다시 확인해요', image: icon('gov24'), url: polUrl });
   return { header: `지원금 ${all.length}건 · ${day.label}`, items, buttons: [{ title: '지원금 보기', url: polUrl }, { title: '내 조건으로 찾기', url: pageUrl('find.html') }] };
 }
 
@@ -220,7 +223,7 @@ function publish() {
 }
 
 // 브리핑 한 개 → 슬랙 카드. 세 줄 요약이 본문, 목록 항목이 칸으로 들어간다
-const card = (b) => embed({ title: b.title, url: b.url, lines: String(b.body).split('\n'), fields: (b.list?.items || []).map((i) => ({ name: i.title, value: i.desc || '', url: i.url })) });
+const card = (b) => embed({ title: b.title, url: b.url, lines: String(b.body).split('\n'), icon: pageUrl('img/og.png'), fields: (b.list?.items || []).map((i) => ({ name: i.title, value: i.desc || '', url: i.url, image: i.image })) });
 
 // 슬랙으로 보낸다. 웹후크가 없거나 시험(--demo)이면 outbox 폴더에 글로 남긴다
 async function deliver(message) {
@@ -252,10 +255,10 @@ try {
     console.log('카카오톡으로만 보냈어요');
   } else if (args.has('--slack-only')) {
     // --slack-only: 슬랙으로만 한 번 보낸다(양식 확인용). 보낸 날짜는 적지 않는다
-    await deliver({ content: `${day.label} 아침 브리핑이에요.`, embeds: [ai, policy].map(card) });
+    await deliver({ content: `${day.label} 아침 브리핑이에요.`, header: `☀️ ${day.label} 아침 브리핑`, embeds: [ai, policy].map(card) });
     console.log('슬랙으로만 보냈어요');
   } else if (!args.has('--no-send')) {
-    await deliver({ content: `${day.label} 아침 브리핑이에요.`, embeds: [ai, policy].map(card) });
+    await deliver({ content: `${day.label} 아침 브리핑이에요.`, header: `☀️ ${day.label} 아침 브리핑`, embeds: [ai, policy].map(card) });
     // Claude가 막힌 날은 규칙 요약으로 보낸 뒤, 이유를 따로 한 번 알린다
     if (aiProblem()) await deliver({ content: `AI가 답하지 못했어요: ${aiProblem()} 오늘 브리핑은 AI 없이 만들었어요.` }).catch(() => {});
     // 카카오톡 '나에게 보내기'는 주인만 받는 덤이다. 연결되어 있을 때만 보내고, 막혀도 브리핑은 성공으로 본다
