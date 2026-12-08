@@ -222,10 +222,10 @@ function publish() {
 // 브리핑 한 개 → 슬랙 카드. 세 줄 요약이 본문, 목록 항목이 칸으로 들어간다
 const card = (b) => embed({ title: b.title, url: b.url, lines: String(b.body).split('\n'), fields: (b.list?.items || []).map((i) => ({ name: i.title, value: i.desc || '', url: i.url })) });
 
-// 슬랙로 보낸다. 웹후크가 없거나 시험(--demo)이면 outbox 폴더에 글로 남긴다
+// 슬랙으로 보낸다. 웹후크가 없거나 시험(--demo)이면 outbox 폴더에 글로 남긴다
 async function deliver(message) {
   if (process.env.SLACK_WEBHOOK_URL && !args.has('--demo')) return sendSlack(message);
-  const text = [message.content, ...(message.embeds || []).map((e) => [`■ ${e.title}`, e.description, ...(e.fields || []).map((f) => `- ${f.name}: ${f.value.split('\n')[0]}`), e.url].join('\n'))].join('\n\n');
+  const text = [message.content, ...(message.embeds || []).map((e) => [`■ ${e.title}`, ...(e.lines || []), ...(e.fields || []).map((f) => `- ${f.name}: ${f.value}`), e.url].join('\n'))].join('\n\n');
   const file = path.join(ROOT, 'outbox', `${day.date}-${Date.now()}.txt`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, text);
@@ -250,6 +250,10 @@ try {
     await sendToMe(ai);
     await sendToMe(policy);
     console.log('카카오톡으로만 보냈어요');
+  } else if (args.has('--slack-only')) {
+    // --slack-only: 슬랙으로만 한 번 보낸다(양식 확인용). 보낸 날짜는 적지 않는다
+    await deliver({ content: `${day.label} 아침 브리핑이에요.`, embeds: [ai, policy].map(card) });
+    console.log('슬랙으로만 보냈어요');
   } else if (!args.has('--no-send')) {
     await deliver({ content: `${day.label} 아침 브리핑이에요.`, embeds: [ai, policy].map(card) });
     // Claude가 막힌 날은 규칙 요약으로 보낸 뒤, 이유를 따로 한 번 알린다
