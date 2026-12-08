@@ -152,7 +152,7 @@ const fill = (items, extra) => { for (const x of extra) if (items.length < 3) it
 // 알림 목록(2026-12-08 다시 짬. 사용자: "간략하게, 시인성 있게", "지원 정책은 더 와닿게").
 // 줄마다 뜻이 정해진 아이콘이 붙는다(src/kakao-icons → docs/img/k-*.png).
 // 그림을 바꾸면 뒤의 v 숫자를 올린다(카카오톡이 예전 그림을 기억해 두기 때문)
-const icon = (k) => pageUrl(`img/k-${k}.png`) + '?v=3';
+const icon = (k) => pageUrl(`img/k-${k}.png`) + '?v=4';
 // 정책 줄에는 관련 공식 사이트의 로고를 붙인다(사용자 요청 2026-12-08). 일자리 쪽은 고용24, 그 밖의 보조금24 정책은 정부24
 const site = (p) => (p && /취업|구직|고용|일자리|훈련|자격|근로|실업|채용|직업/.test(`${p.title} ${p.agency || ''}`) ? 'work24' : 'gov24');
 const pct = (before, after) => (before > 0 ? Math.round(((after - before) / before) * 100) : 0);
