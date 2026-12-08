@@ -421,6 +421,8 @@ export function renderIndex() {
 <footer><div class="in">디스코드 서버에는 매일 아침 요약 세 줄과 이 페이지 링크가 올라와요.</div></footer>`;
   // 링크 미리 보기 그림
   try { fs.mkdirSync(path.join(DOCS, 'img'), { recursive: true }); fs.copyFileSync(path.join(ROOT, 'src', 'og.png'), path.join(DOCS, 'img', 'og.png')); } catch { /* 그림이 없어도 페이지는 만든다 */ }
+  // 알림 목록에 붙는 아이콘 그림
+  try { const from = path.join(ROOT, 'src', 'kakao-icons'); for (const f of fs.readdirSync(from)) if (f.endsWith('.png')) fs.copyFileSync(path.join(from, f), path.join(DOCS, 'img', 'k-' + f)); } catch { /* 그림이 없어도 페이지는 만든다 */ }
   // now.html: 늘 가장 새 AI 모델 페이지로 넘겨 준다(주소 끝의 # 뒤 글자도 그대로 넘긴다). 시연 링크가 날마다 바뀌지 않게
   if (latest) write('now.html', `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>아침 브리핑</title>${ogTags('아침 브리핑: AI 모델 소식과 맞춤 지원 정책', 'AI 모델 소식과 맞춤 지원 정책을 매일 아침 정리해 드려요. Claude, GPT, Gemini의 새 모델과 내 조건에 맞는 지원금을 한눈에.')}<meta name="robots" content="noindex"></head><body><p><a href="${latest}/ai.html">오늘의 AI 모델 브리핑으로 가기</a></p><script>location.replace('${latest}/ai.html'+location.hash)</script></body></html>`);
   return write('index.html', layout({ title: '아침 브리핑', page: 'index', body, depth: 0 }));
