@@ -1,0 +1,583 @@
+<!DOCTYPE html><html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지원 정책 브리핑 2026-12-08</title><meta name="description" content="내 조건에 맞는 정부 지원금을 AI가 골라 매일 아침 알려 드려요."><meta property="og:type" content="website"><meta property="og:site_name" content="아침 브리핑"><meta property="og:title" content="아침 브리핑: 맞춤 지원 정책"><meta property="og:description" content="내 조건에 맞는 정부 지원금을 AI가 골라 매일 아침 알려 드려요."><meta property="og:image" content="https://jippak.github.io/morning-briefing/img/og.png?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://jippak.github.io/morning-briefing/img/og.png?v=4"><script>(function(){var t;try{t=localStorage.getItem('brief-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;})()</script><style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+:root{--bg:#F4F6FA;--card:#fff;--ink:#17202E;--sub:#4B5768;--mute:#8A94A3;--line:#E3E8EF;--blue:#3F56D6;--blue-d:#3246B8;--blue-l:#ECEFFE;--navy:#1B2559;--ic:#7C8CF8;--bar:#F0B429;--mk:.09;--mk2:.045;--strip:#C9D2FF;--on-navy:#fff;
+  --ok:#0A7B45;--ok-l:#E4F6EC;--warn:#B45309;--warn-l:#FFF3DC;--red:#D92D20;--red-l:#FFECEA;--soft:#F7F9FC;--chip:#EEF1F5;
+  --hero-a:#DCE8FF;--hero-b:#F3F5FF;--hero-ink:#1B2559;--mesh1:rgba(255,196,230,.55);--mesh2:rgba(160,190,255,.75);--mesh3:rgba(196,170,255,.5);--demo-bg:#FFF8E1;--demo-fg:#8A6100;--nav-bg:rgba(255,255,255,.9);--shadow:0 2px 8px rgba(11,42,91,.05);color-scheme:light}
+html[data-theme=dark]{--bg:#0F1218;--card:#1B202A;--ink:#ECEFF4;--sub:#B3BCC9;--mute:#7F8998;--line:#2B3340;--blue:#8C9DFF;--blue-d:#A9B6FF;--blue-l:rgba(140,157,255,.16);--navy:#2A3570;--ic:#5B6BE0;--bar:#D9A21B;--mk:.12;--mk2:.05;--strip:#C9D2FF;--on-navy:#fff;
+  --ok:#4FD08B;--ok-l:rgba(79,208,139,.14);--warn:#F5B95A;--warn-l:rgba(245,185,90,.14);--red:#FF7A70;--red-l:rgba(255,122,112,.15);--soft:#222835;--chip:#262D39;
+  --hero-a:#16233F;--hero-b:#12151F;--hero-ink:#E6EAFF;--mesh1:rgba(160,70,130,.28);--mesh2:rgba(60,90,200,.4);--mesh3:rgba(110,80,200,.3);--demo-bg:rgba(255,214,102,.12);--demo-fg:#FFD666;--nav-bg:rgba(15,18,24,.9);--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+[hidden]{display:none!important}
+
+.nav{position:sticky;top:0;z-index:20;height:56px;background:var(--nav-bg);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+.nav .in{max-width:1040px;margin:0 auto;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:.9rem}
+.nav b{font-size:1.05rem;font-weight:700}
+.nav span{display:flex;gap:18px;align-items:center}
+.nav a{text-decoration:none;color:var(--sub)}.nav a.on{color:var(--ink);font-weight:700}
+.theme{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:none;color:var(--sub);font:inherit;font-size:.82rem;cursor:pointer;padding:5px 11px;border-radius:99px}
+
+.hero{background:linear-gradient(180deg,var(--hero-a) 0%,var(--hero-b) 100%);border-bottom:1px solid var(--line)}
+.hero .in{max-width:1040px;margin:0 auto;padding:34px 20px 52px;display:grid;grid-template-columns:1fr 330px;gap:28px;align-items:center}
+.hero .date{margin:0;color:var(--hero-ink);font-weight:600;font-size:.92rem;opacity:.75}
+h1{margin:6px 0 10px;font-size:clamp(1.75rem,4.4vw,2.3rem);line-height:1.25;letter-spacing:-.035em;color:var(--hero-ink);font-weight:800}
+h1 em{font-style:normal;color:var(--blue)}
+.hero .lead{margin:0;color:var(--sub);max-width:30em}
+.me{background:var(--card);border-radius:20px;padding:18px 20px;box-shadow:0 8px 24px rgba(11,42,91,.08)}
+.me small{color:var(--mute);font-weight:600;font-size:.78rem}
+.me .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.me .tags span{background:var(--blue-l);color:var(--blue);font-weight:600;font-size:.8rem;padding:4px 10px;border-radius:99px}
+.me p{margin:8px 0 14px;font-size:.88rem;color:var(--sub)}
+.me a{display:flex;justify-content:center;align-items:center;height:46px;border-radius:12px;background:var(--navy);color:var(--on-navy);font-weight:700;font-size:.92rem;text-decoration:none}
+.demo{max-width:1040px;margin:14px auto 0;padding:12px 16px;border-radius:14px;background:var(--demo-bg);color:var(--demo-fg);font-size:.88rem}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 40px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-26px 0 28px}
+.stat{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat .k{font-size:.82rem;color:var(--mute);font-weight:600}
+.stat .v{font-size:1.7rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:.9rem;font-weight:600;margin-left:2px}
+.stat.ok .v{color:var(--ok)}.stat.hot .v{color:var(--red)}
+h2{font-size:1.2rem;letter-spacing:-.02em;margin:0 0 12px}
+
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:28px}
+.cat{font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 6px 12px;text-align:center}
+.cat[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-l)}
+.cat .ic{width:48px;height:48px;border-radius:14px;margin:0 auto 8px;display:grid;place-items:center;background:var(--blue-l);color:var(--blue)}
+.cat .ic svg{width:26px;height:26px}
+.cat b{display:block;font-size:.92rem}.cat span{font-size:.78rem;color:var(--mute)}
+
+.cols{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab{font:inherit;cursor:pointer;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:.86rem;font-weight:600;color:var(--sub)}
+.tab[aria-pressed=true]{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.pc{background:var(--card);border-radius:20px;padding:18px 20px;margin-bottom:12px;border:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:6px 16px}
+.pc.best{border:2px solid var(--ok)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.chip{font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:7px;background:var(--chip);color:var(--sub)}
+.c-ok{background:var(--ok-l);color:var(--ok)}.c-may{background:var(--warn-l);color:var(--warn)}.c-new,.c-chk{background:var(--red-l);color:var(--red)}.c-loc{background:var(--blue-l);color:var(--blue)}
+.pc h3{margin:4px 0 2px;font-size:1.12rem;letter-spacing:-.01em;line-height:1.4}
+.pc .what{margin:0;color:var(--sub);font-size:.92rem}
+.pc .who{margin:4px 0 0;color:var(--mute);font-size:.82rem}
+.pc .chk{grid-column:1/-1;margin:8px 0 0;background:var(--soft);border-radius:12px;padding:9px 12px;font-size:.86rem;color:var(--sub)}
+.pc .chk b{color:var(--ink);margin-right:6px}
+.pc .dd{align-self:start;text-align:right;font-weight:800;font-size:1.05rem;color:var(--hero-ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pc .dd small{display:block;font-weight:500;font-size:.75rem;color:var(--mute)}
+.pc .dd.hot{color:var(--red)}
+.pc .go{grid-column:1/-1;justify-self:start;margin-top:10px;display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:11px;background:var(--blue-l);color:var(--blue);font-weight:700;font-size:.88rem;text-decoration:none}
+.pc .go:hover{background:var(--blue);color:#fff}
+.more{width:100%;height:50px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.more.fold{margin-top:8px;height:44px;background:none;color:var(--sub);font-weight:600}
+#plist{scroll-margin-top:76px}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 22px;color:var(--mute);text-align:center}
+
+.side .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:12px}
+.side h3{margin:0 0 10px;font-size:.98rem}
+.lane{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:.88rem;text-decoration:none}
+.lane:first-of-type{border-top:0}
+.lane:hover span{text-decoration:underline}
+.lane b{font-weight:700;color:var(--hero-ink);white-space:nowrap;font-variant-numeric:tabular-nums}.lane b.hot{color:var(--red)}
+.side .none{margin:0;font-size:.86rem;color:var(--mute)}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:10px;padding:7px 0;font-size:.88rem;color:var(--sub)}
+.steps li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--navy);color:var(--on-navy);font-size:.75rem;font-weight:700;display:grid;place-items:center}
+.next{display:flex;gap:10px;margin-top:24px}
+.next a{flex:1;display:flex;align-items:center;justify-content:center;height:50px;border-radius:14px;background:var(--chip);color:var(--sub);text-decoration:none;font-weight:700}
+footer{max-width:1040px;margin:0 auto;padding:10px 20px 110px;color:var(--mute);font-size:.8rem;line-height:1.7}
+
+/* 초안 2 꾸밈: 번지는 배경, 옅은 표식(직접 그린 것. 정부 마크를 흉내 내지 않는다), 동그라미 아이콘, 색 띠 카드 */
+.strip{background:var(--navy);color:var(--strip);font-size:.78rem}
+.strip div{max-width:1040px;margin:0 auto;padding:6px 20px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(520px 300px at 8% 0%,var(--mesh1),transparent 70%),radial-gradient(560px 340px at 92% 10%,var(--mesh2),transparent 70%),radial-gradient(480px 300px at 55% 120%,var(--mesh3),transparent 70%),var(--hero-b)}
+.hero .in{position:relative;z-index:1;padding-top:44px}
+.mk{position:absolute;right:-70px;top:-90px;width:520px;height:520px;color:var(--blue);opacity:var(--mk);transform:rotate(-12deg);pointer-events:none}
+.wrap{position:relative}
+.mk2{position:absolute;left:-190px;bottom:40px;width:440px;height:440px;color:var(--blue);opacity:var(--mk2);transform:rotate(14deg);pointer-events:none}
+.me{border:1px solid var(--blue-l)}
+.stats{position:relative;z-index:2}
+.stat{border-top:3px solid var(--blue)}.stat.ok{border-top-color:var(--ok)}.stat.hot{border-top-color:var(--red)}
+h2{display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:5px;height:18px;border-radius:3px;background:var(--blue)}
+.cat{border:0;background:none;padding:6px 0}
+.cat[aria-pressed=true]{box-shadow:none}
+.cat .ic{width:76px;height:76px;border-radius:50%;background:var(--ic);color:#fff;box-shadow:0 8px 18px rgba(63,86,214,.22)}
+.cat .ic svg{width:34px;height:34px}
+.cat[aria-pressed=true] .ic{background:var(--blue);outline:3px solid var(--bg);box-shadow:0 0 0 5px var(--blue),0 8px 18px rgba(63,86,214,.3)}
+.cat[aria-pressed=true] b{color:var(--blue)}
+.cols{position:relative;z-index:1}
+.pc{border-radius:16px;border-left:5px solid var(--bar)}
+.pc.best{border:1px solid var(--line);border-left:5px solid var(--ok);background:linear-gradient(90deg,var(--ok-l),var(--card) 40%)}
+.pc .go{background:var(--blue);color:#fff}.pc .go:hover{background:var(--blue-d)}
+.side .box{border-radius:16px}
+.side .box:first-child{background:var(--navy);border:0;color:#fff}
+.side .box:first-child .lane{border-color:rgba(255,255,255,.14)}
+.side .box:first-child .lane b{color:#C9D2FF}.side .box:first-child .lane b.hot{color:#FF9B9B}
+.side .box:first-child .none{color:#C9D2FF}
+
+@media (max-width:900px){
+  .hero .in{grid-template-columns:1fr;padding-bottom:48px}
+  .cols{grid-template-columns:1fr}
+  .cats{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:560px){
+  .theme .tx{display:none}.theme{padding:5px 8px}
+  .nav .in{padding:0 14px}.nav b{font-size:.95rem}.nav span{gap:10px;font-size:.8rem}
+  .stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:12px 14px}.stat .v{font-size:1.4rem}
+  .cat .ic{width:60px;height:60px}.cat .ic svg{width:28px;height:28px}.mk{width:380px;height:380px;right:-120px}
+  .pc{grid-template-columns:1fr;padding:16px}.pc .dd{text-align:left;order:0}.pc .dd small{display:inline;margin-left:8px}
+}
+</style></head><body>
+<nav class="nav" aria-label="브리핑 메뉴"><div class="in"><b><a href="../index.html" style="text-decoration:none">아침 브리핑</a></b><span><a href="ai.html">AI 모델</a><a href="policy.html" class="on">지원 정책</a><style>.acct{position:relative;display:inline-flex}
+.acct[hidden],.acct [hidden]{display:none!important}
+.acct button{font:inherit;cursor:pointer}
+.acct .dc{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;letter-spacing:-.01em;border-radius:99px;border:0;background:#5865F2;color:#fff;font-weight:600}
+.acct .dc i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9}
+.acct .me{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 10px 0 4px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg,var(--ink));font-weight:600}
+.acct .me img,.acct .av{width:22px;height:22px;border-radius:50%;flex:none}
+.acct .av{background:linear-gradient(135deg,#5865F2,#9B84EE);color:#fff;font-size:.7rem;font-style:normal;display:grid;place-items:center}
+.acct .nm{text-decoration:none;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.acct .lg{text-decoration:none}
+.acct .dn{font-style:normal;font-size:.6rem;color:var(--navfg,var(--sub))}
+.acct .menu{position:absolute;right:0;top:38px;min-width:190px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.18);display:flex;flex-direction:column;white-space:nowrap}
+.acct .menu small{padding:8px 12px 6px;font-size:.7rem;color:var(--navfg,var(--sub));border-bottom:1px solid var(--line);margin-bottom:4px}
+.acct .menu a,.acct .menu button{padding:9px 12px;border-radius:9px;font-size:.82rem;color:var(--fg,var(--ink));text-align:left;border:0;background:none;text-decoration:none}
+.acct .menu a:hover,.acct .menu button:hover{background:var(--line)}
+.acct button:focus-visible,.acct a:focus-visible{outline:2px solid var(--link,var(--blue));outline-offset:2px}
+@media (max-width:640px){.acct .nm,.acct .dn,.acct .lg,.acct .dc i{display:none}.acct .me{padding:0 4px}.acct .dc{padding:0 10px}}</style><div class="acct" id="acct" hidden><button type="button" class="dc"><i aria-hidden="true"></i><u class="lg">Discord</u>Login</button><button type="button" class="me" hidden aria-haspopup="true" aria-expanded="false" aria-label="내 계정"><img alt="" hidden><i class="av" aria-hidden="true"></i><u class="nm"></u><i class="dn" aria-hidden="true">▾</i></button><div class="menu" hidden><small>Discord 로그인됨</small><a href="https://discord.gg/b6RsDEWh3g" target="_blank" rel="noopener">디스코드 서버 들어가기</a><button type="button" class="out">로그아웃</button></div></div><button class="theme" type="button" aria-label="화면 밝기 바꾸기" onclick="var h=document.documentElement,t=h.dataset.theme==='light'?'dark':'light';h.dataset.theme=t;try{localStorage.setItem('brief-theme',t)}catch(e){}this.querySelector('.tx').textContent=t==='light'?'다크 모드':'라이트 모드';this.querySelector('.ic').textContent=t==='light'?'☾':'☀'"><span class="ic">☀</span><span class="tx">라이트 모드</span></button></span></div></nav>
+<div class="strip"><div>정부24 공공서비스 자료 · 매일 아침 9시 갱신</div></div><header class="hero"><svg class="mk" viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="200" cy="200" r="188" stroke-width="10"/><circle cx="200" cy="200" r="160" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/><circle cx="200" cy="200" r="120" stroke-width="16"/><path d="M138 150l28 104 34-84 34 84 28-104M128 190h144M128 216h144" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M330 60l8 22 22 8-22 8-8 22-8-22-22-8 22-8z" fill="currentColor" stroke="none"/><path d="M58 300l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="currentColor" stroke="none"/></svg><div class="in"><div><p class="date">2026년 12월 8일 아침, 지원 정책</p><h1>지금 신청해 볼 지원금이<br><em>31건</em> 있어요</h1>
+<p class="lead">정부24의 지원 정책을 조건표로 거른 뒤, AI가 조건과 하나씩 비교해서 남긴 결과예요.</p></div>
+<aside class="me" aria-label="지금 보고 있는 조건"><small>지금 보고 있는 조건 (사이트 주인 예시)</small><div class="tags"><span>경상북도 구미시</span><span>만 30세</span><span>미혼</span><span>구직자·미취업</span><span>1인 가구</span><span>무주택</span></div><a href="../find.html">내 조건으로 바꿔서 찾기 →</a></aside></div></header>
+
+<main class="wrap"><svg class="mk2" viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="200" cy="200" r="188" stroke-width="10"/><circle cx="200" cy="200" r="160" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/><circle cx="200" cy="200" r="120" stroke-width="16"/><path d="M138 150l28 104 34-84 34 84 28-104M128 190h144M128 216h144" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M330 60l8 22 22 8-22 8-8 22-8-22-22-8 22-8z" fill="currentColor" stroke="none"/><path d="M58 300l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="currentColor" stroke="none"/></svg>
+<div class="stats"><div class="stat ok"><div class="k">바로 해당</div><div class="v">1<small>건</small></div></div><div class="stat"><div class="k">확인하면 받을 수 있음</div><div class="v">30<small>건</small></div></div><div class="stat"><div class="k">새로 올라옴</div><div class="v">12<small>건</small></div></div><div class="stat"><div class="k">30일 안 마감</div><div class="v">0<small>건</small></div></div></div>
+<h2>분야별로 보기</h2><div class="cats" role="group" aria-label="분야 고르기"><button type="button" class="cat" data-cat="all" aria-pressed="true"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2zM9 3h6v4H9zM8.5 12h7M8.5 16h5"/></svg></div><b>전체</b><span>31건</span></button><button type="button" class="cat" data-cat="고용·창업" aria-pressed="false"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16M11 13v2h2v-2"/></svg></div><b>고용·창업</b><span>8건</span></button><button type="button" class="cat" data-cat="생활안정" aria-pressed="false"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 9l1.8 7 1.7-5 1.7 5 1.8-7M7.5 12h9"/></svg></div><b>생활안정</b><span>7건</span></button><button type="button" class="cat" data-cat="주거·자립" aria-pressed="false"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg></div><b>주거·자립</b><span>6건</span></button><button type="button" class="cat" data-cat="문화·환경" aria-pressed="false"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></svg></div><b>문화·환경</b><span>4건</span></button><button type="button" class="cat" data-cat="etc" aria-pressed="false"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg></div><b>그 밖에</b><span>6건</span></button></div>
+<div class="cols"><section aria-label="지원 정책 목록">
+<div class="tabs" role="group" aria-label="보는 순서"><button type="button" class="tab" data-sort="rec" aria-pressed="true">추천 순</button><button type="button" class="tab" data-sort="due" aria-pressed="false">마감 빠른 순</button><button type="button" class="tab" data-sort="new" aria-pressed="false">새로 올라온 것 12</button></div>
+<div id="plist"><article class="pc best" id="p-gov24-149200005023" data-f="고용·창업" data-d="9999" data-n="0" data-i="0">
+<div class="chips"><span class="chip c-ok">AI 판단: 해당</span><span class="chip c-loc">전국</span><span class="chip">고용·창업</span></div>
+<div><h3>청년 국가기술자격시험 응시료 지원</h3><p class="what">만34세 이하 청년 대상 한국산업인력공단이 시행하는 국가기술자격시험 응시료 50%지원</p><p class="who">고용노동부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>왜 해당하나요</b>만 34세 이하 청년이면 응시료 50% 지원</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2116314&amp;bnefType=all&amp;svcId=149200005023" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-134200000045" data-f="etc" data-d="9999" data-n="0" data-i="1">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">보육·교육</span></div>
+<div><h3>평생교육이용권 지원</h3><p class="what">저소득층에게 평생교육시설 강좌를 수강할 수 있는 이용권 제공</p><p class="who">교육부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>수급자·차상위 아니나 지역특화 대상 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=762701&amp;bnefType=all&amp;svcId=134200000045" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-135200000101" data-f="etc" data-d="9999" data-n="1" data-i="2">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">보건·의료</span><span class="chip c-new">NEW</span></div>
+<div><h3>저소득층 금연치료 지원</h3><p class="what">금연치료 프로그램에 참여하는 저소득층에게 진료상담, 금연보조제 구입비용 등을 지원</p><p class="who">보건복지부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>건보료 하위 20% 여부와 금연치료 등록 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=588576&amp;bnefType=all&amp;svcId=135200000101" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-143000000006" data-f="etc" data-d="9999" data-n="0" data-i="3">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">행정·안전</span></div>
+<div><h3>생활발명 발굴 지원(생활발명 코리아)</h3><p class="what">여성이 참여하여 아이디어 창출 교육, 멘토링부터 특허출원까지 지원하는 사업</p><p class="who">지식재산처</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>여성 대상이나 성별 정보가 없음</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=557989&amp;bnefType=all&amp;svcId=143000000006" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-145000000107" data-f="주거·자립" data-d="9999" data-n="0" data-i="4">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">주거·자립</span></div>
+<div><h3>저소득층 에너지효율개선(냉방지원)</h3><p class="what">기후위기에 취약한 에너지이용 소외계층에게 고효율 벽걸이형 에어컨 보급 지원</p><p class="who">기후에너지환경부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>저소득 가구는 지자체 추천·주택 효율 불량 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2102313&amp;bnefType=all&amp;svcId=145000000107" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-148000000007" data-f="문화·환경" data-d="9999" data-n="1" data-i="5">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">문화·환경</span><span class="chip c-new">NEW</span></div>
+<div><h3>운행 자동차 저공해 조치 지원</h3><p class="what">매연 초과 차량 또는 저공해조치 의무화 차량을 대상으로 조기폐치, 저감장치 부착 등 지원</p><p class="who">기후에너지환경부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>대기관리권역 등록 특정경유차 소유 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=558379&amp;bnefType=all&amp;svcId=148000000007" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-148000000040" data-f="문화·환경" data-d="9999" data-n="1" data-i="6">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">문화·환경</span><span class="chip c-new">NEW</span></div>
+<div><h3>낙동강수계 주민지원(일반지원사업)</h3><p class="what">재산상 불이익을 받는 낙동강 상수원관리지역 주민 등에게 소득증대, 편의시설 등의 사업 지원</p><p class="who">기후에너지환경부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>상수원관리지역 토지 소유·실거주 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=591868&amp;bnefType=all&amp;svcId=148000000040" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-149200000135" data-f="고용·창업" data-d="9999" data-n="0" data-i="7">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">고용·창업</span></div>
+<div><h3>한국폴리텍대학 훈련생 훈련장려금등 지원</h3><p class="what">폴리텍대 훈련생인 15세 이상 미취업자에게 교통비 및 훈련장려금 지급</p><p class="who">고용노동부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>폴리텍대학 훈련과정 수강 여부와 출석률 불명</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=744475&amp;bnefType=all&amp;svcId=149200000135" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-149200005001" data-f="고용·창업" data-d="9999" data-n="1" data-i="8">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">고용·창업</span><span class="chip c-new">NEW</span></div>
+<div><h3>직업능력개발수당</h3><p class="what">구직급여 수급자 중 직업능력개발훈련을 받는 수급자에게 수당 지원(1일 10,320원)지급</p><p class="who">고용노동부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>구직급여 수급자격자 여부와 지시 훈련 수강 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999034&amp;bnefType=all&amp;svcId=149200005001" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-149200005002" data-f="고용·창업" data-d="9999" data-n="1" data-i="9">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">고용·창업</span><span class="chip c-new">NEW</span></div>
+<div><h3>광역구직활동비</h3><p class="what">구직급여 수급자 중 거주지에서 25km 이상 떨어진 곳에서 구직활동 시 지원</p><p class="who">고용노동부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>직업안정기관 소개로 25km 밖 구직활동 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999015&amp;bnefType=all&amp;svcId=149200005002" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-149200005007" data-f="고용·창업" data-d="9999" data-n="0" data-i="10">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">고용·창업</span></div>
+<div><h3>국민취업지원제도</h3><p class="what">직업훈련, 일경험, 복지 프로그램 연계 등 취업지원서비스 제공 및 생계안정 지원</p><p class="who">고용노동부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>가구 소득·재산 기준 불명, 현 지원금과 중복 여부 확인</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=797786&amp;bnefType=all&amp;svcId=149200005007" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-161300000088" data-f="주거·자립" data-d="9999" data-n="0" data-i="11">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">주거·자립</span></div>
+<div><h3>청년주택드림 청약통장</h3><p class="what">저소득 무주택 청년 대상으로 청약통장에 우대금리 및 비과세 혜택 제공</p><p class="who">국토교통부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>나이·무주택은 맞으나 소득이 있는 자 요건 확인</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999078&amp;bnefType=all&amp;svcId=161300000088" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-161300000099" data-f="생활안정" data-d="9999" data-n="0" data-i="12">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">생활안정</span></div>
+<div><h3>청년월세 지원</h3><p class="what">만19세 ～ 34세 독립거주 무주택 청년에게 월 최대 20만원 임차료 지원</p><p class="who">국토교통부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>나이·별도거주·보증금·월세는 맞으나 제외대상 확인</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=805687&amp;bnefType=all&amp;svcId=161300000099" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-161300000103" data-f="주거·자립" data-d="9999" data-n="0" data-i="13">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">주거·자립</span></div>
+<div><h3>국토교통부 전세보증금반환보증 보증료 지원</h3><p class="what">- 신청인이 기납부한 전세보증금반환보증 보증료에 대해 최대 40만원 한도 내 지원</p><p class="who">국토교통부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>반환보증 가입·보증료 납입 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2126303&amp;bnefType=all&amp;svcId=161300000103" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-161300000104" data-f="생활안정" data-d="9999" data-n="0" data-i="14">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">생활안정</span></div>
+<div><h3>K-패스</h3><p class="what">월 15회 이상 대중교통 이용 시 지출액의 일정비율 환급(1일 최대 2회, 월 최대 60회</p><p class="who">국토교통부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>구미시가 K-패스 참여 지자체인지 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2143816&amp;bnefType=all&amp;svcId=161300000104" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-336000000096" data-f="주거·자립" data-d="9999" data-n="0" data-i="15">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">주거·자립</span></div>
+<div><h3>주거급여 (맞춤형 급여)</h3><p class="what">저소득층 대상으로 주거형태, 소득, 주거비 부담수준을 고려하여 임차료 지원</p><p class="who">국토교통부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>재산 포함 소득인정액 중위 48% 이하 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999076&amp;bnefType=all&amp;svcId=336000000096" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-424000000006" data-f="주거·자립" data-d="9999" data-n="0" data-i="16">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">주거·자립</span></div>
+<div><h3>저소득층 에너지효율개선(난방지원)</h3><p class="what">기후위기에 취약한 에너지이용 소외계층에게 단열·창호·바닥공사 및 고효율 보일러 보급 지원 </p><p class="who">기후에너지환경부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>수급자 아님, 시군구 추천 저소득가구 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=663171&amp;bnefType=all&amp;svcId=424000000006" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-647000000102" data-f="etc" data-d="9999" data-n="0" data-i="17">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">경상북도</span><span class="chip">보육·교육</span></div>
+<div><h3>대학생 학자금 대출이자 지원</h3><p class="what">대학생에게 학자금대출 이자 지원</p><p class="who">경상북도</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>경북·대구 대학 재학·졸업 2년 이내 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000381&amp;bnefType=all&amp;svcId=647000000102" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-647000000180" data-f="고용·창업" data-d="9999" data-n="0" data-i="18">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">경상북도</span><span class="chip">고용·창업</span></div>
+<div><h3>2026년 경북 청년애꿈 수당</h3><p class="what">도내 청년 미취업자와 청년 근로자의 복지지원</p><p class="who">경상북도</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>2025년 말 경북 주민등록 여부·도내 기업 면접 응시 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128536&amp;bnefType=all&amp;svcId=647000000180" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-B41000200042" data-f="주거·자립" data-d="9999" data-n="1" data-i="19">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">주거·자립</span><span class="chip c-new">NEW</span></div>
+<div><h3>송주법 지원사업 신청</h3><p class="what">송ㆍ변전설비 주변지역에 대한 보상 및 지원사업 서비스 신청</p><p class="who">한국전력공사</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>송전선로·변전소 주변지역 거주 여부 불명</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2173627&amp;bnefType=all&amp;svcId=B41000200042" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-B50000400002" data-f="생활안정" data-d="9999" data-n="1" data-i="20">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">생활안정</span><span class="chip c-new">NEW</span></div>
+<div><h3>고속도로 출퇴근 이용차량 할인</h3><p class="what">출퇴근시간 이용차량 고속도로 통행료 감면(시간별 상이)</p><p class="who">한국도로공사</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>하이패스 이용 차량 보유 여부 불명</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000493&amp;bnefType=all&amp;svcId=B50000400002" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-B50000400003" data-f="생활안정" data-d="9999" data-n="1" data-i="21">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">생활안정</span><span class="chip c-new">NEW</span></div>
+<div><h3>통행료 감면(친환경차)</h3><p class="what">친환경차 이용 시 고속도로 통행료 감면</p><p class="who">한국도로공사</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>친환경(전기·수소)차 보유 여부 불명</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001297&amp;bnefType=all&amp;svcId=B50000400003" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-B50000400014" data-f="생활안정" data-d="9999" data-n="1" data-i="22">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">생활안정</span><span class="chip c-new">NEW</span></div>
+<div><h3>고속도로 경차 통행료 할인</h3><p class="what">경차 이용고객 대상으로 고속도로 통행료 50% 감면</p><p class="who">한국도로공사</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>경차 보유 여부 불명</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002155&amp;bnefType=all&amp;svcId=B50000400014" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-B55201400002" data-f="고용·창업" data-d="9999" data-n="0" data-i="23">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">고용·창업</span></div>
+<div><h3>구직자 직업훈련(취업지원) 및 훈련장려금 지급(한국폴리텍대학)</h3><p class="what">전문기술 습득을 위한 직업훈련(취업지원) 및 훈련장려금 지급</p><p class="who">학교법인한국폴리텍</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>15세 이상 구직자이나 과정별 자격·장려금 중복 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002237&amp;bnefType=all&amp;svcId=B55201400002" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-B55258400009" data-f="문화·환경" data-d="9999" data-n="1" data-i="24">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">문화·환경</span><span class="chip c-new">NEW</span></div>
+<div><h3>탄소중립포인트제 에너지 분야</h3><p class="what">참여자에게 전기, 수도, 도시가스 등의 사용량 절감에 따라 포인트 부여 및 인센티브 제공</p><p class="who">기후에너지환경부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>세대주 여부·사용량 5% 이상 절감 여부 불명</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999225&amp;bnefType=all&amp;svcId=B55258400009" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-B55258400207" data-f="문화·환경" data-d="9999" data-n="1" data-i="25">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">문화·환경</span><span class="chip c-new">NEW</span></div>
+<div><h3>조기폐차 지원</h3><p class="what">조기폐차 지원금 상한액 및 지원율에 따라 차등 지급 </p><p class="who">한국환경공단</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>배출가스 4·5등급 차량 보유 여부 불명</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2159548&amp;bnefType=all&amp;svcId=B55258400207" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-B55370100044" data-f="생활안정" data-d="9999" data-n="0" data-i="26">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">생활안정</span></div>
+<div><h3>청년미래적금</h3><p class="what">청년층의 기초자산 형성을 지원하는 정책형 적금상품</p><p class="who">서민금융진흥원</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>19~34세 맞음, 가구소득 중위 200% 이하 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2182516&amp;bnefType=all&amp;svcId=B55370100044" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-PTR000051505" data-f="etc" data-d="9999" data-n="0" data-i="27">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">보육·교육</span></div>
+<div><h3>국비유학생 선발 파견</h3><p class="what">국내 4년제 대학 이상 해외 석박사 유학 희망자에게 전형을 거쳐 장학금 및 항공료 지원</p><p class="who">교육부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>4년제 대학 학력과 해외 석박사 유학 희망 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999053&amp;bnefType=all&amp;svcId=PTR000051505" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-SD0000015536" data-f="고용·창업" data-d="9999" data-n="0" data-i="28">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">고용·창업</span></div>
+<div><h3>구직급여</h3><p class="what">비자발적으로 이직한 고용보험 피보험자에게 120~270일간 구직급여 지급</p><p class="who">고용노동부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>비자발적 이직·피보험 180일 이상 여부 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=516503&amp;bnefType=all&amp;svcId=SD0000015536" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-SD0000016138" data-f="etc" data-d="9999" data-n="1" data-i="29">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">보건·의료</span><span class="chip c-new">NEW</span></div>
+<div><h3>지역사회서비스</h3><p class="what">소득 및 연령기준 등에 따라 서비스별로 정부지원금을 차등지원</p><p class="who">보건복지부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>중위소득 140% 이하 및 서비스별 연령 확인 필요</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=75100&amp;bnefType=all&amp;svcId=SD0000016138" target="_blank" rel="noopener">신청 방법 보기</a></article><article class="pc" id="p-gov24-WII000001410" data-f="생활안정" data-d="9999" data-n="0" data-i="30">
+<div class="chips"><span class="chip c-may">확인 필요</span><span class="chip c-loc">전국</span><span class="chip">생활안정</span></div>
+<div><h3>생계급여</h3><p class="what">생활이 어려운 생계급여 수급자에게 현금 지원(가구별 소득 인정액에 따라 차등지원)</p><p class="who">보건복지부</p></div>
+<div class="dd">상시<small>언제든 신청</small></div>
+<p class="chk"><b>확인할 것</b>1인 가구 소득인정액 820,556원 이하 여부 확인</p>
+<a class="go" href="https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=575760&amp;bnefType=all&amp;svcId=WII000001410" target="_blank" rel="noopener">신청 방법 보기</a></article><button type="button" class="more" id="pmore" hidden></button><button type="button" class="more fold" id="pfold" hidden>접기</button><div class="empty" id="pnone" hidden>여기에 해당하는 정책이 없어요.</div></div>
+</section>
+<aside class="side"><div class="box"><h3>마감이 가까운 것</h3><p class="none">마감일이 정해진 지원이 없어요. 모두 언제든 신청할 수 있어요.</p></div>
+<div class="box"><h3>이 페이지 읽는 법</h3><ol class="steps"><li>초록 "해당"은 조건이 다 맞는 지원이에요</li><li>노란 "확인 필요"는 적힌 것만 확인하면 돼요</li><li>"신청 방법 보기"로 정부24 원문에 가요</li></ol></div></aside></div>
+<div class="next"><a href="ai.html">AI 모델 브리핑</a><a href="../index.html">지난 브리핑</a></div>
+</main>
+<footer>전국, 경상북도, 구미시 정책 가운데 조건에 맞는 것만 모았고, 마감이 지난 공고는 뺐어요. "원문 확인 필요"는 기관 게시판 글에서 마감일을 읽어 온 정책이라 신청 전에 원문으로 한 번 더 확인해 주세요.<br>"AI 판단"은 Claude가 정책의 대상 조건을 사이트 주인의 조건과 비교해 본 결과예요. 소득·재산처럼 모르는 조건이 있으면 "확인 필요"로 남겨요. AI도 틀릴 수 있으니 신청 전에 원문을 꼭 확인해 주세요. 분명히 해당하지 않는 정책은 목록에서 뺐어요.</footer><script>(function(){var b=document.querySelector('.theme');if(!b)return;var l=document.documentElement.dataset.theme==='light';b.querySelector('.tx').textContent=l?'다크 모드':'라이트 모드';b.querySelector('.ic').textContent=l?'☾':'☀';})();(function(){
+  var list=document.getElementById('plist');if(!list)return;
+  var cards=[].slice.call(list.querySelectorAll('.pc')),more=document.getElementById('pmore'),fold=document.getElementById('pfold'),none=document.getElementById('pnone');
+  var STEP=5,f='all',sort='rec',show=STEP;
+  function paint(){
+    var on=cards.filter(function(c){return (f==='all'||c.getAttribute('data-f')===f)&&(sort!=='new'||c.getAttribute('data-n')==='1')});
+    on.sort(function(a,b){return sort==='due'?(a.getAttribute('data-d')-b.getAttribute('data-d'))||(a.getAttribute('data-i')-b.getAttribute('data-i')):a.getAttribute('data-i')-b.getAttribute('data-i')});
+    cards.forEach(function(c){c.hidden=true});
+    on.forEach(function(c,i){c.hidden=i>=show;list.insertBefore(c,more)});
+    more.hidden=on.length<=show;more.textContent='더 보기 ('+(on.length-show)+'건 남음)';fold.hidden=show<=STEP||on.length<=STEP;
+    none.hidden=on.length>0;
+  }
+  function group(sel,attr,set){var bs=[].slice.call(document.querySelectorAll(sel));bs.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute(attr));show=STEP;bs.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});paint()})})}
+  group('.cat','data-cat',function(v){f=v});
+  group('.tab','data-sort',function(v){sort=v});
+  more.addEventListener('click',function(){show+=STEP;paint()});
+  fold.addEventListener('click',function(){show=STEP;paint();list.scrollIntoView({block:'start'})});
+  paint();
+})();</script><style>
+#msgr{--m-fg:#F5F5F7;--m-sub:rgba(245,245,247,.68);--m-line:rgba(255,255,255,.14);--m-glass:linear-gradient(160deg,rgba(44,44,58,.78),rgba(22,22,30,.72));--m-edge:rgba(255,255,255,.22);--m-hi:rgba(255,255,255,.28);--m-bot:rgba(255,255,255,.11);--m-card:rgba(255,255,255,.09);--m-num:rgba(0,0,0,.28);--m-shadow:0 30px 70px -20px rgba(0,0,0,.75);--m-glow:.5;
+  --m-grad:linear-gradient(135deg,#6E7BFF,#8B5CF6 55%,#C05CF6);--m-orb:conic-gradient(from 210deg,#7B5CFF,#00C2A8,#FF5C8A,#7B5CFF);position:fixed;right:18px;bottom:18px;z-index:900;font-size:15px;line-height:1.5;font-family:inherit}
+html[data-theme=light] #msgr{--m-fg:#191F28;--m-sub:rgba(25,31,40,.66);--m-line:rgba(25,31,40,.1);--m-glass:linear-gradient(160deg,rgba(255,255,255,.9),rgba(246,248,255,.8));--m-edge:rgba(255,255,255,.95);--m-hi:#fff;--m-bot:rgba(255,255,255,.92);--m-card:rgba(255,255,255,.94);--m-num:rgba(110,123,255,.1);--m-shadow:0 30px 60px -24px rgba(40,60,120,.4);--m-glow:.38}
+#msgr *{box-sizing:border-box}
+#msgr button{font:inherit;cursor:pointer}
+#msgr button:focus-visible,#msgr a:focus-visible{outline:2px solid #8B9BFF;outline-offset:2px}
+#msgr .fab{width:60px;height:60px;border-radius:50%;border:1px solid var(--m-edge);background:var(--m-glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:var(--m-shadow),inset 0 1px 0 var(--m-hi);display:grid;place-items:center;margin-left:auto;position:relative;transition:transform .2s ease}
+#msgr .fab:hover{transform:scale(1.06)}
+#msgr .fab svg{display:none}
+#msgr .fab::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--m-orb);box-shadow:0 0 14px rgba(123,92,255,.6)}
+#msgr .fab .dot{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:10px;background:#FF453A;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+#msgr .wrap{position:relative;margin-bottom:14px}
+#msgr .wrap::before{content:"";position:absolute;inset:-34px -26px -30px -40px;border-radius:50%;z-index:-1;opacity:var(--m-glow);filter:blur(46px);pointer-events:none;
+  background:radial-gradient(40% 36% at 30% 26%,#7B5CFF 0,transparent 70%),radial-gradient(38% 34% at 76% 84%,#00C2A8 0,transparent 70%),radial-gradient(34% 30% at 22% 86%,#FF5C8A 0,transparent 70%)}
+#msgr .panel{width:372px;max-width:calc(100vw - 24px);height:min(590px,calc(100vh - 112px));color:var(--m-fg);background:var(--m-glass);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border:1px solid var(--m-edge);border-radius:28px;box-shadow:var(--m-shadow),inset 0 1px 0 var(--m-hi);display:flex;flex-direction:column;overflow:hidden;transform-origin:100% 100%;animation:msgr-in .28s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes msgr-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+#msgr .head{display:flex;align-items:center;gap:11px;padding:16px 16px 12px 18px}
+#msgr .head::before{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:var(--m-orb);box-shadow:0 0 0 3px var(--m-line)}
+#msgr .head .who{flex:1;min-width:0}
+#msgr .head b{display:block;font-size:16px;letter-spacing:-.01em}
+#msgr .head small{display:flex;align-items:center;gap:6px;color:var(--m-sub);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#msgr .head small::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#8E8E93}
+#msgr .head small.on::before{background:#35D07F;box-shadow:0 0 8px #35D07F}
+#msgr .head .x{width:32px;height:32px;border-radius:50%;border:0;background:var(--m-bot);color:var(--m-fg);font-size:18px;line-height:1}
+#msgr .log{flex:1;overflow-y:auto;padding:6px 16px 12px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+#msgr .log>*{animation:msgr-pop .32s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes msgr-pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#msgr .day{align-self:center;font-size:11px;color:var(--m-sub);padding:2px 0}
+#msgr .msg{max-width:86%;padding:10px 14px;border-radius:20px;font-size:14.5px;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line;border:1px solid var(--m-line)}
+#msgr .msg.bot{align-self:flex-start;background:var(--m-bot);border-bottom-left-radius:6px}
+#msgr .msg.me{align-self:flex-end;background:var(--m-grad);color:#fff;border:0;border-bottom-right-radius:6px}
+#msgr .msg.card{max-width:100%;align-self:stretch;background:var(--m-card);border-radius:22px;padding:14px 16px;white-space:normal}
+#msgr .msg.card h4{margin:0 0 8px;font-size:15px;letter-spacing:-.01em}
+#msgr .msg.card .pts li{display:flex;gap:9px;border:0;padding:3px 0}
+#msgr .msg.card .pts li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;margin-top:8px;background:linear-gradient(135deg,#6E7BFF,#00C2A8)}
+#msgr .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#msgr .nums div{border-radius:14px;padding:8px 6px;text-align:center;background:var(--m-num)}
+#msgr .nums b{display:block;font-size:17px;color:var(--m-fg);margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+#msgr .nums span{font-size:11px;color:var(--m-sub)}
+#msgr .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#msgr .hd h4{margin:0!important}
+#msgr .hd em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:99px;background:var(--m-grad);color:#fff}
+#msgr .mod{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;margin-top:6px;background:var(--m-num)}
+#msgr .mod.first{padding:12px;background:linear-gradient(135deg,rgba(110,123,255,.28),rgba(0,194,168,.18));border:1px solid var(--m-edge)}
+#msgr .mod .av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;color:#fff;background:var(--m-grad)}
+#msgr .mod .av.logo{background:#fff;color:#111;box-shadow:0 0 0 1px var(--m-line)}
+#msgr .mod .av.logo svg{width:58%;height:58%}
+#msgr .mod.first .av.logo{box-shadow:0 0 14px rgba(123,92,255,.55)}
+#msgr .mod.first .av{width:38px;height:38px;font-size:16px;box-shadow:0 0 14px rgba(123,92,255,.55)}
+#msgr .mod .tx{flex:1;min-width:0}
+#msgr .mod strong{display:block;font-size:14px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#msgr .mod.first strong{font-size:15.5px}
+#msgr .mod .tx span{display:block;font-size:11.5px;color:var(--m-sub)}
+#msgr .mod .pr{flex:none;text-decoration:none;font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:99px;border:1px solid var(--m-line);font-variant-numeric:tabular-nums}
+#msgr .note{display:block;margin-top:8px;font-size:11px;color:var(--m-sub)}
+#msgr .news .item{position:relative;display:block;text-decoration:none;padding:11px 30px 11px 12px;border-radius:14px;margin-top:6px;background:var(--m-num);font-weight:400}
+#msgr .news .item:hover{outline:1px solid var(--m-edge)}
+#msgr .news .src{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+#msgr .news .src u{text-decoration:none;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--m-grad);color:#fff}
+#msgr .news .src span{font-size:11px;color:var(--m-sub)}
+#msgr .news strong{display:block;font-size:14px;line-height:1.45;letter-spacing:-.01em}
+#msgr .news .orig{display:block;margin-top:3px;font-size:11px;color:var(--m-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#msgr .news .ar{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:18px;color:var(--m-sub)}
+#msgr .msg b{display:block;font-size:12px;color:var(--m-sub);font-weight:600;margin-bottom:3px}
+#msgr .msg ul{margin:0;padding:0;list-style:none}
+#msgr .msg li{padding:6px 0;border-top:1px solid var(--m-line)}
+#msgr .msg li:first-child{border-top:0;padding-top:0}
+#msgr .msg li span{display:block;color:var(--m-sub);font-size:12px}
+#msgr .msg.use{font-size:12px;color:var(--m-sub);font-variant-numeric:tabular-nums;background:none;border:0;padding:0 4px;max-width:100%}
+#msgr .msg a{color:inherit;font-weight:600}
+#msgr .typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--m-sub);margin-right:4px;animation:msgr-b 1s infinite}
+#msgr .typing i:nth-child(2){animation-delay:.15s}
+#msgr .typing i:nth-child(3){animation-delay:.3s}
+#msgr .typing span{display:block;font-size:12px;color:var(--m-sub);margin-top:4px}
+@keyframes msgr-b{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#msgr .typing i,#msgr .panel,#msgr .log>*{animation:none}#msgr .fab{transition:none}}
+#msgr .foot{padding:10px 16px 16px;display:flex;flex-direction:column;gap:8px}
+#msgr .go{min-height:52px;border-radius:18px;border:0;background:var(--m-grad);color:#fff;font-weight:700;font-size:15.5px;padding:0 14px;box-shadow:0 10px 24px -10px rgba(123,92,255,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+#msgr .go.dc{background:linear-gradient(135deg,#5865F2,#7B5CFF)}
+#msgr .go:disabled{opacity:.55;cursor:default;box-shadow:none}
+#msgr .links{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:0 4px}
+#msgr .links a,#msgr .links button{color:var(--m-sub);background:none;border:0;padding:4px 0;text-decoration:underline}
+#msgr [hidden]{display:none!important}
+@media (max-width:520px){#msgr{right:12px;bottom:12px}#msgr .panel{height:min(560px,calc(100vh - 100px))}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mlg-anthropic" viewBox="0 0 24 24"><g ><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></g></symbol><symbol id="mlg-openai" viewBox="0 0 24 24"><g fill="currentColor" fill-rule="evenodd"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></g></symbol><symbol id="mlg-google" viewBox="0 0 24 24"><g ><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-0-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-1-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-2-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-0-_R_0_" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-1-_R_0_" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-2-_R_0_" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></g></symbol><symbol id="mlg-meta" viewBox="0 0 24 24"><g ><path d="M6.897 4h-.024l-.031 2.615h.022c1.715 0 3.046 1.357 5.94 6.246l.175.297.012.02 1.62-2.438-.012-.019a48.763 48.763 0 00-1.098-1.716 28.01 28.01 0 00-1.175-1.629C10.413 4.932 8.812 4 6.896 4z" fill="url(#lobe-icons-meta-0-_R_0_)"></path><path d="M6.873 4C4.95 4.01 3.247 5.258 2.02 7.17a4.352 4.352 0 00-.01.017l2.254 1.231.011-.017c.718-1.083 1.61-1.774 2.568-1.785h.021L6.896 4h-.023z" fill="url(#lobe-icons-meta-1-_R_0_)"></path><path d="M2.019 7.17l-.011.017C1.2 8.447.598 9.995.274 11.664l-.005.022 2.534.6.004-.022c.27-1.467.786-2.828 1.456-3.845l.011-.017L2.02 7.17z" fill="url(#lobe-icons-meta-2-_R_0_)"></path><path d="M2.807 12.264l-2.533-.6-.005.022c-.177.918-.267 1.851-.269 2.786v.023l2.598.233v-.023a12.591 12.591 0 01.21-2.44z" fill="url(#lobe-icons-meta-3-_R_0_)"></path><path d="M2.677 15.537a5.462 5.462 0 01-.079-.813v-.022L0 14.468v.024a8.89 8.89 0 00.146 1.652l2.535-.585a4.106 4.106 0 01-.004-.022z" fill="url(#lobe-icons-meta-4-_R_0_)"></path><path d="M3.27 16.89c-.284-.31-.484-.756-.589-1.328l-.004-.021-2.535.585.004.021c.192 1.01.568 1.85 1.106 2.487l.014.017 2.018-1.745a2.106 2.106 0 01-.015-.016z" fill="url(#lobe-icons-meta-5-_R_0_)"></path><path d="M10.78 9.654c-1.528 2.35-2.454 3.825-2.454 3.825-2.035 3.2-2.739 3.917-3.871 3.917a1.545 1.545 0 01-1.186-.508l-2.017 1.744.014.017C2.01 19.518 3.058 20 4.356 20c1.963 0 3.374-.928 5.884-5.33l1.766-3.13a41.283 41.283 0 00-1.227-1.886z" fill="#0082FB"></path><path d="M13.502 5.946l-.016.016c-.4.43-.786.908-1.16 1.416.378.483.768 1.024 1.175 1.63.48-.743.928-1.345 1.367-1.807l.016-.016-1.382-1.24z" fill="url(#lobe-icons-meta-6-_R_0_)"></path><path d="M20.918 5.713C19.853 4.633 18.583 4 17.225 4c-1.432 0-2.637.787-3.723 1.944l-.016.016 1.382 1.24.016-.017c.715-.747 1.408-1.12 2.176-1.12.826 0 1.6.39 2.27 1.075l.015.016 1.589-1.425-.016-.016z" fill="#0082FB"></path><path d="M23.998 14.125c-.06-3.467-1.27-6.566-3.064-8.396l-.016-.016-1.588 1.424.015.016c1.35 1.392 2.277 3.98 2.361 6.971v.023h2.292v-.022z" fill="url(#lobe-icons-meta-7-_R_0_)"></path><path d="M23.998 14.15v-.023h-2.292v.022c.004.14.006.282.006.424 0 .815-.121 1.474-.368 1.95l-.011.022 1.708 1.782.013-.02c.62-.96.946-2.293.946-3.91 0-.083 0-.165-.002-.247z" fill="url(#lobe-icons-meta-8-_R_0_)"></path><path d="M21.344 16.52l-.011.02c-.214.402-.519.67-.917.787l.778 2.462a3.493 3.493 0 00.438-.182 3.558 3.558 0 001.366-1.218l.044-.065.012-.02-1.71-1.784z" fill="url(#lobe-icons-meta-9-_R_0_)"></path><path d="M19.92 17.393c-.262 0-.492-.039-.718-.14l-.798 2.522c.449.153.927.222 1.46.222.492 0 .943-.073 1.352-.215l-.78-2.462c-.167.05-.341.075-.517.073z" fill="url(#lobe-icons-meta-10-_R_0_)"></path><path d="M18.323 16.534l-.014-.017-1.836 1.914.016.017c.637.682 1.246 1.105 1.937 1.337l.797-2.52c-.291-.125-.573-.353-.9-.731z" fill="url(#lobe-icons-meta-11-_R_0_)"></path><path d="M18.309 16.515c-.55-.642-1.232-1.712-2.303-3.44l-1.396-2.336-.011-.02-1.62 2.438.012.02.989 1.668c.959 1.61 1.74 2.774 2.493 3.585l.016.016 1.834-1.914a2.353 2.353 0 01-.014-.017z" fill="url(#lobe-icons-meta-12-_R_0_)"></path><defs><linearGradient id="lobe-icons-meta-0-_R_0_" x1="75.897%" x2="26.312%" y1="89.199%" y2="12.194%"><stop offset=".06%" stop-color="#0867DF"></stop><stop offset="45.39%" stop-color="#0668E1"></stop><stop offset="85.91%" stop-color="#0064E0"></stop></linearGradient><linearGradient id="lobe-icons-meta-1-_R_0_" x1="21.67%" x2="97.068%" y1="75.874%" y2="23.985%"><stop offset="13.23%" stop-color="#0064DF"></stop><stop offset="99.88%" stop-color="#0064E0"></stop></linearGradient><linearGradient id="lobe-icons-meta-2-_R_0_" x1="38.263%" x2="60.895%" y1="89.127%" y2="16.131%"><stop offset="1.47%" stop-color="#0072EC"></stop><stop offset="68.81%" stop-color="#0064DF"></stop></linearGradient><linearGradient id="lobe-icons-meta-3-_R_0_" x1="47.032%" x2="52.15%" y1="90.19%" y2="15.745%"><stop offset="7.31%" stop-color="#007CF6"></stop><stop offset="99.43%" stop-color="#0072EC"></stop></linearGradient><linearGradient id="lobe-icons-meta-4-_R_0_" x1="52.155%" x2="47.591%" y1="58.301%" y2="37.004%"><stop offset="7.31%" stop-color="#007FF9"></stop><stop offset="100%" stop-color="#007CF6"></stop></linearGradient><linearGradient id="lobe-icons-meta-5-_R_0_" x1="37.689%" x2="61.961%" y1="12.502%" y2="63.624%"><stop offset="7.31%" stop-color="#007FF9"></stop><stop offset="100%" stop-color="#0082FB"></stop></linearGradient><linearGradient id="lobe-icons-meta-6-_R_0_" x1="34.808%" x2="62.313%" y1="68.859%" y2="23.174%"><stop offset="27.99%" stop-color="#007FF8"></stop><stop offset="91.41%" stop-color="#0082FB"></stop></linearGradient><linearGradient id="lobe-icons-meta-7-_R_0_" x1="43.762%" x2="57.602%" y1="6.235%" y2="98.514%"><stop offset="0%" stop-color="#0082FB"></stop><stop offset="99.95%" stop-color="#0081FA"></stop></linearGradient><linearGradient id="lobe-icons-meta-8-_R_0_" x1="60.055%" x2="39.88%" y1="4.661%" y2="69.077%"><stop offset="6.19%" stop-color="#0081FA"></stop><stop offset="100%" stop-color="#0080F9"></stop></linearGradient><linearGradient id="lobe-icons-meta-9-_R_0_" x1="30.282%" x2="61.081%" y1="59.32%" y2="33.244%"><stop offset="0%" stop-color="#027AF3"></stop><stop offset="100%" stop-color="#0080F9"></stop></linearGradient><linearGradient id="lobe-icons-meta-10-_R_0_" x1="20.433%" x2="82.112%" y1="50.001%" y2="50.001%"><stop offset="0%" stop-color="#0377EF"></stop><stop offset="99.94%" stop-color="#0279F1"></stop></linearGradient><linearGradient id="lobe-icons-meta-11-_R_0_" x1="40.303%" x2="72.394%" y1="35.298%" y2="57.811%"><stop offset=".19%" stop-color="#0471E9"></stop><stop offset="100%" stop-color="#0377EF"></stop></linearGradient><linearGradient id="lobe-icons-meta-12-_R_0_" x1="32.254%" x2="68.003%" y1="19.719%" y2="84.908%"><stop offset="27.65%" stop-color="#0867DF"></stop><stop offset="100%" stop-color="#0471E9"></stop></linearGradient></defs></g></symbol><symbol id="mlg-xai" viewBox="0 0 24 24"><g fill="currentColor" fill-rule="evenodd"><path d="M6.469 8.776L16.512 23h-4.464L2.005 8.776H6.47zm-.004 7.9l2.233 3.164L6.467 23H2l4.465-6.324zM22 2.582V23h-3.659V7.764L22 2.582zM22 1l-9.952 14.095-2.233-3.163L17.533 1H22z"></path></g></symbol><symbol id="mlg-mistral" viewBox="0 0 24 24"><g ><path d="M3.428 3.4h3.429v3.428H3.428V3.4zm13.714 0h3.43v3.428h-3.43V3.4z" fill="gold"></path><path d="M3.428 6.828h6.857v3.429H3.429V6.828zm10.286 0h6.857v3.429h-6.857V6.828z" fill="#FFAF00"></path><path d="M3.428 10.258h17.144v3.428H3.428v-3.428z" fill="#FF8205"></path><path d="M3.428 13.686h3.429v3.428H3.428v-3.428zm6.858 0h3.429v3.428h-3.429v-3.428zm6.856 0h3.43v3.428h-3.43v-3.428z" fill="#FA500F"></path><path d="M0 17.114h10.286v3.429H0v-3.429zm13.714 0H24v3.429H13.714v-3.429z" fill="#E10500"></path></g></symbol><symbol id="mlg-deepseek" viewBox="0 0 24 24"><g ><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></g></symbol></svg><div id="msgr">
+  <div class="wrap" hidden><section class="panel" role="dialog" aria-label="브리핑 메신저">
+    <div class="head"><div class="who"><b>브리핑 메신저</b><small></small></div><button type="button" class="x" aria-label="메신저 닫기">×</button></div>
+    <div class="log" role="log" aria-live="polite"></div>
+    <div class="foot">
+      <button type="button" class="go dc">디스코드로 로그인</button>
+      <div class="links"><a href="https://discord.gg/b6RsDEWh3g" target="_blank" rel="noopener">디스코드 서버 들어가기</a><button type="button" class="out" hidden>로그아웃</button></div>
+    </div>
+  </section></div>
+  <button type="button" class="fab" aria-label="브리핑 메신저 열기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.5 1.5 4.800 3.800 6.300L5 21l4.300-2.300c.9.200 1.800.300 2.700.300 5.500 0 10-3.600 10-8s-4.500-8-10-8z"/></svg><span class="dot" hidden>0</span></button>
+</div>
+<script type="application/json" id="msgr-data">{"url":"https://isymqxgrspdypgjwqzum.supabase.co","key":"sb_publishable_Mk-BeE3aMQlDYzSQHhstzw_tYJF50MK","cooldown":90}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var root=document.getElementById('msgr');if(!root)return;
+  var C=JSON.parse(document.getElementById('msgr-data').textContent);
+  var $=function(s){return root.querySelector(s)};
+  var panel=$('.wrap'),fab=$('.fab'),log=$('.log'),go=$('.go'),sub=$('.head small'),dot=$('.fab .dot');
+  var sb=null,user=null,busy=false,coolUntil=0,unread=0,greeted=false,counting=false;
+  var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  function push(node){log.appendChild(node);log.scrollTop=log.scrollHeight;if(panel.hidden&&counting&&node.classList.contains('bot')){unread++;dot.textContent=unread;dot.hidden=false}return node}
+  function bot(text){return push(el('div','msg bot',text))}
+  function me(text){return push(el('div','msg me',text))}
+  function open(v){panel.hidden=!v;fab.setAttribute('aria-expanded',v);if(v){unread=0;dot.hidden=true;log.scrollTop=log.scrollHeight}try{sessionStorage.setItem('msgr-open',v?'1':'0')}catch(e){}}
+  function hm(iso){var d=new Date(iso);return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+  function usd(v){return v===0?'무료':'$'+(v<1?v.toFixed(3):v.toFixed(2))}
+  function nameOf(u){var m=u.user_metadata||{};return (m.custom_claims&&m.custom_claims.global_name)||m.full_name||m.name||'디스코드 사용자'}
+  // 회사 로고 동그라미: 메신저가 함께 실어 온 로고 그림(#mlg-회사)이 있으면 그것을, 없으면 회사 첫 글자를 넣는다
+  var LG={Anthropic:'anthropic',OpenAI:'openai',Google:'google',Meta:'meta',xAI:'xai',Mistral:'mistral',DeepSeek:'deepseek'};
+  function avatar(company){
+    var id=LG[company]?'mlg-'+LG[company]:'';
+    if(!id||!document.getElementById(id))return el('i','av',String(company||'?').slice(0,1));
+    var box=el('i','av logo'),NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),use=document.createElementNS(NS,'use');
+    use.setAttribute('href','#'+id);svg.setAttribute('aria-hidden','true');svg.appendChild(use);box.appendChild(svg);return box;
+  }
+  function render(p,when){
+    push(el('div','day',hm(p.checkedAt||when)+' 확인'));
+    var card=el('div','msg bot card');card.appendChild(el('h4','','방금 확인한 AI 소식'));var pts=el('ul','pts');
+    (p.lines||[]).forEach(function(t){pts.appendChild(el('li','',t))});card.appendChild(pts);
+    var nums=el('div','nums');
+    [[p.total,'살펴본 모델'],[p.count24h,'24시간 새 모델'],[p.usage?p.usage.input+p.usage.output:null,'쓴 토큰']].forEach(function(n){if(n[0]==null)return;var d=el('div');d.appendChild(el('b','',Number(n[0]).toLocaleString('ko-KR')));d.appendChild(el('span','',n[1]));nums.appendChild(d)});
+    if(nums.children.length)card.appendChild(nums);push(card);
+    // 가장 최근에 등록된 모델: 첫 줄을 크게, 회사 첫 글자 동그라미와 값 꼬리표 (2026-12-07 다시 그림)
+    if((p.newest||[]).length){
+      var box=el('div','msg bot card mods');var hd=el('div','hd');hd.appendChild(el('h4','','가장 최근에 등록된 모델'));hd.appendChild(el('em','','NEW'));box.appendChild(hd);
+      p.newest.forEach(function(x,i){
+        var row=el('div','mod'+(i?'':' first'));row.appendChild(avatar(x.company));
+        var tx=el('div','tx');tx.appendChild(el('strong','',x.name));tx.appendChild(el('span','',x.company+' · '+x.released+' 등록'));row.appendChild(tx);
+        row.appendChild(el('u','pr','출력 '+usd(x.outputUsd)));box.appendChild(row);
+      });
+      box.appendChild(el('small','note','값은 100만 토큰 기준이에요'));push(box);
+    }
+    // 최근 공식 소식: 한국어로 옮긴 한 줄(ko)이 있으면 그것을, 없으면 원래 제목을 보여 준다
+    if((p.news||[]).length){
+      var nb=el('div','msg bot card news');nb.appendChild(el('h4','','최근 공식 소식'));
+      p.news.forEach(function(x){
+        var a=el('a','item');if(String(x.link||'').indexOf('https:')===0){a.href=x.link;a.target='_blank';a.rel='noopener'}
+        var top=el('div','src');top.appendChild(el('u','',x.source||'소식'));if(x.date)top.appendChild(el('span','',String(x.date).slice(5,10).replace('-','.')));a.appendChild(top);
+        a.appendChild(el('strong','',x.ko||x.title));if(x.ko)a.appendChild(el('span','orig',x.title));
+        a.appendChild(el('i','ar','›'));nb.appendChild(a);
+      });
+      push(nb);
+    }
+    var u=p.usage;
+    push(el('div','msg bot use',u?'Claude가 정리했어요 · 입력 '+u.input.toLocaleString('ko-KR')+' · 출력 '+u.output.toLocaleString('ko-KR')+' 토큰 · '+(u.ms/1000).toFixed(1)+'초 · API 환산 $'+u.costUsd.toFixed(4)+' (구독이라 실제 결제는 없어요)':'이번에는 AI 없이 규칙으로 정리했어요.'));
+    if(p.discord)bot('디스코드 서버에도 같은 소식을 보냈어요.');
+  }
+  function paint(){
+    var left=Math.ceil((coolUntil-Date.now())/1000);
+    if(!user){go.textContent='디스코드로 로그인';go.className='go dc';go.disabled=false;sub.textContent='로그인하면 지금 소식을 받아 볼 수 있어요';sub.className='';$('.out').hidden=true}
+    else{
+      go.className='go';$('.out').hidden=false;sub.textContent='연결됨 · '+nameOf(user)+' 님';sub.className='on';
+      if(busy){go.textContent='소식을 가져오는 중…';go.disabled=true}
+      else if(left>0){go.textContent=Math.floor(left/60)+':'+('0'+left%60).slice(-2)+' 뒤에 다시 받을 수 있어요';go.disabled=true}
+      else{go.textContent='지금 소식 받기';go.disabled=false}
+    }
+  }
+  setInterval(paint,1000);
+  async function history(){
+    var r=await sb.from('briefs').select('status,payload,created_at').eq('status','done').order('created_at',{ascending:false}).limit(2);
+    (r.data||[]).reverse().forEach(function(b){if(b.payload)render(b.payload,b.created_at)});
+    var l=await sb.from('briefs').select('created_at').order('created_at',{ascending:false}).limit(1);
+    if(l.data&&l.data[0])coolUntil=new Date(l.data[0].created_at).getTime()+C.cooldown*1000;
+  }
+  // 페이지 위쪽 메뉴의 로그인 칸(#acct, 2026-12-07). 메신저와 같은 로그인을 쓴다. 로그인 여부를 알게 된 뒤에만 보인다
+  var A=document.getElementById('acct');
+  function acct(){
+    if(!A)return;
+    var i=A.querySelector('.dc'),m=A.querySelector('.me'),menu=A.querySelector('.menu');
+    A.hidden=false;i.hidden=!!user;m.hidden=!user;
+    if(!user){menu.hidden=true;m.setAttribute('aria-expanded','false');return}
+    var md=user.user_metadata||{},n=nameOf(user),img=A.querySelector('img'),av=A.querySelector('.av');
+    A.querySelector('.nm').textContent=n;av.textContent=n.slice(0,1);
+    var pic=String(md.avatar_url||''),ok=pic.indexOf('https://cdn.discordapp.com/')===0;
+    if(ok)img.src=pic;img.hidden=!ok;av.hidden=ok;
+  }
+  if(A){
+    A.querySelector('.dc').addEventListener('click',function(){if(sb)sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}})});
+    A.querySelector('.me').addEventListener('click',function(e){e.stopPropagation();var menu=A.querySelector('.menu');menu.hidden=!menu.hidden;this.setAttribute('aria-expanded',String(!menu.hidden))});
+    document.addEventListener('click',function(e){if(!A.contains(e.target)){A.querySelector('.menu').hidden=true;A.querySelector('.me').setAttribute('aria-expanded','false')}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){A.querySelector('.menu').hidden=true;A.querySelector('.me').setAttribute('aria-expanded','false')}});
+    A.querySelector('.menu .out').addEventListener('click',function(){$('.out').click()});
+  }
+  async function signed(u){
+    if(user&&u&&user.id===u.id)return;
+    user=u;acct();paint();
+    if(u&&!greeted){greeted=true;await history();bot(nameOf(u)+' 님, 연결됐어요. "지금 소식 받기"를 누르면 방금 확인한 AI 모델 소식을 여기로 보내 드려요.');var j=null;try{j=sessionStorage.getItem('msgr-login');sessionStorage.removeItem('msgr-login')}catch(e){}if(j)open(true)}
+    paint();
+  }
+  async function ask(){
+    if(busy||!user)return;
+    busy=true;counting=true;paint();me('지금 소식 알려 줘');
+    var t=el('div','msg bot typing');t.appendChild(el('i'));t.appendChild(el('i'));t.appendChild(el('i'));var st=el('span','','');t.appendChild(st);push(t);
+    var t0=Date.now(),done=null,fail='';
+    var tick=setInterval(function(){var s=Math.round((Date.now()-t0)/1000);st.textContent=(s<6?'GitHub에 실행을 부탁했어요':s<16?'Claude를 깨우는 중이에요':'최신 모델 목록을 확인하고 정리하는 중이에요')+' · '+s+'초'},500);
+    try{
+      var r=await sb.functions.invoke('refresh',{body:{}});
+      if(r.error){
+        var info={};try{info=await r.error.context.json()}catch(e){}
+        if(info.error==='cooldown'){coolUntil=Date.now()+info.wait*1000;throw new Error('방금 받으셨어요. '+info.wait+'초 뒤에 다시 눌러 주세요.')}
+        if(info.error==='daily')throw new Error('오늘 받을 수 있는 횟수를 다 썼어요. 내일 다시 눌러 주세요.');
+        if(info.error==='login')throw new Error('로그인이 풀렸어요. 다시 로그인해 주세요.');
+        throw new Error('지금은 소식을 가져올 수 없어요. 잠시 뒤에 다시 눌러 주세요.');
+      }
+      coolUntil=Date.now()+(r.data.cooldown||C.cooldown)*1000;
+      while(Date.now()-t0<180000&&!done){
+        await sleep(2500);
+        var q=await sb.from('briefs').select('status,payload,created_at').eq('id',r.data.id).maybeSingle();
+        if(q.data&&q.data.status==='done')done=q.data;
+        else if(q.data&&q.data.status==='error')throw new Error((q.data.payload&&q.data.payload.error)||'소식을 가져오다 멈췄어요.');
+      }
+      if(!done)throw new Error('3분이 지나도 소식이 오지 않았어요. 잠시 뒤에 다시 눌러 주세요.');
+    }catch(e){fail=e.message||'문제가 생겼어요.'}
+    clearInterval(tick);t.remove();busy=false;
+    if(done)render(done.payload,done.created_at);else bot(fail);
+    paint();
+  }
+  fab.addEventListener('click',function(){open(panel.hidden)});
+  $('.head .x').addEventListener('click',function(){open(false);fab.focus()});
+  go.addEventListener('click',function(){
+    if(!sb)return;
+    if(!user){try{sessionStorage.setItem('msgr-login','1')}catch(e){}}
+    if(!user)sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}});
+    else ask();
+  });
+  $('.out').addEventListener('click',function(){if(sb)sb.auth.signOut().then(function(){user=null;greeted=false;acct();bot('로그아웃했어요.');paint()})});
+  bot('안녕하세요, 아침 브리핑이에요. 디스코드로 로그인하고 버튼을 누르면, 방금 확인한 AI 모델 소식을 이 창과 디스코드로 보내 드려요.');
+  var saved=null;try{saved=sessionStorage.getItem('msgr-open')}catch(e){}
+  // 스스로 열리지 않는다: 사용자가 열어 둔 채 페이지를 옮겼을 때와, 방금 로그인하고 돌아왔을 때만 연다
+  open(saved==='1');
+  if(!window.supabase){bot('연결 도구를 불러오지 못했어요. 새로 고침해 주세요.');go.disabled=true;return}
+  sb=window.supabase.createClient(C.url,C.key);
+  sb.auth.onAuthStateChange(function(ev,session){setTimeout(function(){signed(session?session.user:null)},0)});
+  sb.auth.getSession().then(function(r){signed(r.data.session?r.data.session.user:null)});
+  paint();
+})();
+</script></body></html>
