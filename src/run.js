@@ -13,7 +13,7 @@ import { getEpochScores } from './sources/epoch.js';
 import { getSelfReported } from './sources/selfreported.js';
 import { getPolicies } from './sources/policy.js';
 import { judgePolicies } from './judge.js';
-import { aiBriefLines, koreanNews, aiProblem, aiUsage } from './summarize.js';
+import { aiBriefLines, koreanNews, shortTitle, aiProblem, aiUsage } from './summarize.js';
 import { getTaskPicks } from './recommend.js';
 import { sendSlack, embed } from './slack.js';
 import { sendToMe, kakaoReady } from './kakao.js';
@@ -157,7 +157,7 @@ const icon = (k) => pageUrl(`img/k-${k}.png`) + '?v=4';
 const site = (p) => (p && /취업|구직|고용|일자리|훈련|자격|근로|실업|채용|직업/.test(`${p.title} ${p.agency || ''}`) ? 'work24' : 'gov24');
 const pct = (before, after) => (before > 0 ? Math.round(((after - before) / before) * 100) : 0);
 
-// AI 모델: 늘 세 줄. 1 새 모델, 2 가격 변동, 3 한국어로 옮긴 최신 공식 소식. 없는 날에는 "없음"이라고 분명히 적는다.
+// AI 모델: 늘 세 줄. 1 새 모델, 2 가격 변동, 3 한국어로 짧게 줄인 최신 공식 소식(제목 칸에서 잘리지 않게 24자 이내). 없는 날에는 "없음"이라고 분명히 적는다.
 function aiList({ newModels, priceChanges, news, mainModels, firstRun, aiUrl }) {
   const main3 = ['Anthropic', 'OpenAI', 'Google'].map((c) => mainModels.find((m) => m.company === c)).filter(Boolean);
   const items = [];
@@ -184,7 +184,7 @@ function aiList({ newModels, priceChanges, news, mainModels, firstRun, aiUrl }) 
     });
   } else items.push({ title: '가격 변동 없음', desc: '주요 모델 가격이 어제와 같아요', image: icon('won'), url: aiUrl });
   if (news.length) {
-    items.push({ title: news[0].ko || news[0].title, desc: `${news[0].source} 공식 소식${news.length > 1 ? ` · 외 ${news.length - 1}건` : ''}`, image: img(news[0].source.startsWith('Google') ? 'Google' : news[0].source) || icon('news'), url: aiUrl });
+    items.push({ title: news[0].short || shortTitle(news[0].ko || news[0].title), desc: `${news[0].source} 공식 소식${news.length > 1 ? ` · 외 ${news.length - 1}건` : ''}`, image: img(news[0].source.startsWith('Google') ? 'Google' : news[0].source) || icon('news'), url: aiUrl });
   } else items.push({ title: '새 공식 소식 없음', desc: 'OpenAI·Google의 새 글이 없어요', image: icon('news'), url: aiUrl });
   return { header: `AI 모델 브리핑 · ${day.label}`, items, buttons: [{ title: 'AI 모델 보기', url: aiUrl }, { title: '지원 정책', url: aiUrl.replace('ai.html', 'policy.html') }] };
 }

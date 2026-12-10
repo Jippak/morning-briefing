@@ -125,17 +125,37 @@ export async function aiBriefLines(newModels, priceChanges, news) {
   return lines.join('\n');
 }
 
-// 영어 소식 제목을 한국어 한 줄로
+// 카카오톡 목록의 제목 칸은 두 줄(한글 약 24자)까지만 보인다. 넘으면 낱말 사이에서 끊고 … 를 붙인다
+export const SHORT_MAX = 24;
+export function shortTitle(text, max = SHORT_MAX) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  const sp = cut.lastIndexOf(' ');
+  return (sp >= max / 2 ? cut.slice(0, sp) : cut).replace(/[\s,·:\-—]+$/, '') + '…';
+}
+
+// AI 답(JSON 배열)을 소식에 붙인다. ko = 페이지에 쓰는 한 줄 요약, short = 알림에 쓰는 짧은 제목.
+// 예전 모양(문자열 배열)도 받는다. 답이 깨졌거나 칸이 비면 그 소식은 원래 제목을 그대로 쓴다.
+export function attachNews(news, answer) {
+  let arr;
+  try { arr = JSON.parse(String(answer).replace(/^```(?:json)?\s*|\s*```$/g, '')); } catch { return news; }
+  if (!Array.isArray(arr)) return news;
+  const str = (v) => (typeof v === 'string' && v.trim() ? v.trim() : '');
+  return news.map((n, i) => {
+    const x = arr[i];
+    const ko = str(typeof x === 'string' ? x : x && x.ko);
+    const short = str(x && typeof x === 'object' ? x.short : '');
+    if (!ko && !short) return n;
+    return { ...n, ...(ko ? { ko } : {}), short: shortTitle(short || ko) };
+  });
+}
+
+// 영어 소식을 불러오면서 한국어로 요약한다: 한 줄 요약(ko)과 알림용 짧은 제목(short)
 export async function koreanNews(news) {
   if (!news.length) return news;
   const llm = await tryLlm(
-    `${RULE}\n다음 영어 기사 제목들을 각각 한국어 한 줄 요약으로 바꿔. JSON 문자열 배열로만 답해.\n${JSON.stringify(news.map((n) => n.title + ' — ' + n.summary.slice(0, 150)))}`
+    `${RULE}\n다음 영어 기사들을 각각 한국어로 요약해. 기사마다 두 가지를 만든다.\n- "ko": 무슨 소식인지 알 수 있는 한 줄 요약(40자 안팎)\n- "short": 휴대폰 알림에 쓸 아주 짧은 제목. 공백 포함 ${SHORT_MAX - 2}자 이내. 회사나 제품 이름과 핵심만 남기고 "~출시", "~공개"처럼 명사로 끝낸다.\n기사 순서대로 [{"ko":"…","short":"…"}] 모양의 JSON 배열로만 답해.\n${JSON.stringify(news.map((n) => n.title + ' — ' + n.summary.slice(0, 150)))}`
   );
-  if (!llm) return news;
-  try {
-    const arr = JSON.parse(llm.replace(/^```json|```$/g, ''));
-    return news.map((n, i) => ({ ...n, ko: arr[i] }));
-  } catch {
-    return news;
-  }
+  return llm ? attachNews(news, llm) : news;
 }

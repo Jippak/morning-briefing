@@ -43,3 +43,32 @@ test('askLlm: 한 번 막히면 null 을 주고 그 뒤로는 다시 묻지 않�
   assert.equal(await askLlm('q', { run: bad }), null);
   assert.equal(calls, 1);
 });
+
+// ── 소식 요약: 알림용 짧은 제목 ──
+import { shortTitle, attachNews, SHORT_MAX } from '../src/summarize.js';
+
+test('짧은 제목: 길면 낱말 사이에서 끊고 …를 붙인다', () => {
+  assert.equal(shortTitle('GPT-5.5 출시'), 'GPT-5.5 출시');
+  const long = shortTitle('구글 딥마인드가 새로운 추론 모델 제미나이 3.5 프로를 전 세계에 공개했다고 발표');
+  assert.ok(long.length <= SHORT_MAX, long);
+  assert.ok(long.endsWith('…'));
+  assert.ok(!/\s…$/.test(long));
+});
+
+test('소식 요약 붙이기: 한 줄 요약과 짧은 제목을 함께 붙인다', () => {
+  const news = [{ title: 'A' }, { title: 'B' }, { title: 'C' }];
+  const got = attachNews(news, '```json\n[{"ko":"오픈AI가 새 추론 모델을 내놓았다","short":"오픈AI 새 추론 모델 공개"},"예전 모양의 한 줄 요약",{"ko":"","short":""}]\n```');
+  assert.equal(got[0].ko, '오픈AI가 새 추론 모델을 내놓았다');
+  assert.equal(got[0].short, '오픈AI 새 추론 모델 공개');
+  assert.equal(got[1].ko, '예전 모양의 한 줄 요약');
+  assert.equal(got[1].short, '예전 모양의 한 줄 요약');
+  assert.deepEqual(got[2], { title: 'C' });
+});
+
+test('소식 요약 붙이기: AI가 길게 답해도 짧은 제목은 길이를 넘지 않고, 깨진 답이면 원래 소식 그대로', () => {
+  const got = attachNews([{ title: 'A' }], JSON.stringify([{ ko: '요약', short: '아주 아주 길게 써 버린 알림 제목이라서 두 줄을 훌쩍 넘어가는 경우입니다' }]));
+  assert.ok(got[0].short.length <= SHORT_MAX);
+  const news = [{ title: 'A' }];
+  assert.equal(attachNews(news, '죄송하지만 요약할 수 없어요'), news);
+  assert.equal(attachNews(news, '{"ko":"배열이 아님"}'), news);
+});
