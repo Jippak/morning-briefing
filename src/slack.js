@@ -15,9 +15,9 @@ export function embed({ title, lines = [], url, fields = [], footer, icon }) {
 // 카드 재료 → 슬랙 블록
 // 모양(2026-12-08 다시 짬. 사용자: "깔끔하게, 작은 로고 아이콘으로 시인성 좋게"):
 // 제목 줄(작은 로고 + 제목) → 요약은 작은 회색 글 → 항목마다 한 줄씩, 오른쪽에 그림
-// 항목 사이의 선은 글자로 긋는다: 슬랙의 구분선 블록은 늘 창 끝까지 가서, 그림이 끝나는 곳에서 멈추게 하려고(사용자 2026-12-08)
-const RULE_LEN = Number(process.env.SLACK_RULE_LEN) || 61; // PC 슬랙에서 재 보니 글자 61개가 그림 오른쪽 끝(600px)과 맞는다
-const RULE = () => ({ type: 'context', elements: [{ type: 'mrkdwn', text: '─'.repeat(RULE_LEN) }] });
+// 항목 사이의 선은 슬랙의 구분선 블록으로 긋는다. 글자(─ 61개)로 그었더니 휴대폰에서는 화면보다 길어
+// 여러 줄로 꺾여 지저분했다(사용자 2026-12-11). 구분선 블록은 어느 화면에서나 딱 한 줄이다(PC 에서는 창 끝까지 간다)
+const RULE = () => ({ type: 'divider' });
 export function blocks(card) {
   const out = [{ type: 'context', elements: [...(card.icon ? [{ type: 'image', image_url: card.icon, alt_text: '아침 브리핑' }] : []), { type: 'mrkdwn', text: `*${link(card.url, card.title)}*` }] }];
   if (card.lines.length) out.push({ type: 'context', elements: [{ type: 'mrkdwn', text: cut(card.lines.map(esc).join('\n'), 1900) }] });

@@ -251,8 +251,8 @@ function publish() {
   git('push');
 }
 
-// 브리핑 한 개 → 슬랙 카드. 세 줄 요약이 본문, 목록 항목이 칸으로 들어간다
-const card = (b) => embed({ title: b.title, url: b.url, lines: String(b.body).split('\n'), icon: pageUrl('img/og.png'), fields: (b.list?.items || []).map((i) => ({ name: i.title, value: i.desc || '', url: i.url, image: i.image })) });
+// 브리핑 한 개 → 슬랙 카드. 세 줄 요약이 본문, 목록 항목이 칸으로 들어간다. 회사 로고는 카톡과 같은 여백 있는 그림을 쓴다
+const card = (b) => embed({ title: b.title, url: b.url, lines: String(b.body).split('\n'), icon: pageUrl('img/og.png'), fields: (b.list?.items || []).map((i) => ({ name: i.title, value: i.desc || '', url: i.url, image: i.k?.image || i.image })) });
 
 // 슬랙으로 보낸다. 웹후크가 없거나 시험(--demo)이면 outbox 폴더에 글로 남긴다
 async function deliver(message) {
