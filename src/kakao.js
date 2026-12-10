@@ -50,11 +50,11 @@ export async function sendToMe({ title, body, url, list }) {
   const template = list
     ? {
         object_type: 'list',
-        header_title: clip(list.header, 60),
+        header_title: clip(list.kHeader || list.header, 60),
         header_link: link(url),
         contents: list.items.slice(0, 3).map((it) => ({
-          title: clip(it.title, 60),
-          description: clip(it.desc || '', 60),
+          title: clip(it.k?.title || it.title, 60),
+          description: clip(it.k?.desc ?? it.desc ?? '', 60),
           ...(it.image ? { image_url: it.image, image_width: 640, image_height: 640 } : {}),
           link: link(it.url || url),
         })),

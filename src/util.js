@@ -66,6 +66,21 @@ export function clip(text, max) {
   return text.length <= max ? text : text.slice(0, max - 1) + '…';
 }
 
+// 카카오톡 목록은 칸이 좁다(2026-12-11 사용자 화면으로 잼). 한글 한 자를 2, 영문·숫자·빈칸을 1로 센 너비로
+// 머리글 한 줄 약 30, 제목 두 줄 약 44, 설명 한 줄 약 22 까지 보이고 넘으면 잘린다. 아래 값은 여유를 둔 것이다.
+export const KAKAO = { header: 28, title: 38, desc: 20 };
+export const tw = (text) => [...String(text || '')].reduce((n, ch) => n + (/[\u1100-\u11ff\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uff00-\uff60]/.test(ch) ? 2 : 1), 0);
+// 너비 max 안에 들어가게 줄인다. 되도록 낱말 사이에서 끊고 … 를 붙인다
+export function fit(text, max) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim();
+  if (tw(t) <= max) return t;
+  let out = '';
+  for (const ch of t) { if (tw(out + ch) > max - 1) break; out += ch; }
+  const sp = out.lastIndexOf(' ');
+  if (sp > 0 && tw(out.slice(0, sp)) >= max / 2) out = out.slice(0, sp);
+  return out.replace(/[\s,·:\-—(\[]+$/, '') + '…';
+}
+
 // 출처 하나가 막혀도 나머지는 계속 돌게 감싼다
 export async function safe(name, fn, fallback, problems) {
   try {

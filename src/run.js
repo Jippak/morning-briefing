@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { ROOT, loadEnv, loadProfile, kstNow, safe } from './util.js';
+import { ROOT, loadEnv, loadProfile, kstNow, safe, KAKAO, tw, fit } from './util.js';
 import { getModels, getImageModels, COMPANIES } from './sources/openrouter.js';
 import { getNews, FEEDS } from './sources/news.js';
 import { getUsdKrw, getScores } from './sources/extra.js';
@@ -157,7 +157,26 @@ const icon = (k) => pageUrl(`img/k-${k}.png`) + '?v=4';
 const site = (p) => (p && /취업|구직|고용|일자리|훈련|자격|근로|실업|채용|직업/.test(`${p.title} ${p.agency || ''}`) ? 'work24' : 'gov24');
 const pct = (before, after) => (before > 0 ? Math.round(((after - before) / before) * 100) : 0);
 
-// AI 모델: 늘 세 줄. 1 새 모델, 2 가격 변동, 3 한국어로 짧게 줄인 최신 공식 소식(제목 칸에서 잘리지 않게 24자 이내). 없는 날에는 "없음"이라고 분명히 적는다.
+// 카카오톡 목록은 칸이 좁아 긴 글이 잘린다(2026-12-11 사용자 화면). 그래서 줄마다 카톡용 짧은 글 k 를 따로 붙인다.
+// title·desc 는 슬랙 카드가 그대로 쓰고, 카카오톡은 k 가 있으면 k 를 쓴다. k 는 util 의 KAKAO 너비 안에 들어가게 만든다.
+const kt = (s) => fit(s, KAKAO.title);
+const kd = (s) => fit(s, KAKAO.desc);
+const shortDay = day.label.replace(/^\d+년\s*/, ''); // 머리글에는 연도를 뺀다
+// 이름 여러 개를 너비 안에 들어가는 만큼만 적고, 남으면 "외 n"
+function names(list, max = KAKAO.desc) {
+  let out = '';
+  for (let i = 0; i < list.length; i++) {
+    const next = out ? `${out}, ${list[i]}` : list[i];
+    const rest = list.length - i - 1;
+    if (tw(next + (rest ? ` 외 ${rest}` : '')) > max) return out ? `${out} 외 ${list.length - i}` : fit(list[i], max);
+    out = next;
+  }
+  return out;
+}
+// 정책 이름에서 괄호 설명과 연도를 덜어 낸다
+const lean = (t) => String(t || '').replace(/\[[^\]]*\]|\([^)]*\)|（[^）]*）/g, ' ').replace(/^\s*20\d\d년도?\s*/, '').replace(/\s+/g, ' ').trim();
+
+// AI 모델: 늘 세 줄. 1 새 모델, 2 가격 변동, 3 한국어로 짧게 줄인 최신 공식 소식. 없는 날에는 "없음"이라고 분명히 적는다.
 function aiList({ newModels, priceChanges, news, mainModels, firstRun, aiUrl }) {
   const main3 = ['Anthropic', 'OpenAI', 'Google'].map((c) => mainModels.find((m) => m.company === c)).filter(Boolean);
   const items = [];
@@ -166,11 +185,13 @@ function aiList({ newModels, priceChanges, news, mainModels, firstRun, aiUrl }) 
     items.push({
       title: `새 모델 ${newModels.length}개${firstRun ? '(최근 30일)' : ''}: ${newModels.slice(0, 2).map((m) => m.name).join(', ')}${newModels.length > 2 ? ' 외' : ''}`,
       desc: newModels.length === 1 ? `${newModels[0].company} · 출력 ${usd(newModels[0].outputUsd)}` : companies.join(' · '),
+      k: { title: `새 모델 ${newModels.length}개${firstRun ? ' (최근 30일)' : ''}`, desc: names(newModels.map((m) => m.name)) },
       image: logosPng(companies) ? pageUrl(logosPng(companies)) : icon('spark'),
       url: aiUrl,
     });
   } else {
-    items.push({ title: '오늘은 새 모델이 없어요', desc: main3[0] ? `가장 최근: ${[...main3].sort((x, y) => String(y.released).localeCompare(String(x.released)))[0].name}` : '어제 이후 새로 등록된 모델이 없어요', image: logosPng(['Anthropic', 'OpenAI', 'Google']) ? pageUrl(logosPng(['Anthropic', 'OpenAI', 'Google'])) : icon('spark'), url: `${aiUrl}#tiles` });
+    const last = main3[0] ? [...main3].sort((x, y) => String(y.released).localeCompare(String(x.released)))[0].name : '';
+    items.push({ title: '오늘은 새 모델이 없어요', desc: last ? `가장 최근: ${last}` : '어제 이후 새로 등록된 모델이 없어요', k: { title: '새 모델 없음', desc: last ? kd(`최근 ${last}`) : '어제와 같아요' }, image: logosPng(['Anthropic', 'OpenAI', 'Google']) ? pageUrl(logosPng(['Anthropic', 'OpenAI', 'Google'])) : icon('spark'), url: `${aiUrl}#tiles` });
   }
   if (priceChanges.length) {
     // 출력 가격이 바뀐 것을 먼저 보여 주고, 출력이 그대로면 입력 가격을 보여 준다
@@ -179,22 +200,28 @@ function aiList({ newModels, priceChanges, news, mainModels, firstRun, aiUrl }) 
     items.push({
       title: `가격 변동 ${priceChanges.length}건: ${c.name}`,
       desc: `${k ? '출력' : '입력'} ${usd(c.before[k])} → ${usd(c.after[k])}${p ? ` (${Math.abs(p)}% ${p > 0 ? '인상' : '인하'})` : ''}`,
+      // 제목 첫 줄에 건수, 둘째 줄에 모델 이름이 오게 이름을 한 줄 너비로 맞춘다
+      k: { title: `가격 변동 ${priceChanges.length}건: ${fit(c.name, 20)}`, desc: kd(p ? `${k ? '출력' : '입력'} ${Math.abs(p)}% ${p > 0 ? '인상' : '인하'} ${usd(c.after[k])}` : `${k ? '출력' : '입력'} ${usd(c.before[k])}→${usd(c.after[k])}`) },
       image: img(c.company) || icon('won'),
       url: aiUrl,
     });
-  } else items.push({ title: '가격 변동 없음', desc: '주요 모델 가격이 어제와 같아요', image: icon('won'), url: aiUrl });
+  } else items.push({ title: '가격 변동 없음', desc: '주요 모델 가격이 어제와 같아요', k: { title: '가격 변동 없음', desc: '어제와 가격이 같아요' }, image: icon('won'), url: aiUrl });
   if (news.length) {
-    items.push({ title: news[0].short || shortTitle(news[0].ko || news[0].title), desc: `${news[0].source} 공식 소식${news.length > 1 ? ` · 외 ${news.length - 1}건` : ''}`, image: img(news[0].source.startsWith('Google') ? 'Google' : news[0].source) || icon('news'), url: aiUrl });
-  } else items.push({ title: '새 공식 소식 없음', desc: 'OpenAI·Google의 새 글이 없어요', image: icon('news'), url: aiUrl });
-  return { header: `AI 모델 브리핑 · ${day.label}`, items, buttons: [{ title: 'AI 모델 보기', url: aiUrl }, { title: '지원 정책', url: aiUrl.replace('ai.html', 'policy.html') }] };
+    const src = news[0].source.replace(/^Google /, '');
+    items.push({ title: news[0].ko || news[0].title, desc: `${news[0].source} 공식 소식${news.length > 1 ? ` · 외 ${news.length - 1}건` : ''}`, k: { title: news[0].short || shortTitle(news[0].ko || news[0].title), desc: kd(news.length > 1 ? `${src} 외 ${news.length - 1}건` : `${src} 공식 소식`) }, image: img(news[0].source.startsWith('Google') ? 'Google' : news[0].source) || icon('news'), url: aiUrl });
+  } else items.push({ title: '새 공식 소식 없음', desc: 'OpenAI·Google의 새 글이 없어요', k: { title: '새 공식 소식 없음', desc: '새 글이 없어요' }, image: icon('news'), url: aiUrl });
+  return { header: `AI 모델 브리핑 · ${day.label}`, kHeader: fit(`AI 모델 브리핑 · ${shortDay}`, KAKAO.header), items, buttons: [{ title: 'AI 모델 보기', url: aiUrl }, { title: '지원 정책', url: aiUrl.replace('ai.html', 'policy.html') }] };
 }
 
 // 지원 정책: "지금 내가 챙길 것"이 먼저 보이게. 곧 마감 → 바로 받을 수 있는 것 → 새로 올라온 것 → 확인만 하면 되는 것
+// 카카오톡에서는 제목 칸에 정책 이름만, 설명 칸에 "곧 마감 D-3" 같은 꼬리표를 적는다(이름이 잘리지 않게)
 function policyList({ soon, fresh, items: all, polUrl }) {
   const freshTop = new Set(fresh.slice(0, CARD_MAX).map((p) => p.id));
   const anchor = (p) => `${polUrl}#p-${p.id}`;
   const dd = (p) => (p.dLeft === null ? '상시 신청' : p.dLeft === 0 ? '오늘 마감' : `D-${p.dLeft}`);
-  const names = (list) => list.slice(0, 2).map((p) => p.title).join(', ') + (list.length > 2 ? ' 외' : '');
+  const dk = (p) => (p.dLeft === null ? '상시' : p.dLeft === 0 ? '오늘까지' : `D-${p.dLeft}`);
+  const more = (n) => (n > 1 ? ` · 외 ${n - 1}건` : '');
+  const titles = (list) => list.slice(0, 2).map((p) => p.title).join(', ') + (list.length > 2 ? ' 외' : '');
   const ok = all.filter((p) => p.verdict === '해당');
   // 이름을 보여 줄 때는 생활에 가까운 것(청년, 월세, 취업 등)이 앞에 오게 한다
   const near = (p) => (/청년|월세|주거|전세|구직|취업|훈련|적금|교통/.test(p.title) ? 0 : 1);
@@ -202,12 +229,12 @@ function policyList({ soon, fresh, items: all, polUrl }) {
   const maybe = byNear(all.filter((p) => p.verdict && p.verdict !== '해당'));
   const news = byNear(fresh.filter((p) => !soon.includes(p)));
   const items = [];
-  if (soon.length) items.push({ title: `곧 마감 ${dd(soon[0])}: ${soon[0].title}`, desc: soon.length > 1 ? `마감 임박 ${soon.length}건 · 서둘러 확인하세요` : soon[0].agency, image: icon(site(soon[0])), url: anchor(soon[0]) });
-  if (ok.length) items.push({ title: `바로 받을 수 있어요: ${ok[0].title}`, desc: ok[0].reason || `${dd(ok[0])} · ${ok[0].agency}`, image: icon(site(ok[0])), url: anchor(ok[0]) });
-  if (news.length && items.length < 3) items.push({ title: `새로 올라옴 ${news.length}건: ${news[0].title}`, desc: news.length > 1 ? names(news.slice(1)) : `${dd(news[0])} · ${news[0].agency}`, image: icon(site(news[0])), url: freshTop.has(news[0].id) ? anchor(news[0]) : polUrl });
-  if (maybe.length && items.length < 3) items.push({ title: `확인하면 받을 수 있는 것 ${maybe.length}건`, desc: names(maybe), image: icon(items.length && site(maybe[0]) === 'work24' && items[0].image === icon('work24') ? 'gov24' : site(maybe[0])), url: polUrl });
-  if (!items.length) items.push({ title: all.length ? `신청해 볼 지원금 ${all.length}건` : '오늘은 조건에 맞는 지원금이 없어요', desc: all.length ? names(all) : '내일 아침에 다시 확인해요', image: icon('gov24'), url: polUrl });
-  return { header: `지원금 ${all.length}건 · ${day.label}`, items, buttons: [{ title: '지원금 보기', url: polUrl }, { title: '내 조건으로 찾기', url: pageUrl('find.html') }] };
+  if (soon.length) items.push({ title: `곧 마감 ${dd(soon[0])}: ${soon[0].title}`, desc: soon.length > 1 ? `마감 임박 ${soon.length}건 · 서둘러 확인하세요` : soon[0].agency, k: { title: kt(lean(soon[0].title)), desc: kd(`${soon[0].dLeft === 0 ? '오늘 마감' : `곧 마감 ${dk(soon[0])}`}${more(soon.length)}`) }, image: icon(site(soon[0])), url: anchor(soon[0]) });
+  if (ok.length) items.push({ title: `바로 받을 수 있어요: ${ok[0].title}`, desc: ok[0].reason || `${dd(ok[0])} · ${ok[0].agency}`, k: { title: kt(lean(ok[0].title)), desc: kd(`조건 맞음 · ${dk(ok[0])}`) }, image: icon(site(ok[0])), url: anchor(ok[0]) });
+  if (news.length && items.length < 3) items.push({ title: `새로 올라옴 ${news.length}건: ${news[0].title}`, desc: news.length > 1 ? titles(news.slice(1)) : `${dd(news[0])} · ${news[0].agency}`, k: { title: kt(lean(news[0].title)), desc: kd(news.length > 1 ? `새로 올라옴${more(news.length)}` : `새로 올라옴 · ${dk(news[0])}`) }, image: icon(site(news[0])), url: freshTop.has(news[0].id) ? anchor(news[0]) : polUrl });
+  if (maybe.length && items.length < 3) items.push({ title: `확인하면 받을 수 있는 것 ${maybe.length}건`, desc: titles(maybe), k: { title: `확인하면 받을 수 있는 것 ${maybe.length}건`, desc: '조건만 확인하면 돼요' }, image: icon(items.length && site(maybe[0]) === 'work24' && items[0].image === icon('work24') ? 'gov24' : site(maybe[0])), url: polUrl });
+  if (!items.length) items.push({ title: all.length ? `신청해 볼 지원금 ${all.length}건` : '오늘은 조건에 맞는 지원금이 없어요', desc: all.length ? titles(all) : '내일 아침에 다시 확인해요', k: { title: all.length ? `신청해 볼 지원금 ${all.length}건` : '조건에 맞는 지원금이 없어요', desc: all.length ? '눌러서 확인하세요' : '내일 다시 확인해요' }, image: icon('gov24'), url: polUrl });
+  return { header: `지원금 ${all.length}건 · ${day.label}`, kHeader: fit(`지원금 ${all.length}건 · ${shortDay}`, KAKAO.header), items, buttons: [{ title: '지원금 보기', url: polUrl }, { title: '내 조건으로 찾기', url: pageUrl('find.html') }] };
 }
 
 function publish() {
@@ -252,6 +279,7 @@ try {
     if (!kakaoReady()) throw new Error('카카오톡 연결이 없어요');
     await sendToMe(ai);
     await sendToMe(policy);
+    for (const l of [ai.list, policy.list]) console.log(`카톡 너비(한도 머리글 ${KAKAO.header}, 제목 ${KAKAO.title}, 설명 ${KAKAO.desc}): 머리글 ${tw(l.kHeader)} / ` + l.items.map((i) => `제목 ${tw(i.k.title)} 설명 ${tw(i.k.desc)}`).join(' / '));
     console.log('카카오톡으로만 보냈어요');
   } else if (args.has('--slack-only')) {
     // --slack-only: 슬랙으로만 한 번 보낸다(양식 확인용). 보낸 날짜는 적지 않는다

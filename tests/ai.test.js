@@ -72,3 +72,27 @@ test('소식 요약 붙이기: AI가 길게 답해도 짧은 제목은 길이를
   assert.equal(attachNews(news, '죄송하지만 요약할 수 없어요'), news);
   assert.equal(attachNews(news, '{"ko":"배열이 아님"}'), news);
 });
+
+// ── 카카오톡 칸 너비에 맞추기 ──
+import { tw, fit, KAKAO } from '../src/util.js';
+
+test('너비 재기: 한글은 2, 영문·숫자·빈칸은 1', () => {
+  assert.equal(tw('가나'), 4);
+  assert.equal(tw('AI 4'), 4);
+  assert.equal(tw('출력 $0.25'), 10);
+});
+
+test('너비 맞추기: 사용자 화면에서 잘렸던 글이 한도 안으로 들어온다', () => {
+  for (const [text, max] of [
+    ['가장 최근: Gemini 4 Neon Preview Experimental', KAKAO.desc],
+    ['만 34세 이하 청년이면 누구나 신청할 수 있어요', KAKAO.desc],
+    ['바로 받을 수 있어요: 청년 국가기술자격시험 응시료 지원 사업 안내', KAKAO.title],
+    ['AI 모델 브리핑 · 2026년 12월 11일', KAKAO.header],
+  ]) {
+    const got = fit(text, max);
+    assert.ok(tw(got) <= max, `${got} (${tw(got)} > ${max})`);
+    assert.ok(got.endsWith('…'));
+  }
+  assert.equal(fit('조건만 확인하면 돼요', KAKAO.desc), '조건만 확인하면 돼요');
+  assert.equal(fit('청년 국가기술자격시험 응시료 지원', KAKAO.title), '청년 국가기술자격시험 응시료 지원');
+});
