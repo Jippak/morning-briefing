@@ -55,7 +55,7 @@ export async function sendToMe({ title, body, url, list }) {
         contents: list.items.slice(0, 3).map((it) => ({
           title: clip(it.k?.title || it.title, 60),
           description: clip(it.k?.desc ?? it.desc ?? '', 60),
-          ...(it.image ? { image_url: it.image, image_width: 640, image_height: 640 } : {}),
+          ...(it.k?.image || it.image ? { image_url: it.k?.image || it.image, image_width: 640, image_height: 640 } : {}),
           link: link(it.url || url),
         })),
         buttons: list.buttons.slice(0, 2).map((b) => ({ title: b.title, link: link(b.url) })),

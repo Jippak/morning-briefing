@@ -210,6 +210,8 @@ function aiList({ newModels, priceChanges, news, mainModels, firstRun, aiUrl }) 
     const src = news[0].source.replace(/^Google /, '');
     items.push({ title: news[0].ko || news[0].title, desc: `${news[0].source} 공식 소식${news.length > 1 ? ` · 외 ${news.length - 1}건` : ''}`, k: { title: news[0].short || shortTitle(news[0].ko || news[0].title), desc: kd(news.length > 1 ? `${src} 외 ${news.length - 1}건` : `${src} 공식 소식`) }, image: img(news[0].source.startsWith('Google') ? 'Google' : news[0].source) || icon('news'), url: aiUrl });
   } else items.push({ title: '새 공식 소식 없음', desc: 'OpenAI·Google의 새 글이 없어요', k: { title: '새 공식 소식 없음', desc: '새 글이 없어요' }, image: icon('news'), url: aiUrl });
+  // 회사 로고 한 개짜리 그림은 칸을 꽉 채워 카톡에서 너무 커 보인다. 카톡에는 여백을 둔 그림(scripts/make-kakao-logos.mjs)을 쓴다
+  for (const i of items) if (/\/img\/(?!combo-|k-)[\w-]+\.png$/.test(i.image || '')) i.k.image = i.image.replace('/img/', '/img/k-logo-') + '?v=1';
   return { header: `AI 모델 브리핑 · ${day.label}`, kHeader: fit(`AI 모델 브리핑 · ${shortDay}`, KAKAO.header), items, buttons: [{ title: 'AI 모델 보기', url: aiUrl }, { title: '지원 정책', url: aiUrl.replace('ai.html', 'policy.html') }] };
 }
 
