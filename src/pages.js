@@ -182,6 +182,12 @@ html[data-theme=light] .grad{background:linear-gradient(90deg,#C8643F,#D97757 30
 .g-calm{margin:14px 0 0;font-size:clamp(1rem,2vw,1.2rem);color:var(--sum);max-width:34em;line-height:1.6}
 .glance .card .s{white-space:normal;overflow:visible;line-height:1.45}
 @media (max-width:640px){.glance .cards{grid-template-columns:1fr}.glance .card .v{font-size:1.25rem}.glance .card .s{font-size:.85rem}.nav .size{display:none}.nav span{gap:10px;font-size:.76rem;white-space:nowrap}.nav b{font-size:.92rem;white-space:nowrap}}
+.g-up{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.g-up li{display:flex;align-items:center;gap:12px;background:var(--glass);border:1px solid var(--glass-line);border-radius:16px;padding:12px 16px;min-width:0;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.g-up .mk{flex:none}.g-up .nm{font-weight:700;white-space:nowrap}.g-up .when{font-size:.85rem;color:var(--sub);white-space:nowrap;font-weight:600}
+.g-up .ds{font-size:.9rem;color:var(--sum);min-width:0;flex:1}.g-up .tag{font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--sub);white-space:nowrap}
+.g-up .tag.of{border-color:currentColor;color:var(--fg)}
+@media (max-width:640px){.g-up li{flex-wrap:wrap;gap:4px 10px}.g-up .ds{flex-basis:100%}}
 .glance .card .v{display:flex;align-items:center;gap:0;font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.3;overflow-wrap:anywhere}
 .sheet table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:.92rem}
 .sheet th,.sheet td{padding:14px 10px;text-align:left;border-bottom:1px solid var(--card-line);vertical-align:middle;overflow-wrap:anywhere}
@@ -343,7 +349,13 @@ export function renderAi(day, d) {
     .join('');
 
   // 새 모델 수는 '어제 브리핑 이후' 기준. 첫 실행만 최근 30일이라 그렇게 적는다. 없는 날은 없다고 분명히 쓴다
-  const headline = d.newModels.length ? `${d.firstRun ? '최근 30일 ' : ''}새 모델 ${d.newModels.length}개.` : '오늘은 새 모델이 없어요.';
+  // 새 모델이 없는 날에도 '없음' 대신 가장 최근에 나온 모델을 보여 준다(2026-12-14 사용자 요청)
+  const nMain = (d.newMain || d.newModels).length;
+  const headline = nMain ? `${d.firstRun ? '최근 30일 ' : ''}새 모델 ${nMain}개.` : latestOne ? `최신 모델, ${latestOne.name}.` : '오늘은 새 모델이 없어요.';
+  // 출시 예정 모델: Claude가 매일 찾은 공식 발표·보도(src/sources/upcoming.js)
+  const up = d.upcoming?.items || [];
+  const upBlock = `<p class="g-label" id="upcoming">출시 예정 모델 <span>회사 공식 발표와 믿을 만한 언론 보도${d.upcoming?.cached ? ' · 오늘 검색이 막혀 최근 목록을 보여 드려요' : ''}</span></p>
+  ${up.length ? `<ul class="g-up">${up.map((u) => `<li>${mark(u.company)}<span class="nm">${esc(u.name)}</span><span class="when">${esc(u.when)}</span><span class="ds">${esc(u.desc)}</span><a class="tag${u.kind === '공식' ? ' of' : ''}" href="${esc(u.source)}">${u.kind}</a></li>`).join('')}</ul>` : '<p class="g-calm">지금은 공식 발표나 믿을 만한 보도로 알려진 출시 예정 모델이 없어요.</p>'}`;
   const recent = d.recent || [];
   const sum = String(d.lines || '').split('\n').map((l) => l.replace(/^•\s*/, '').trim()).filter(Boolean);
   const card = (k, v, s) => `<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
@@ -358,6 +370,7 @@ export function renderAi(day, d) {
     ${value ? card('가성비 좋은 모델', `${mark(value.m.company)}${esc(value.m.name)}`, esc(valueWhy)) : card('가성비 좋은 모델', '–', '성능 점수가 아직 없어요')}
     ${best ? card('가장 좋은 모델', `${mark(best.m.company)}${esc(best.m.name)}`, esc(bestWhy)) : card('가장 좋은 모델', '–', '성능 점수가 아직 없어요')}
   </div>
+  ${upBlock}
   <p class="g-label">회사별로 가장 새로운 모델 <span>Claude · GPT · Gemini</span></p>
   <div class="trio">${['Anthropic', 'OpenAI', 'Google'].map((c) => { const m = latest(c); return m ? `<a class="t-${slug(c)}" href="#tiles"><span class="badge">${logo(c, 'lg')}</span><span style="min-width:0"><b>${esc(m.name)}</b><small>${md(m.released)} 등록</small></span></a>` : ''; }).join('')}</div>
   <a class="more" href="#more">자세히 보기 ↓</a>
@@ -384,8 +397,8 @@ ${askSection(d.recommend, { rate: d.rate, models: [...(d.candidates || d.mainMod
 </div></section>
 
 <section class="light"><div class="sec center">
-  <p class="eyebrow rv">개발사 공식 발표</p><h2 class="big rv d1">오늘의 소식.</h2>
-  ${d.news.length ? `<ul class="news">${d.news.map((n) => `<li class="rv"><span class="d">${md(n.date)}<br>${mark(n.source.startsWith('Google') ? 'Google' : n.source)}${esc(n.source)}</span><a href="${esc(n.link)}">${esc(n.ko || n.title)}</a></li>`).join('')}</ul>` : '<p class="empty rv">최근 이틀 동안 모델 관련 공식 소식이 없어요.</p>'}
+  <p class="eyebrow rv">3사 공식 발표 (다른 회사는 3사에 버금가는 소식만)</p><h2 class="big rv d1">오늘의 소식.</h2>
+  ${d.news.length ? `<ul class="news">${d.news.map((n) => `<li class="rv"><span class="d">${md(n.date)}<br>${mark(n.source.startsWith('Google') ? 'Google' : n.source)}${esc(n.source)}</span><a href="${esc(n.link)}">${esc(n.ko || n.title)}</a></li>`).join('')}</ul>` : '<p class="empty rv">최근 3일 동안 3사의 모델 관련 공식 소식이 없어요.</p>'}
   <p class="lead rv" style="font-size:.95rem">회사가 직접 발표한 성능 수치는 회사가 잰 값이에요.</p>
 </div>
 <div class="sec center" style="padding-top:0">
@@ -396,7 +409,7 @@ ${askSection(d.recommend, { rate: d.rate, models: [...(d.candidates || d.mainMod
   ${d.priceChanges.length ? `<h2 class="big rv" style="margin-top:110px">가격이 바뀐 모델.</h2><ul class="news">${d.priceChanges.map((c) => `<li><span class="d">변동</span><span style="font-weight:700">${esc(c.name)}: 입력 ${usd(c.before[0])} → ${usd(c.after[0])}, 출력 ${usd(c.before[1])} → ${usd(c.after[1])}</span></li>`).join('')}</ul>` : ''}
   <div class="next"><a href="policy.html">지원 정책 브리핑 보기</a><a href="../index.html">지난 브리핑</a></div>
 </div></section>
-<footer><div class="in">출처: OpenRouter 모델 목록(가격, 등록일), OpenAI와 Google 공식 블로그 RSS, 환율 open.er-api.com. 성능 점수: 종합은 Artificial Analysis(추론 강도 설정 가운데 가장 높은 점수), 추론(GPQA Diamond)·코딩(SWE-bench Verified)·지식(SimpleQA Verified)은 Epoch AI 측정값(CC BY 4.0)이에요. "발표" 표시는 Epoch 측정이 아직 없어 회사 발표문에서 가져온 값이라 공정한 비교가 아닐 수 있어요. 점수는 0~100이고 높을수록 좋아요. 회사 아이콘: Lobe Icons(MIT), 각 상표는 해당 회사의 것이에요.${d.problems.length ? `<br>오늘 불러오지 못한 출처: ${esc(d.problems.join(', '))}` : ''}</div></footer>`;
+<footer><div class="in">출처: 출시 예정 모델은 Claude가 매일 아침 검색한 회사 공식 발표와 언론 보도예요(근거 글이 회사 사이트면 '공식', 언론사면 '보도'로 표시하고, 꼬리표를 누르면 근거 글이 열려요). OpenRouter 모델 목록(가격, 등록일), Anthropic 뉴스 페이지와 OpenAI·Google·Mistral 공식 블로그 RSS(최근 3일), 최신 모델은 Claude·GPT·Gemini 3사 모델이고 다른 회사 모델은 종합 점수가 3사 최고 점수의 90% 이상일 때만 넣어요, 환율 open.er-api.com. 성능 점수: 종합은 Artificial Analysis(추론 강도 설정 가운데 가장 높은 점수), 추론(GPQA Diamond)·코딩(SWE-bench Verified)·지식(SimpleQA Verified)은 Epoch AI 측정값(CC BY 4.0)이에요. "발표" 표시는 Epoch 측정이 아직 없어 회사 발표문에서 가져온 값이라 공정한 비교가 아닐 수 있어요. 점수는 0~100이고 높을수록 좋아요. 회사 아이콘: Lobe Icons(MIT), 각 상표는 해당 회사의 것이에요.${d.problems.length ? `<br>오늘 불러오지 못한 출처: ${esc(d.problems.join(', '))}` : ''}</div></footer>`;
   return write(`${day.date}/ai.html`, layout({ title: `AI 모델 브리핑 ${day.date}`, page: 'ai', body }));
 }
 

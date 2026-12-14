@@ -24,9 +24,10 @@ export function blockReason(text) {
 }
 
 // Claude Code 를 한 번 불러 답 글자를 받는다. 실행 방법만 바꿔 시험할 수 있게 run 을 받는다.
-function runClaude(prompt, timeout, model = aiModel()) {
+// tools 는 보통 비워 둔다(자료만 정리). 출시 예정 모델처럼 인터넷 검색이 필요할 때만 'WebSearch,WebFetch' 를 준다
+function runClaude(prompt, timeout, model = aiModel(), tools = '') {
   return new Promise((resolve, reject) => {
-    const args = ['-p', '--model', model, '--output-format', 'json', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--system-prompt', SYSTEM, '--tools', ''];
+    const args = ['-p', '--model', model, '--output-format', 'json', '--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence', '--system-prompt', SYSTEM, '--tools', tools, ...(tools ? ['--allowedTools', tools] : [])];
     const child = spawn('claude', args, { cwd: os.tmpdir(), windowsHide: true });
     let out = '', err = '';
     const timer = setTimeout(() => { child.kill(); reject(new Error('Claude 응답 시간 초과')); }, timeout);
@@ -69,10 +70,10 @@ const used = { calls: 0, input: 0, output: 0, costUsd: 0 };
 export const aiUsage = () => ({ ...used });
 
 // 답 글자와 쓴 양을 함께 돌려준다. model 을 주면 그 모델에게 묻는다. AI가 꺼져 있거나 이미 막혔으면 null
-export async function askLlmFull(prompt, { timeout = 120000, run = runClaude, model } = {}) {
+export async function askLlmFull(prompt, { timeout = 120000, run = runClaude, model, tools = '' } = {}) {
   if (!aiOn() || blocked) return null;
   try {
-    const res = await run(prompt, timeout, model || aiModel());
+    const res = await run(prompt, timeout, model || aiModel(), tools);
     const text = readAnswer(res);
     const meta = readMeta(res.out);
     used.calls++; used.input += meta.input; used.output += meta.output; used.costUsd += meta.costUsd;
@@ -141,16 +142,20 @@ export function attachNews(news, answer) {
     const x = arr[i];
     const ko = str(typeof x === 'string' ? x : x && x.ko);
     const short = str(x && typeof x === 'object' ? x.short : '');
-    if (!ko && !short) return n;
-    return { ...n, ...(ko ? { ko } : {}), short: shortTitle(short || ko) };
+    const major = x && typeof x === 'object' && x.major === true ? { major: true } : {};
+    if (!ko && !short) return { ...n, ...major };
+    return { ...n, ...(ko ? { ko } : {}), short: shortTitle(short || ko), ...major };
   });
 }
 
 // 영어 소식을 불러오면서 한국어로 요약한다: 한 줄 요약(ko)과 알림용 짧은 제목(short)
+// 2026-12-14: 3사가 아닌 회사(minor) 소식은 3사에 버금가는 소식일 때만 남긴다(사용자 요청). 판단은 Claude가 "major" 로 한다.
+// Claude가 답하지 못한 날은 판단할 수 없으니 minor 소식은 싣지 않는다.
 export async function koreanNews(news) {
   if (!news.length) return news;
   const llm = await tryLlm(
-    `${RULE}\n다음 영어 기사들을 각각 한국어로 요약해. 기사마다 두 가지를 만든다.\n- "ko": 무슨 소식인지 알 수 있는 한 줄 요약(40자 안팎)\n- "short": 휴대폰 알림에 쓸 아주 짧은 제목. 공백 포함 한글 16자 이내(영문·숫자는 두 글자를 한 자로 센다). 회사나 제품 이름과 핵심만 남기고 "~출시", "~공개"처럼 명사로 끝낸다.\n기사 순서대로 [{"ko":"…","short":"…"}] 모양의 JSON 배열로만 답해.\n${JSON.stringify(news.map((n) => n.title + ' — ' + n.summary.slice(0, 150)))}`
+    `${RULE}\n다음 영어 기사들을 각각 한국어로 요약해. 기사마다 세 가지를 만든다.\n- "ko": 무슨 소식인지 알 수 있는 한 줄 요약(40자 안팎)\n- "short": 휴대폰 알림에 쓸 아주 짧은 제목. 공백 포함 한글 16자 이내(영문·숫자는 두 글자를 한 자로 센다). 회사나 제품 이름과 핵심만 남기고 "~출시", "~공개"처럼 명사로 끝낸다.\n- "major": 기사 앞에 [minor] 가 붙은 것만 판단한다. Anthropic·OpenAI·Google 의 큰 발표에 버금가는 소식이면 true(예: 3사 최상위 모델과 맞먹거나 넘는 성능의 대화형 AI 모델 출시). 작은 기능, 행사, 협업, 그림·영상·전문 분야 모델 같은 것은 false. [minor] 가 없는 기사는 true.\n기사 순서대로 [{"ko":"…","short":"…","major":true}] 모양의 JSON 배열로만 답해.\n${JSON.stringify(news.map((n) => (n.minor ? '[minor] ' : '') + n.source + ': ' + n.title + ' — ' + n.summary.slice(0, 150)))}`
   );
-  return llm ? attachNews(news, llm) : news;
+  return keepMajor(llm ? attachNews(news, llm) : news);
 }
+export const keepMajor = (news) => news.filter((n) => !n.minor || n.major === true);

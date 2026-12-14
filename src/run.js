@@ -11,6 +11,9 @@ import { getNews, FEEDS } from './sources/news.js';
 import { getUsdKrw, getScores } from './sources/extra.js';
 import { getEpochScores } from './sources/epoch.js';
 import { getSelfReported } from './sources/selfreported.js';
+import { getUpcoming, firstFit } from './sources/upcoming.js';
+import { modelKey } from './sources/epoch.js';
+const RIVAL = 0.9; // 다른 회사 모델이 3사 최고 종합 점수의 몇 % 이상이면 '3사에 가깝다'고 볼지
 import { getPolicies } from './sources/policy.js';
 import { judgePolicies } from './judge.js';
 import { aiBriefLines, koreanNews, shortTitle, aiProblem, aiUsage } from './summarize.js';
@@ -46,7 +49,7 @@ async function aiBriefing() {
   const aa = await safe('종합 점수(Artificial Analysis)', getScores, null, problems);
   const epoch = await safe('측정 점수(Epoch AI)', getEpochScores, null, problems);
   const newsLists = await Promise.all(FEEDS.map((f) => safe(f.source + ' 소식', () => getNews(f), [], problems)));
-  const news = await koreanNews(newsLists.flat());
+  const rssNews = await koreanNews(newsLists.flat()); // 3사 소식 + 다른 회사 소식 중 3사에 버금가는 것만
 
   const firstRun = !state.lastModelCheck;
   const self = await safe('회사 발표 점수', () => getSelfReported({ firstRun, save: !args.has('--demo') }), null, problems);
@@ -78,22 +81,35 @@ async function aiBriefing() {
     prices[m.id] = [m.inputUsd, m.outputUsd];
   }
 
-  // 새 모델이 없는 날 보여 줄 것: 최근 7일 안에 나온 모델, 전체에서 가장 최근 모델
+  // 새 모델이 없는 날 보여 줄 것: 최근 7일 안에 나온 모델
   const recent = models.filter((m) => m.created > Date.now() / 1000 - 7 * 86400).sort((a, b) => b.created - a.created);
-  const newest = [...models].sort((a, b) => b.created - a.created)[0] || null;
-  const lines = await aiBriefLines(newModels, priceChanges, news);
+  // 최신 모델은 3사 모델만 본다(2026-12-14 사용자 요청). 다른 회사 모델은 종합 점수가 3사 최고 점수의 RIVAL(90%) 이상일 때만 넣는다.
+  // 점수가 아직 없는 새 모델은 넣지 않는다(점수가 나온 뒤 기준을 넘으면 그때 들어온다)
+  const overall = (m) => scores[modelKey(m.name)]?.overall ?? null;
+  const best3 = Math.max(0, ...models.filter((m) => m.top && overall(m) != null).map(overall));
+  const rivals = (m) => !m.top && best3 > 0 && overall(m) != null && overall(m) >= RIVAL * best3;
+  const mainPool = models.filter((m) => m.top || rivals(m));
+  const newest = [...mainPool].sort((a, b) => b.created - a.created)[0] || null;
+  const newMain = newModels.filter((m) => m.top || rivals(m));
+  const frontier = models.filter((m) => m.top && overall(m) != null).sort((a, b) => overall(b) - overall(a)).slice(0, 3).map((m) => m.name);
+  // 출시 예정 모델(2026-12-14 사용자 요청). 같은 검색에서 다른 회사의 큰 소식도 받는다. 검색이 막혀도 브리핑은 그대로 낸다
+  const upcoming = await safe('출시 예정 모델', () => getUpcoming({ released: models, today: day.date, frontier, save: !args.has('--demo') }), { items: [], cached: false, news: [] }, problems);
+  // 공식 소식: 3사 먼저, 그다음 다른 회사의 큰 소식. 각각 최신순
+  const major = (n) => ['Anthropic', 'OpenAI', 'Google'].includes(n.source.startsWith('Google') ? 'Google' : n.source);
+  const news = [...rssNews, ...(upcoming.news || []).filter((x) => !rssNews.some((n) => n.link === x.link))].sort((a, b) => (major(b) - major(a)) || String(b.date).localeCompare(String(a.date)));
+  const lines = await aiBriefLines(newMain, priceChanges, news);
   // 무슨 일에 어떤 AI: 회사마다 최근 모델(3사는 6개, 나머지는 1개)을 놓고 Claude가 일마다 고른다. 못 만들어도 브리핑은 그대로 낸다
   const candidates = COMPANIES.flatMap((c) => models.filter((m) => m.company === c.name).slice(0, c.top ? 6 : 1));
   const images = (await safe('그림 모델 목록', getImageModels, [], problems)).slice(0, 8);
   const recommend = await safe('일마다 쓸 모델', () => getTaskPicks(candidates, scores, { images, save: !args.has('--demo'), log: (m) => console.log(m) }), null, problems);
   if (aiProblem()) problems.push('AI 요약: ' + aiProblem());
-  renderAi(day, { lines, newModels, mainModels, recent, newest, priceChanges, news, rate, scores, problems, firstRun, recommend, candidates, images, usage: aiUsage() });
+  renderAi(day, { lines, newModels, newMain, mainModels, recent, newest, upcoming, priceChanges, news, rate, scores, problems, firstRun, recommend, candidates, images, usage: aiUsage() });
   if (models.length) {
     state.prices = prices;
     state.lastModelCheck = Math.floor(Date.now() / 1000);
   }
   const aiUrl = pageUrl(`${day.date}/ai.html`);
-  return { title: `[AI 모델 브리핑] ${day.label}`, body: lines, url: aiUrl, problems, list: aiList({ newModels, priceChanges, news, mainModels, firstRun, aiUrl }) };
+  return { title: `[AI 모델 브리핑] ${day.label}`, body: lines, url: aiUrl, problems, list: aiList({ newModels: newMain, newest, upcoming: upcoming.items, news, mainModels, firstRun, aiUrl }) };
 }
 
 let ownerPicks = null; // AI가 주인 조건에 맞다고 본 정책. 지원금 찾기의 처음 화면이 이것을 그대로 쓴다
@@ -176,43 +192,51 @@ function names(list, max = KAKAO.desc) {
 // 정책 이름에서 괄호 설명과 연도를 덜어 낸다
 const lean = (t) => String(t || '').replace(/\[[^\]]*\]|\([^)]*\)|（[^）]*）/g, ' ').replace(/^\s*20\d\d년도?\s*/, '').replace(/\s+/g, ' ').trim();
 
-// AI 모델: 늘 세 줄. 1 새 모델, 2 가격 변동, 3 한국어로 짧게 줄인 최신 공식 소식. 없는 날에는 "없음"이라고 분명히 적는다.
-function aiList({ newModels, priceChanges, news, mainModels, firstRun, aiUrl }) {
-  const main3 = ['Anthropic', 'OpenAI', 'Google'].map((c) => mainModels.find((m) => m.company === c)).filter(Boolean);
+// AI 모델 알림(2026-12-14 다시 짬. 사용자: "새 모델 없음이라고 뜨는 부분에 제일 최신에 출시된 모델을 상시 표시하고, 아래에 출시 예정인 AI 정보")
+// 1 최신 모델(늘), 2 출시 예정 모델, 3 공식 소식(최근 3일). 슬랙·카카오톡 모두 이 세 줄.
+// 카카오톡 글은 잘리면 안 된다: 후보 글을 짧아지는 순서로 두고 칸 너비에 들어가는 첫 글을 쓴다(firstFit).
+const mmdd = (iso) => `${Number(String(iso).slice(5, 7))}.${Number(String(iso).slice(8, 10))}`;
+function aiList({ newModels, newest, upcoming = [], news, mainModels, firstRun, aiUrl }) {
   const items = [];
-  if (newModels.length) {
-    const companies = [...new Set(newModels.map((m) => m.company))];
+  // 출시 예정 줄은 3사 로고를 겹친 그림(사용자 요청 2026-12-14, 예전 '새 모델 없음' 줄에 쓰던 그림)
+  const trio = logosPng(['Anthropic', 'OpenAI', 'Google']) ? pageUrl(logosPng(['Anthropic', 'OpenAI', 'Google'])) : icon('spark');
+  if (newest) {
+    const n = newModels.length, when = mmdd(newest.released);
+    const extra = n ? ` · 오늘 새 모델 ${n}개${firstRun ? '(최근 30일)' : ''}` : '';
     items.push({
-      title: `새 모델 ${newModels.length}개${firstRun ? '(최근 30일)' : ''}: ${newModels.slice(0, 2).map((m) => m.name).join(', ')}${newModels.length > 2 ? ' 외' : ''}`,
-      desc: newModels.length === 1 ? `${newModels[0].company} · 출력 ${usd(newModels[0].outputUsd)}` : companies.join(' · '),
-      k: { title: `새 모델 ${newModels.length}개${firstRun ? ' (최근 30일)' : ''}`, desc: names(newModels.map((m) => m.name)) },
-      image: logosPng(companies) ? pageUrl(logosPng(companies)) : icon('spark'),
-      url: aiUrl,
+      title: `최신 모델: ${newest.name}`,
+      desc: `${newest.company} · ${when} 출시${extra}`,
+      k: {
+        title: firstFit([`최신 모델: ${newest.name}`, `최신: ${newest.name}`, newest.name], KAKAO.title) || kt(newest.name),
+        desc: firstFit(n ? [`${when} 출시 · 새 ${n}개`, `새 모델 ${n}개`] : [`${newest.company} · ${when} 출시`, `${when} 출시`], KAKAO.desc) || kd(`${when} 출시`),
+      },
+      image: img(newest.company) || icon('spark'),
+      url: `${aiUrl}#tiles`,
     });
-  } else {
-    const last = main3[0] ? [...main3].sort((x, y) => String(y.released).localeCompare(String(x.released)))[0].name : '';
-    items.push({ title: '오늘은 새 모델이 없어요', desc: last ? `가장 최근: ${last}` : '어제 이후 새로 등록된 모델이 없어요', k: { title: '새 모델 없음', desc: last ? kd(`최근 ${last}`) : '어제와 같아요' }, image: logosPng(['Anthropic', 'OpenAI', 'Google']) ? pageUrl(logosPng(['Anthropic', 'OpenAI', 'Google'])) : icon('spark'), url: `${aiUrl}#tiles` });
-  }
-  if (priceChanges.length) {
-    // 출력 가격이 바뀐 것을 먼저 보여 주고, 출력이 그대로면 입력 가격을 보여 준다
-    const c = priceChanges.find((x) => x.before[1] !== x.after[1]) || priceChanges[0];
-    const k = c.before[1] !== c.after[1] ? 1 : 0, p = pct(c.before[k], c.after[k]);
+  } else items.push({ title: '최신 모델 정보 없음', desc: '모델 목록을 불러오지 못했어요', k: { title: '최신 모델 정보 없음', desc: '목록을 못 불러왔어요' }, image: icon('spark'), url: aiUrl });
+  if (upcoming.length) {
+    const u = upcoming[0], more = upcoming.length - 1;
     items.push({
-      title: `가격 변동 ${priceChanges.length}건: ${c.name}`,
-      desc: `${k ? '출력' : '입력'} ${usd(c.before[k])} → ${usd(c.after[k])}${p ? ` (${Math.abs(p)}% ${p > 0 ? '인상' : '인하'})` : ''}`,
-      // 제목 첫 줄에 건수, 둘째 줄에 모델 이름이 오게 이름을 한 줄 너비로 맞춘다
-      k: { title: `가격 변동 ${priceChanges.length}건: ${fit(c.name, 20)}`, desc: kd(p ? `${k ? '출력' : '입력'} ${Math.abs(p)}% ${p > 0 ? '인상' : '인하'} ${usd(c.after[k])}` : `${k ? '출력' : '입력'} ${usd(c.before[k])}→${usd(c.after[k])}`) },
-      image: img(c.company) || icon('won'),
-      url: aiUrl,
+      title: `출시 예정 ${upcoming.length}개: ${upcoming.slice(0, 2).map((x) => x.name).join(', ')}${upcoming.length > 2 ? ' 외' : ''}`,
+      desc: upcoming.map((x) => `${x.name}(${x.company}) · ${x.when} · ${x.kind}${x.desc ? ` · ${x.desc}` : ''}`).join('\n'),
+      k: {
+        title: firstFit([`출시 예정: ${u.name}`, `예정: ${u.name}`, u.name], KAKAO.title) || kt(u.name),
+        desc: firstFit([`${u.when} · ${u.kind}${more ? ` 외 ${more}` : ''}`, `${u.when}${more ? ` 외 ${more}` : ''}`, u.when, `출시 예정 ${upcoming.length}개`], KAKAO.desc) || `출시 예정 ${upcoming.length}개`,
+      },
+      image: trio,
+      url: `${aiUrl}#upcoming`,
     });
-  } else items.push({ title: '가격 변동 없음', desc: '주요 모델 가격이 어제와 같아요', k: { title: '가격 변동 없음', desc: '어제와 가격이 같아요' }, image: icon('won'), url: aiUrl });
+  } else items.push({ title: '출시 예정 모델 소식 없음', desc: '공식 발표나 믿을 만한 보도가 없어요', k: { title: '출시 예정 소식 없음', desc: '새 발표가 없어요' }, image: trio, url: `${aiUrl}#upcoming` });
   if (news.length) {
     const src = news[0].source.replace(/^Google /, '');
-    items.push({ title: news[0].ko || news[0].title, desc: `${news[0].source} 공식 소식${news.length > 1 ? ` · 외 ${news.length - 1}건` : ''}`, k: { title: news[0].short || shortTitle(news[0].ko || news[0].title), desc: kd(news.length > 1 ? `${src} 외 ${news.length - 1}건` : `${src} 공식 소식`) }, image: img(news[0].source.startsWith('Google') ? 'Google' : news[0].source) || icon('news'), url: aiUrl });
-  } else items.push({ title: '새 공식 소식 없음', desc: 'OpenAI·Google의 새 글이 없어요', k: { title: '새 공식 소식 없음', desc: '새 글이 없어요' }, image: icon('news'), url: aiUrl });
+    const n0 = news[0], more = news.length - 1, when = mmdd(n0.date);
+    items.push({ title: n0.ko || n0.title, desc: `${n0.source} 공식 소식 · ${when}${more ? ` · 최근 3일 외 ${more}건` : ''}`, k: { title: firstFit([n0.short, shortTitle(n0.ko || n0.title)], KAKAO.title) || kt(n0.short || n0.ko || n0.title), desc: firstFit(more ? [`${src} · ${when} 외 ${more}건`, `${src} 외 ${more}건`, `공식 소식 ${news.length}건`] : [`${src} 공식 · ${when}`, `${src} 공식 소식`, `${when} 공식 소식`], KAKAO.desc) || '공식 소식' }, image: img(news[0].source.startsWith('Google') ? 'Google' : news[0].source) || icon('news'), url: aiUrl });
+  } else items.push({ title: '새 공식 소식 없음', desc: '최근 3일 동안 3사의 새 글이 없어요', k: { title: '새 공식 소식 없음', desc: '새 글이 없어요' }, image: icon('news'), url: aiUrl });
   // 회사 로고 한 개짜리 그림은 칸을 꽉 채워 카톡에서 너무 커 보인다. 카톡에는 여백을 둔 그림(scripts/make-kakao-logos.mjs)을 쓴다
   for (const i of items) if (/\/img\/(?!combo-|k-)[\w-]+\.png$/.test(i.image || '')) i.k.image = i.image.replace('/img/', '/img/k-logo-') + '?v=1';
-  return { header: `AI 모델 브리핑 · ${day.label}`, kHeader: fit(`AI 모델 브리핑 · ${shortDay}`, KAKAO.header), items, buttons: [{ title: 'AI 모델 보기', url: aiUrl }, { title: '지원 정책', url: aiUrl.replace('ai.html', 'policy.html') }] };
+  // 세 줄: 최신 모델, 출시 예정, 공식 소식(가격 변동 줄은 2026-12-14 사용자 요청으로 뺌. 가격 변동은 페이지에만 남는다)
+  const kItems = items;
+  return { header: `AI 모델 브리핑 · ${day.label}`, kHeader: fit(`AI 모델 브리핑 · ${shortDay}`, KAKAO.header), items, kItems, buttons: [{ title: 'AI 모델 보기', url: aiUrl }, { title: '지원 정책', url: aiUrl.replace('ai.html', 'policy.html') }] };
 }
 
 // 지원 정책: "지금 내가 챙길 것"이 먼저 보이게. 곧 마감 → 바로 받을 수 있는 것 → 새로 올라온 것 → 확인만 하면 되는 것
@@ -254,6 +278,9 @@ function publish() {
 // 브리핑 한 개 → 슬랙 카드. 세 줄 요약이 본문, 목록 항목이 칸으로 들어간다. 회사 로고는 카톡과 같은 여백 있는 그림을 쓴다
 const card = (b) => embed({ title: b.title, url: b.url, lines: String(b.body).split('\n'), icon: pageUrl('img/og.png'), fields: (b.list?.items || []).map((i) => ({ name: i.title, value: i.desc || '', url: i.url, image: i.k?.image || i.image })) });
 
+// 슬랙(#ai-소식 채널)에는 AI 소식만 보낸다(2026-12-15 사용자 요청). 지원 정책은 카카오톡과 페이지에만 간다
+const slackMessage = (ai) => ({ content: `${day.label} AI 소식이에요.`, header: `🤖 ${day.label} AI 소식`, embeds: [card(ai)] });
+
 // 슬랙으로 보낸다. 웹후크가 없거나 시험(--demo)이면 outbox 폴더에 글로 남긴다
 async function deliver(message) {
   if (process.env.SLACK_WEBHOOK_URL && !args.has('--demo')) return sendSlack(message);
@@ -281,14 +308,18 @@ try {
     if (!kakaoReady()) throw new Error('카카오톡 연결이 없어요');
     await sendToMe(ai);
     await sendToMe(policy);
-    for (const l of [ai.list, policy.list]) console.log(`카톡 너비(한도 머리글 ${KAKAO.header}, 제목 ${KAKAO.title}, 설명 ${KAKAO.desc}): 머리글 ${tw(l.kHeader)} / ` + l.items.map((i) => `제목 ${tw(i.k.title)} 설명 ${tw(i.k.desc)}`).join(' / '));
+    for (const l of [ai.list, policy.list]) console.log(`카톡 너비(한도 머리글 ${KAKAO.header}, 제목 ${KAKAO.title}, 설명 ${KAKAO.desc}): 머리글 ${tw(l.kHeader)} / ` + (l.kItems || l.items).slice(0, 3).map((i) => `제목 ${tw(i.k.title)} 설명 ${tw(i.k.desc)}`).join(' / '));
     console.log('카카오톡으로만 보냈어요');
   } else if (args.has('--slack-only')) {
     // --slack-only: 슬랙으로만 한 번 보낸다(양식 확인용). 보낸 날짜는 적지 않는다
-    await deliver({ content: `${day.label} 아침 브리핑이에요.`, header: `☀️ ${day.label} 아침 브리핑`, embeds: [ai, policy].map(card) });
+    await deliver(slackMessage(ai));
     console.log('슬랙으로만 보냈어요');
+  } else if (args.has('--no-send')) {
+    // 시험 실행: 카카오톡에 들어갈 글과 너비를 화면에 보여 준다(잘리지 않는지 확인용)
+    for (const l of [ai.list, policy.list]) for (const i of (l.kItems || l.items).slice(0, 3)) console.log(`카톡 칸 | 제목(${tw(i.k.title)}/${KAKAO.title}) ${i.k.title} | 설명(${tw(i.k.desc)}/${KAKAO.desc}) ${i.k.desc}`);
+    for (const i of ai.list.items) console.log(`슬랙 칸 | ${i.title} | ${String(i.desc).replace(/\n/g, ' / ')}`);
   } else if (!args.has('--no-send')) {
-    await deliver({ content: `${day.label} 아침 브리핑이에요.`, header: `☀️ ${day.label} 아침 브리핑`, embeds: [ai, policy].map(card) });
+    await deliver(slackMessage(ai));
     // Claude가 막힌 날은 규칙 요약으로 보낸 뒤, 이유를 따로 한 번 알린다
     if (aiProblem()) await deliver({ content: `AI가 답하지 못했어요: ${aiProblem()} 오늘 브리핑은 AI 없이 만들었어요.` }).catch(() => {});
     // 카카오톡 '나에게 보내기'는 주인만 받는 덤이다. 연결되어 있을 때만 보내고, 막혀도 브리핑은 성공으로 본다

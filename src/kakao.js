@@ -52,7 +52,7 @@ export async function sendToMe({ title, body, url, list }) {
         object_type: 'list',
         header_title: clip(list.kHeader || list.header, 60),
         header_link: link(url),
-        contents: list.items.slice(0, 3).map((it) => ({
+        contents: (list.kItems || list.items).slice(0, 3).map((it) => ({
           title: clip(it.k?.title || it.title, 60),
           description: clip(it.k?.desc ?? it.desc ?? '', 60),
           ...(it.k?.image || it.image ? { image_url: it.k?.image || it.image, image_width: 640, image_height: 640 } : {}),
