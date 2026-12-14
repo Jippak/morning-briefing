@@ -424,14 +424,14 @@ export function renderIndex() {
   const latest = days[0];
   const body = `
 <section class="stage hero" data-stage style="height:130vh"><div class="pin">${orbs()}
-  <div class="copy"><p class="eyebrow">매일 오전 9시</p><h1 class="mega"><span class="grad">아침 브리핑.</span></h1>
+  <div class="copy"><p class="eyebrow">매일 오전 8시</p><h1 class="mega"><span class="grad">아침 브리핑.</span></h1>
   <p class="lead">새로 나온 AI 모델의 가격과 성능, 그리고 내 조건에 맞는 지원 정책을 매일 정리해요.</p>
   ${latest ? `<div class="next" style="margin-top:30px"><a class="fill-btn" href="${latest}/ai.html">오늘의 AI 모델</a><a href="${latest}/policy.html">오늘의 지원 정책</a></div>` : ''}</div></div></section>
 <section class="light"><div class="sec center">
   <p class="eyebrow rv">쌓인 기록</p><h2 class="big rv d1">지난 브리핑 ${days.length}일.</h2>
   <ul class="news">${days.map((x) => `<li class="rv"><span class="d">${x.slice(0, 4)}년</span><span><a href="${x}/ai.html">${md(x)} AI 모델 브리핑</a><br><a href="${x}/policy.html" style="font-size:1rem;color:var(--link)">지원 정책 브리핑</a></span></li>`).join('')}</ul>
 </div></section>
-<footer><div class="in">슬랙 채널에는 매일 아침 요약 세 줄과 이 페이지 링크가 올라와요.</div></footer>`;
+<footer><div class="in">슬랙 #ai-소식 채널에는 매일 오전 8시 무렵 AI 소식 세 줄과 이 페이지 링크가 올라와요. 지원 정책은 카카오톡과 이 페이지에서 볼 수 있어요.</div></footer>`;
   // 링크 미리 보기 그림
   try { fs.mkdirSync(path.join(DOCS, 'img'), { recursive: true }); fs.copyFileSync(path.join(ROOT, 'src', 'og.png'), path.join(DOCS, 'img', 'og.png')); } catch { /* 그림이 없어도 페이지는 만든다 */ }
   // 알림 목록에 붙는 아이콘 그림

@@ -232,7 +232,7 @@ ${p.reason ? `<p class="chk"><b>${best ? '왜 해당하나요' : '확인할 것'
   const h1 = all.length ? `지금 신청해 볼 지원금이<br><em>${all.length}건</em> 있어요` : '오늘은 조건에 맞는<br>지원금이 없어요';
   const cond = (d.cond || []).filter(Boolean);
 
-  const body = `<div class="strip"><div>정부24 공공서비스 자료 · 매일 아침 9시 갱신</div></div><header class="hero">${mark('mk')}<div class="in"><div><p class="date">${esc(day.label)} 아침, 지원 정책</p><h1>${h1}</h1>
+  const body = `<div class="strip"><div>정부24 공공서비스 자료 · 매일 아침 8시 갱신</div></div><header class="hero">${mark('mk')}<div class="in"><div><p class="date">${esc(day.label)} 아침, 지원 정책</p><h1>${h1}</h1>
 <p class="lead">${judged ? '정부24의 지원 정책을 조건표로 거른 뒤, AI가 조건과 하나씩 비교해서 남긴 결과예요.' : '정부24의 지원 정책 가운데 조건에 맞는 것을 모았어요.'}</p></div>
 <aside class="me" aria-label="지금 보고 있는 조건"><small>지금 보고 있는 조건 (사이트 주인 예시)</small>${cond.length ? `<div class="tags">${cond.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : '<p>사는 곳, 나이, 하는 일을 넣으면 나에게 맞는 지원을 바로 나눠 드려요.</p>'}<a href="../find.html">내 조건으로 바꿔서 찾기 →</a></aside></div></header>
 ${d.isDemo ? '<p class="demo">지금은 [예시] 가짜 자료로 도는 시험판이에요. 공공데이터포털 키를 넣으면 실제 정책으로 바뀌어요.</p>' : ''}

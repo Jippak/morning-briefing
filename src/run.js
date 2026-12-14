@@ -1,5 +1,5 @@
-// 아침 브리핑 실행기. 노트북에서는 "9시 + 켤 때" 이 파일이 불린다.
-//   9시가 지났고 오늘 아직 안 보냈으면 → 두 브리핑을 만들어 슬랙 채널에 올린다.
+// 아침 브리핑 실행기. 노트북에서는 "7시 + 켤 때" 이 파일이 불린다(2026-12-15부터 7시 출발, 8시 무렵 도착).
+//   7시가 지났고 오늘 아직 안 보냈으면 → 두 브리핑을 만들어 슬랙 채널에 올린다.
 //   --force : 시각·보냈는지와 상관없이 지금 만든다 (시험용)
 //   --demo  : 정책을 [예시] 가짜 자료로 돌린다
 import fs from 'node:fs';
@@ -36,7 +36,7 @@ const saveState = () => {
 
 const day = kstNow();
 if (!args.has('--force')) {
-  if (day.hour < 9) process.exit(console.log('아직 9시 전이라 쉼') ?? 0);
+  if (day.hour < 7) process.exit(console.log('아직 7시 전이라 쉼') ?? 0);
   if (state.lastSent === day.date) process.exit(console.log('오늘은 이미 보냄') ?? 0);
 }
 

@@ -49,7 +49,7 @@ function parseRss(xml) {
 // 최근 days 일 안의 글 중 모델 소식으로 보이는 것만
 export async function getNews(feed, days = NEWS_DAYS, now = Date.now()) {
   const text = await fetchText(feed.url, { headers: feed.type === 'anthropic' ? { 'User-Agent': 'Mozilla/5.0 (morning-briefing-agent)' } : {} });
-  // '최근 3일' = 오늘을 빼고 3일 전 날짜의 0시(UTC)부터. 9시에 돌아도 사흘 전 아침 글이 빠지지 않게 날짜로 자른다
+  // '최근 3일' = 오늘을 빼고 3일 전 날짜의 0시(UTC)부터. 아침에 돌아도 사흘 전 아침 글이 빠지지 않게 날짜로 자른다
   const since = Math.floor(now / 86400000) * 86400000 - days * 86400000;
   return (feed.type === 'anthropic' ? parseAnthropic(text) : parseRss(text))
     .filter((n) => !isNaN(n.date) && n.date.getTime() >= since && MODEL_WORDS.test(n.title + n.summary))
