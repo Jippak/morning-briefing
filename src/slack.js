@@ -38,7 +38,11 @@ export async function sendSlack({ content = '', embeds = [], mention = null, hea
   const text = who + esc(cut(content, 1900));
   // header 가 있으면 큰 제목 한 줄로 시작한다. 알림 미리 보기 글(text)은 그대로 둔다
   const top = header ? [{ type: 'header', text: { type: 'plain_text', text: cut(header, 140), emoji: true } }, ...(who ? [{ type: 'context', elements: [{ type: 'mrkdwn', text: who.trim() }] }] : [])] : (text ? [{ type: 'section', text: { type: 'mrkdwn', text } }] : []);
-  const body = { text: text || cut(header, 300), blocks: [...top, ...embeds.flatMap((c) => [RULE(), ...blocks(c)]), ...(embeds.length ? [RULE()] : [])].slice(0, 49) };
+  // 시험 채널로 보낼 때(SLACK_TEST_MARK=1)는 맨 위에 '시험용' 표시를 붙인다(사용자 2026-12-19). 정식 브리핑에는 붙지 않는다
+  const test = process.env.SLACK_TEST_MARK === '1';
+  if (test && top[0]?.type === 'header') top[0].text.text = cut('🧪 [시험용] ' + top[0].text.text, 140);
+  const mark = test ? [{ type: 'context', elements: [{ type: 'mrkdwn', text: '*시험용 메시지예요. 실제 브리핑이 아니에요.* 안의 링크는 그날 정식 브리핑(오전 8시 무렵)이 페이지를 올린 뒤에 열려요.' }] }] : [];
+  const body = { text: (test ? '[시험용] ' : '') + (text || cut(header, 300)), blocks: [...top, ...mark, ...embeds.flatMap((c) => [RULE(), ...blocks(c)]), ...(embeds.length ? [RULE()] : [])].slice(0, 49) };
   // 가로 선: 묶음 사이, 항목 사이, 맨 끝(사용자: 아래 글과 구분되게, 다만 표처럼 딱딱하지 않게)
   const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(`슬랙 전송 실패 HTTP ${res.status}`);
