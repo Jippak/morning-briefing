@@ -33,9 +33,19 @@ async function refresh(token) {
 // 카카오 연결이 되어 있는지(주인이 '카카오 다시 로그인'을 해 둔 경우에만 참). 안 되어 있으면 카톡은 건너뛴다
 export const kakaoReady = () => Boolean(readToken() && process.env.KAKAO_REST_API_KEY);
 
-// list 가 있으면 목록형(제목 + 항목 2~3개 + 버튼 2개), 없으면 글자형으로 보낸다
-export async function sendToMe({ title, body, url, list }) {
-  const text = clip(`${title}\n\n${body}`, 195); // 카톡 기본 메시지는 약 200자
+// 항목이 2개 이상인 list 가 있으면 목록형(제목 + 항목 2~3개 + 버튼 2개), 아니면 글자형으로 보낸다.
+// 카톡 목록형은 항목이 2개보다 적으면 HTTP 400(failed to parse parameter)으로 거절된다(2026-12-20 지원금 0건인 날).
+// kText 가 있으면(정부24 자료를 못 받은 날) 그 글을 그대로 쓴다
+const dot = (s) => (/[.!?]$/.test(s) ? s : s + '.');
+export async function sendToMe({ title, body, url, list, kText, kButton }) {
+  const one = list && (list.kItems || list.items).length < 2 ? (list.kItems || list.items) : null;
+  if (one) {
+    body = one.map((i) => [i.title, i.desc].filter(Boolean).map(dot).join('\n')).join('\n\n');
+    kButton = list.buttons[0]?.title;
+    url = list.buttons[0]?.url || url;
+    list = null;
+  }
+  const text = clip(`${title}\n\n${kText || body}`, 195); // 카톡 기본 메시지는 약 200자
   const token = readToken();
   if (!token || !process.env.KAKAO_REST_API_KEY) {
     const dir = path.join(ROOT, 'outbox');
@@ -60,7 +70,7 @@ export async function sendToMe({ title, body, url, list }) {
         })),
         buttons: list.buttons.slice(0, 2).map((b) => ({ title: b.title, link: link(b.url) })),
       }
-    : { object_type: 'text', text, link: link(url), button_title: '전체 보기' };
+    : { object_type: 'text', text, link: link(url), button_title: kButton || '전체 보기' };
   const res = await fetch('https://kapi.kakao.com/v2/api/talk/memo/default/send', {
     method: 'POST',
     headers: { Authorization: `Bearer ${fresh.access_token}` },

@@ -140,12 +140,13 @@ async function policyBriefing() {
   // D-3: 전에 알려 준 정책 중 마감이 3일 이내로 남은 것 (같은 정책은 한 번만 다시 알림)
   const soon = items.filter((p) => p.dLeft !== null && p.dLeft <= 3 && (seen.has(p.id) || isDemo) && !reminded.has(p.id));
   if (aiProblem()) problems.push('AI 판정: ' + aiProblem());
-  // 자료를 못 받은 날에 이미 만들어 둔 오늘 페이지가 있으면, 빈 페이지로 덮어쓰지 않는다
-  const keep = got.failed && process.env.DATA_GO_KR_KEY && fs.existsSync(path.join(DOCS, day.date, 'policy.html'));
+  // 정부24 자료를 못 받은 날은 지원 정책 페이지를 새로 만들지 않는다(2026-12-21 사용자 승인). 빈 페이지를 올리면 '지원금 0건'으로 보여 헷갈린다.
+  // 이미 만들어 둔 오늘 페이지가 있으면 그대로 둔다
+  const failed = Boolean(got.failed && process.env.DATA_GO_KR_KEY);
   // 페이지 위에 보여 줄 '지금 보고 있는 조건' 꼬리표(지원금 찾기의 처음 조건과 같은 것. 소득은 싣지 않는다)
   const fd = profile.finder || {};
   const cond = fd.sido ? [[fd.sido, fd.sgg].filter(Boolean).join(' '), profile.birthYear ? '만 ' + (Number(day.date.slice(0, 4)) - profile.birthYear) + '세' : '', fd.marry === 1 ? '미혼' : fd.marry === 2 ? '기혼' : '', ...(fd.person || []), ...(fd.home || [])] : [];
-  if (!keep) renderPolicy(day, { isDemo, fresh, soon, all: items, problems, cond });
+  if (!failed) renderPolicy(day, { isDemo, fresh, soon, all: items, problems, cond });
 
   if (!isDemo) {
     state.seenPolicies = [...new Set([...seen, ...items.map((p) => p.id)])];
@@ -156,6 +157,12 @@ async function policyBriefing() {
     fresh.length ? `• 새 정책 ${fresh.length}건: ${fresh.slice(0, 2).map((p) => p.title).join(', ')}` : '• 오늘은 새 정책 없음',
   ];
   const polUrl = pageUrl(`${day.date}/policy.html`);
+  if (failed) {
+    // 카톡은 글자 메시지로 "자료를 못 받았어요"만 알린다. 버튼은 남아 있는 가장 최근 지원 정책 페이지로 보낸다
+    const last = fs.readdirSync(DOCS).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && fs.existsSync(path.join(DOCS, d, 'policy.html'))).sort().pop();
+    const url = last ? pageUrl(`${last}/policy.html`) : pageUrl('find.html');
+    return { title: `[지원 정책 브리핑] ${day.label}`, body: '', url, problems, failed: true, kText: '오늘은 정부24 자료를 받지 못했어요.\n지원금이 없는 게 아니라 자료가 비어 있었어요. 내일 아침에 다시 받아 올게요.', kButton: last ? '지난 지원금 보기' : '지원금 찾기' };
+  }
   return { title: `[지원 정책 브리핑] ${day.label}`, body: lines.join('\n'), url: polUrl, problems, list: policyList({ soon, fresh, items, polUrl }) };
 }
 
@@ -282,6 +289,9 @@ const card = (b) => embed({ title: b.title, url: b.url, lines: String(b.body).sp
 const slackMessage = (ai) => ({ content: `${day.label} AI 소식이에요.`, header: `🤖 ${day.label} AI 소식`, embeds: [card(ai)] });
 
 // 슬랙으로 보낸다. 웹후크가 없거나 시험(--demo)이면 outbox 폴더에 글로 남긴다
+// 정부24 자료를 못 받은 날 슬랙에 따로 보내는 알림
+const POLICY_FAILED_NOTE = '⚠️ *오늘은 정부24 지원금 자료를 받지 못했어요.*\n세 번 다시 받아 봤지만 서버가 자료를 주지 않았어요. 지원금이 없는 게 아니에요.\n오늘 지원 정책 페이지는 만들지 않았어요. 내일 아침에 다시 받아 올게요.';
+
 async function deliver(message) {
   if (process.env.SLACK_WEBHOOK_URL && !args.has('--demo')) return sendSlack(message);
   const text = [message.content, ...(message.embeds || []).map((e) => [`■ ${e.title}`, ...(e.lines || []), ...(e.fields || []).map((f) => `- ${f.name}: ${f.value}`), e.url].join('\n'))].join('\n\n');
@@ -308,7 +318,7 @@ try {
     if (!kakaoReady()) throw new Error('카카오톡 연결이 없어요');
     await sendToMe(ai);
     await sendToMe(policy);
-    for (const l of [ai.list, policy.list]) console.log(`카톡 너비(한도 머리글 ${KAKAO.header}, 제목 ${KAKAO.title}, 설명 ${KAKAO.desc}): 머리글 ${tw(l.kHeader)} / ` + (l.kItems || l.items).slice(0, 3).map((i) => `제목 ${tw(i.k.title)} 설명 ${tw(i.k.desc)}`).join(' / '));
+    for (const l of [ai.list, policy.list].filter(Boolean)) console.log(`카톡 너비(한도 머리글 ${KAKAO.header}, 제목 ${KAKAO.title}, 설명 ${KAKAO.desc}): 머리글 ${tw(l.kHeader)} / ` + (l.kItems || l.items).slice(0, 3).map((i) => `제목 ${tw(i.k.title)} 설명 ${tw(i.k.desc)}`).join(' / '));
     console.log('카카오톡으로만 보냈어요');
   } else if (args.has('--slack-only')) {
     // --slack-only: 슬랙으로만 한 번 보낸다(양식 확인용). 보낸 날짜는 적지 않는다
@@ -316,12 +326,14 @@ try {
     console.log('슬랙으로만 보냈어요');
   } else if (args.has('--no-send')) {
     // 시험 실행: 카카오톡에 들어갈 글과 너비를 화면에 보여 준다(잘리지 않는지 확인용)
-    for (const l of [ai.list, policy.list]) for (const i of (l.kItems || l.items).slice(0, 3)) console.log(`카톡 칸 | 제목(${tw(i.k.title)}/${KAKAO.title}) ${i.k.title} | 설명(${tw(i.k.desc)}/${KAKAO.desc}) ${i.k.desc}`);
+    for (const l of [ai.list, policy.list].filter(Boolean)) for (const i of (l.kItems || l.items).slice(0, 3)) console.log(`카톡 칸 | 제목(${tw(i.k.title)}/${KAKAO.title}) ${i.k.title} | 설명(${tw(i.k.desc)}/${KAKAO.desc}) ${i.k.desc}`);
     for (const i of ai.list.items) console.log(`슬랙 칸 | ${i.title} | ${String(i.desc).replace(/\n/g, ' / ')}`);
   } else if (!args.has('--no-send')) {
     await deliver(slackMessage(ai));
     // Claude가 막힌 날은 규칙 요약으로 보낸 뒤, 이유를 따로 한 번 알린다
     if (aiProblem()) await deliver({ content: `AI가 답하지 못했어요: ${aiProblem()} 오늘 브리핑은 AI 없이 만들었어요.` }).catch(() => {});
+    // 정부24 자료를 못 받은 날은 '지원금이 없는 날'과 헷갈리지 않게 따로 알린다(2026-12-21)
+    if (policy.failed) await deliver({ content: POLICY_FAILED_NOTE }).catch(() => {});
     // 카카오톡 '나에게 보내기'는 주인만 받는 덤이다. 연결되어 있을 때만 보내고, 막혀도 브리핑은 성공으로 본다
     if (kakaoReady() && !args.has('--demo')) {
       try {

@@ -66,6 +66,7 @@ export function fetchAll(name) {
 async function fetchAllNow(name) {
   const key = process.env.DATA_GO_KR_KEY;
   const rows = [];
+  let empty = 0;
   for (let page = 1; page <= 30; page++) {
     // 서버가 가끔 500을 낸다(2026-12-07). 잠깐 쉬고 두 번 더 해 본다
     let d = null;
@@ -74,6 +75,13 @@ async function fetchAllNow(name) {
       catch (e) { if (tryNo >= 2) throw e; await new Promise((r) => setTimeout(r, 4000 * (tryNo + 1))); }
     }
     const got = d.data || [];
+    // 2026-12-20 아침에 서버가 오류 없이 빈 목록을 줬다. 첫 쪽이 비면 30초 쉬고 두 번 더 받아 보고, 그래도 비면 실패로 본다
+    if (page === 1 && !got.length) {
+      if (++empty >= 3) throw new Error('정부24 자료가 비어 있어요(세 번 받아 봄)');
+      await new Promise((r) => setTimeout(r, 30000));
+      page = 0;
+      continue;
+    }
     rows.push(...got);
     if (!got.length || rows.length >= (d.totalCount || d.matchCount || 0)) break;
   }
