@@ -350,6 +350,7 @@ try {
   const problems = [...ai.problems, ...policy.problems];
   console.log(`\n완료: ${day.date}${problems.length ? `\n막힌 출처: ${problems.join(' / ')}` : ''}`);
 } catch (e) {
+  if (!args.has('--force')) state.lastFailed = day.date; // 같은 날 다음 예약이 또 멈춤 알림을 보내지 않게 한다(scripts/gate.js)
   saveState();
   const msg = `브리핑을 만들다 멈췄어요: ${e.message}`;
   console.error(msg);
